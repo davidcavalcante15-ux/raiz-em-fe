@@ -351,7 +351,7 @@
         display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;
         transition:background .2s ease,border-color .2s ease,transform .2s ease;
       }
-      a.buy:hover{background:var(--gold-2);border-color:var(--gold-2);transform:translateY(-1px)}
+      .buy:hover:not([disabled]){background:var(--gold-2);border-color:var(--gold-2);transform:translateY(-1px)}
       .buy[disabled]{
         background:var(--surface-2);border-color:var(--line);color:var(--ink-soft);
         cursor:not-allowed;font-weight:700;
@@ -819,10 +819,12 @@
                       espaço elegante em creme e marrom no lugar da foto.
 
          linkAfiliado: cole aqui o SEU link de afiliado da Shopee ou do
-                      Mercado Livre. Enquanto estiver "" (vazio), o botão
-                      de compra fica INATIVO ("Em breve"). Assim que você
-                      colar o link, o botão vira automaticamente um link
-                      clicável que abre em nova aba com
+                      Mercado Livre. Enquanto estiver "" (vazio) e não
+                      houver "ofertas", o botão do card fica INATIVO
+                      ("Em breve"). O botão "Ver oferta" do card NUNCA
+                      aponta para a loja: ele abre o DETALHE do produto
+                      no site, e o link de afiliado só aparece lá dentro,
+                      na seção "Onde comprar", abrindo em nova aba com
                       rel="nofollow sponsored noopener".
 
        Campos de cada produto:
@@ -1105,11 +1107,14 @@
       h += '<p class="c-nota-geral">Preços dos anúncios — podem variar na loja. Pagamento, entrega e garantia são feitos na loja escolhida.</p>';
       return h;
     }
-    /* Botão de compra: link real quando há linkAfiliado; inativo ("Em breve") enquanto não há. */
+    /* Botão do CARD: NUNCA aponta para loja externa. "Ver oferta" abre o
+       DETALHE do produto no site (data-open -> openQuick), com descrição,
+       fotos e a seção "Onde comprar" — único lugar com os links de
+       afiliado. Sem opções de compra, o botão fica inativo ("Em breve"). */
     function buyHtml(p, extraClass){
       var cls = 'buy' + (extraClass ? ' ' + extraClass : '');
-      if(temLink(p)){
-        return '<a class="' + cls + '" href="' + esc(p.linkAfiliado) + '" target="_blank" rel="nofollow sponsored noopener">Ver oferta</a>';
+      if(ofertasDe(p).length){
+        return '<button class="' + cls + '" type="button" data-open="' + p.id + '" aria-label="Ver oferta de ' + esc(p.titulo) + ' — abre os detalhes do produto">Ver oferta</button>';
       }
       return '<button class="' + cls + '" type="button" disabled aria-disabled="true" title="Ofertas em ativação">Em breve</button>';
     }
@@ -1685,6 +1690,8 @@
     app.addEventListener('click', function(e){
       var favBtn = e.target.closest('[data-fav]');
       if(favBtn){ toggleFav(parseInt(favBtn.getAttribute('data-fav'),10), favBtn); return; }
+      var openBtn = e.target.closest('[data-open]');
+      if(openBtn){ openQuick(parseInt(openBtn.getAttribute('data-open'),10)); return; }
       var backBtn = e.target.closest('[data-back]');
       if(backBtn){
         if(window.history.length > 1){ window.history.back(); }
@@ -1753,7 +1760,6 @@
         var p = byId(parseInt(id,10));
         if(!p) return;
         lines.push('• ' + p.titulo);
-        if(temLink(p)) lines.push('  ' + p.linkAfiliado);
       });
       lines.push('', SITE_URL);
       return lines.join('\n');
@@ -1768,8 +1774,8 @@
         box.innerHTML = ids.map(function(id){
           var p = byId(parseInt(id,10));
           if(!p) return '';
-          var linkLine = temLink(p)
-            ? '<br /><a href="' + esc(p.linkAfiliado) + '" target="_blank" rel="nofollow sponsored noopener">Ver oferta →</a>'
+          var linkLine = ofertasDe(p).length
+            ? '<br /><button type="button" data-open-detail="' + p.id + '">Ver oferta →</button>'
             : '<br /><span class="soon">Oferta em breve</span>';
           return '<div class="li"><span><span class="lt">' + esc(p.titulo) + '</span>' + linkLine +
             '</span><button type="button" data-rm="' + p.id + '">tirar</button></div>';
@@ -1777,6 +1783,8 @@
       }
     }
     $('listItems').addEventListener('click', function(e){
+      var od = e.target.closest('[data-open-detail]');
+      if(od){ closeDrawer(); openQuick(parseInt(od.getAttribute('data-open-detail'),10)); return; }
       var b = e.target.closest('[data-rm]');
       if(!b) return;
       toggleFav(parseInt(b.getAttribute('data-rm'),10), null);
@@ -1929,7 +1937,9 @@
       $('qvCat').textContent = prodLabel(p);
       $('qvSelo').textContent = p.selo || '—';
       $('qvOferta').innerHTML = ofertaHtml(p);
-      $('qvActions').innerHTML = buyHtml(p) +
+      /* Sem botão de compra aqui: dentro do detalhe, os links de afiliado
+         existem SÓ na seção "Onde comprar" (ofertaHtml, acima). */
+      $('qvActions').innerHTML =
         '<button class="btn btn-outline" id="qvFav" type="button">Guardar na minha lista</button>' +
         '<button class="x-btn" id="qvClose" type="button" aria-label="Fechar detalhes" style="margin-left:auto">✕</button>';
       $('qvFav').addEventListener('click', function(){ if(qvId != null) toggleFav(qvId, null); });
