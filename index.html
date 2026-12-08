@@ -365,20 +365,15 @@
       .about h2{margin:0 0 10px;font-size:1.8rem}
       .about p{margin:0 0 10px;color:var(--ink-soft);max-width:56ch}
       .about .bio{font-family:"Lora",serif;font-style:italic;font-size:1.08rem;color:var(--ink)}
-      .net-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-      .net-card{
-        background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;
-        text-decoration:none;color:var(--ink);box-shadow:var(--shadow);display:block;
-        transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
-      }
-      .net-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:var(--shadow-lg)}
-      .net-card .ic{width:44px;height:44px;border-radius:12px;background:var(--gold);color:#171106;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
-      .net-card svg{width:21px;height:21px;fill:currentColor}
-      .net-card b{font-size:1.05rem;display:block}
-      .net-card span{font-size:.9rem;color:var(--ink-soft)}
-      .rhythm{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-      .rhythm span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.87rem;font-weight:600;color:var(--ink-soft)}
-      .rhythm b{color:var(--gold-2)}
+      /* ---------- siga: faixa compacta de ícones ---------- */
+      .siga{flex:1 1 100%;text-align:center;padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+      .siga h2{margin:0 0 4px;font-size:1.25rem}
+      .siga .handle{color:var(--gold-2);font-weight:700;font-size:1rem;margin:0 0 16px}
+      .siga-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+      .siga a{display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;color:var(--ink-soft);font-size:.78rem;font-weight:600;min-width:56px;padding:2px}
+      .siga .ic{width:48px;height:48px;border-radius:50%;background:var(--gold);color:#171106;display:flex;align-items:center;justify-content:center;transition:background .2s ease,transform .2s ease}
+      .siga a:hover .ic,.siga a:focus-visible .ic{background:var(--gold-2);transform:translateY(-2px)}
+      .siga svg{width:22px;height:22px;fill:currentColor}
 
       footer.site{margin-top:56px;border-top:1px solid var(--line);background:var(--bg-soft)}
       footer .inner{padding:30px 0 40px;display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
@@ -444,10 +439,10 @@
       .toast.show{opacity:1;transform:translate(-50%,0)}
       @media (prefers-reduced-motion: reduce){
         html{scroll-behavior:auto}
-        .scrim, aside.drawer, .toast, .modal, .modal-scrim, .card, .store-card, .net-card, .day-item, body{transition:none}
+        .scrim, aside.drawer, .toast, .modal, .modal-scrim, .card, .store-card, .siga .ic, .day-item, body{transition:none}
         .scrim.open, aside.drawer.open, .modal-scrim.open, .modal-scrim.open .modal{animation:none}
         .fav.bump{animation:none}
-        .card:hover, .store-card:hover, .net-card:hover, .day-item:hover{transform:none}
+        .card:hover, .store-card:hover, .siga a:hover .ic, .day-item:hover{transform:none}
       }
     </style>
   </head>
@@ -666,47 +661,37 @@
         </div>
       </section>
 
-      <!-- ACOMPANHE -->
-      <section id="acompanhe">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2>Acompanhe todos os dias</h2>
-            <span class="sub">O mesmo conteúdo, em cada rede no seu formato.</span>
-          </div>
-          <div class="rule"></div>
-          <div class="net-grid">
-            <a class="net-card" href="https://www.instagram.com/raizemfe" target="_blank" rel="noopener">
-              <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></span>
-              <b>Instagram</b><span>3 posts por dia — Reels do devocional e cards com a mensagem.</span>
-            </a>
-            <a class="net-card" href="https://www.tiktok.com/@raizemfe" target="_blank" rel="noopener">
-              <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.4 2.1 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6a6.1 6.1 0 1 1-6.1-6.1c.3 0 .7 0 1 .1v3.1a3 3 0 1 0 2 2.9V3h3.1z"/></svg></span>
-              <b>TikTok</b><span>3 vídeos longos por dia, com o devocional completo narrado.</span>
-            </a>
-            <a class="net-card" href="https://x.com/raizemfe" target="_blank" rel="noopener">
-              <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.1h1.7L7.6 4.8H5.8l10.9 14.3z"/></svg></span>
-              <b>X (Twitter)</b><span>5 mensagens por dia — curtas, diretas, para reler e compartilhar.</span>
-            </a>
-            <a class="net-card" href="https://www.facebook.com/profile.php?id=61597444975596" target="_blank" rel="noopener">
-              <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.2-1.4 1.4-1.4h1.5V5.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2H8v2.8h2.5V21h3z"/></svg></span>
-              <b>Facebook</b><span>A Página do Raiz em Fé — os mesmos vídeos e mensagens, para a família toda.</span>
-            </a>
-            <a class="net-card" href="#vitrine">
-              <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 11 3.8A2 2 0 0 0 9.6 3.2H4a1 1 0 0 0-1 1v5.6c0 .5.2 1 .6 1.4l9.6 9.6a2 2 0 0 0 2.8 0l4.6-4.6a2 2 0 0 0 0-2.8zM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8z"/></svg></span>
-              <b>Canal de ofertas</b><span>As ofertas da vitrine, reunidas num só lugar: Bíblias, livros e presentes com desconto.</span>
-            </a>
-          </div>
-          <div class="rhythm" aria-label="Horários de publicação">
-            <span>X · <b>8h, 11h, 14h, 17h e 20h</b></span>
-            <span>TikTok · <b>8h, 13h e 19h</b></span>
-            <span>Instagram · <b>9h, 14h e 20h</b></span>
-          </div>
-        </div>
-      </section>
     </main>
 
     <footer class="site">
       <div class="wrap inner">
+        <!-- SIGA · faixa compacta de ícones -->
+        <div class="siga" id="acompanhe">
+          <h2>Siga o Raiz em Fé</h2>
+          <p class="handle">@raizemfe</p>
+          <div class="siga-row">
+            <a href="https://www.instagram.com/raizemfe" target="_blank" rel="noopener" aria-label="Instagram do Raiz em Fé (@raizemfe)">
+              <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></span>
+              Instagram
+            </a>
+            <a href="https://www.tiktok.com/@raizemfe" target="_blank" rel="noopener" aria-label="TikTok do Raiz em Fé (@raizemfe)">
+              <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.4 2.1 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6a6.1 6.1 0 1 1-6.1-6.1c.3 0 .7 0 1 .1v3.1a3 3 0 1 0 2 2.9V3h3.1z"/></svg></span>
+              TikTok
+            </a>
+            <a href="https://x.com/raizemfe" target="_blank" rel="noopener" aria-label="X (Twitter) do Raiz em Fé (@raizemfe)">
+              <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.1h1.7L7.6 4.8H5.8l10.9 14.3z"/></svg></span>
+              X
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61597444975596" target="_blank" rel="noopener" aria-label="Facebook do Raiz em Fé (@raizemfe)">
+              <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.2-1.4 1.4-1.4h1.5V5.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2H8v2.8h2.5V21h3z"/></svg></span>
+              Facebook
+            </a>
+            <a href="#vitrine" aria-label="Ofertas da vitrine do Raiz em Fé">
+              <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 11 3.8A2 2 0 0 0 9.6 3.2H4a1 1 0 0 0-1 1v5.6c0 .5.2 1 .6 1.4l9.6 9.6a2 2 0 0 0 2.8 0l4.6-4.6a2 2 0 0 0 0-2.8zM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8z"/></svg></span>
+              Ofertas
+            </a>
+          </div>
+        </div>
         <div>
           <p class="fv">“A raiz não aparece, mas é ela que segura a árvore em pé.”</p>
           <small>Raiz em Fé · @raizemfe no Instagram, TikTok e X · Colossenses 2:7</small>
