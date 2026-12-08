@@ -17,14 +17,18 @@
     <style>
       /* ============ IDENTIDADE: TEMA CLARO — BRANCO, CREME, MARROM RAIZ E VERDE ESCURO ============ */
       :root{
-        --bg:#FFFFFF;
-        --bg-soft:#2E4B3A;
+        --bg:#FAF7F2;
+        --bg-soft:#1B3B26;
         --surface:#FFFFFF;
-        --surface-2:#FAF6EF;
-        --ink:#2B2118;
+        --surface-2:#F3EDE2;
+        --ink:#24150C;
         --ink-soft:#5C4A38;
-        --gold:#8B5A2B;
-        --gold-2:#6E4520;
+        --gold:#265336;
+        --gold-2:#1B3B26;
+        --brown:#3B2314;
+        --brown-deep:#24150C;
+        --green:#265336;
+        --green-deep:#1B3B26;
         --gold-deep:#C9B99A;
         --gold-soft:#F7EEDD;
         --gold-accent:#C9A227;
@@ -53,11 +57,11 @@
       /* ---------- header: faixa + logo centrada + busca em pílula ---------- */
       header.site{
         position:sticky;top:0;z-index:40;
-        background:#2E4B3A;
+        background:#1B3B26;
         border-bottom:1px solid var(--line);
       }
       .announce{
-        background:#8B5A2B;color:#FFFFFF;text-align:center;
+        background:#3B2314;color:#FFFFFF;text-align:center;
         font-size:.86rem;font-weight:600;letter-spacing:.02em;line-height:1.3;
         padding:8px 16px;
       }
@@ -390,6 +394,47 @@
       .affiliate-note b{color:var(--gold-2);display:block;margin-bottom:6px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
       .affiliate-note p{margin:0}
 
+      /* ---------- vitrine de afiliados (home) ---------- */
+      .vitrine-toolbar{display:flex;flex-direction:column;gap:14px;margin-bottom:6px}
+      .vitrine-toolbar .chips{display:flex;gap:8px;flex-wrap:wrap}
+      .chip{
+        font:inherit;font-weight:700;font-size:.92rem;border-radius:999px;padding:10px 16px;min-height:48px;
+        border:1px solid var(--line);background:var(--surface);color:var(--ink);
+        transition:background .2s ease,border-color .2s ease,color .2s ease;
+      }
+      .chip:hover{border-color:var(--green)}
+      .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#FFFFFF}
+      .vit-tools{display:flex;gap:10px;flex-wrap:wrap}
+      .vit-search{flex:1 1 230px}
+      .vit-search input{
+        width:100%;font:inherit;font-size:1rem;padding:12px 18px;border-radius:999px;min-height:48px;
+        border:1px solid var(--line);background:var(--surface);color:var(--ink);min-width:0;
+      }
+      .vit-search input::placeholder{color:#8A7B68}
+      .vit-search input:focus{outline:3px solid rgba(38,83,54,.35);outline-offset:1px}
+      .vit-sort{
+        font:inherit;font-weight:600;font-size:.95rem;padding:12px 14px;border-radius:999px;min-height:48px;
+        border:1px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%;
+      }
+      .card .desc{
+        color:var(--ink-soft);font-size:.92rem;margin:0;
+        display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+      }
+      .plat-row{display:flex;gap:6px;flex-wrap:wrap}
+      .plat{
+        font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+        border-radius:6px;padding:4px 8px;background:var(--surface-2);border:1px solid var(--line);color:var(--brown);
+      }
+      .actions-col{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+      .buy-shopee{background:var(--green);border-color:var(--green);color:#FFFFFF}
+      a.buy-shopee:hover{background:var(--green-deep);border-color:var(--green-deep)}
+      .buy-ml{background:var(--surface);border-color:var(--brown);color:var(--brown)}
+      a.buy-ml:hover{background:#F3EDE2;border-color:var(--brown-deep);color:var(--brown-deep)}
+      .actions-col .buy{width:100%}
+      .soon-note{font-size:.8rem;color:var(--ink-soft);margin:0}
+      .fav-row{display:flex;align-items:center;gap:10px}
+      .fav-row .fav-label{font-size:.85rem;color:var(--ink-soft);font-weight:600}
+
       /* ---------- lojas / sobre / autores ---------- */
       .stores{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
       .store-card{
@@ -618,7 +663,7 @@
     <nav class="menu-panel" id="menuPanel" aria-label="Menu do site">
       <div class="menu-top">
         <span class="menu-title">RAIZ EM FÉ</span>
-        <button class="menu-close" id="menuClose" type="button" aria-label="Fechar menu">Close <span class="x" aria-hidden="true">✕</span></button>
+        <button class="menu-close" id="menuClose" type="button" aria-label="Fechar menu">Fechar <span class="x" aria-hidden="true">✕</span></button>
       </div>
       <div class="menu-links">
         <a href="#/livros">Livro <span class="arr" aria-hidden="true">→</span></a>
@@ -825,6 +870,166 @@
       {id:39, titulo:"Ecobag “The God of Hope”", categoria:"presentes", subs:[], loja:"Shopee", selo:"Para o dia a dia", paraQuem:"Para carregar compras, Bíblia e caderno: ecobag com “The God of Hope” estampado — o Deus da esperança no seu dia.", preco:34.90, precoAntigo:49.90, desconto:null, precoTexto:null, precoTextoAntigo:null, imagemUrl:"", linkAfiliado:""},
       {id:40, titulo:"Abas Adesivas para Bíblia", categoria:"biblias", subs:[], loja:"Mercado Livre", selo:"Acessório de estudo", paraQuem:"Para achar qualquer livro da Bíblia em segundos: abas adesivas que mudam o estudo — o acessório mais útil da vitrine.", preco:9.69, precoAntigo:null, desconto:"−50%", precoTexto:null, precoTextoAntigo:null, imagemUrl:"", linkAfiliado:""}
     ];
+
+    /* =====================================================================
+       VITRINE DE AFILIADOS — PRODUTOS_RAIZ_EM_FE
+       ---------------------------------------------------------------------
+       Esta é a vitrine principal da home (Shopee e Mercado Livre).
+       Para colocar um produto no ar, cole os SEUS links de afiliado nos
+       campos abaixo — é só isso:
+
+         linkShopee:       seu link de afiliado da Shopee.
+         linkMercadoLivre: seu link de afiliado do Mercado Livre.
+
+       Enquanto um link estiver "" (vazio), o botão daquela loja aparece
+       como "em ativação" (não clicável) — nada de link falso no ar.
+       Assim que você colar o link, o botão vira automaticamente um <a>
+       clicável com target="_blank" e rel="nofollow sponsored noopener".
+
+       Campos de cada produto:
+         id           número único (igual ao do catálogo PRODUTOS acima,
+                      para o coração conversar com a "Minha lista")
+         titulo       nome do produto
+         categoria    "biblias" | "teologia" | "ansiedade" | "devocionais"
+         selo         selo curto no topo do card (ex.: "Em alta")
+         descricao    2 linhas: para quem é + qual necessidade atende
+         imagem       URL da foto oficial ("" = espaço elegante da marca)
+         linkShopee / linkMercadoLivre   seus links de afiliado
+         plataformas  lojas exibidas no card: ["Shopee"], ["Mercado Livre"]
+                      ou as duas
+         ordem        ordem dos destaques na ordenação padrão
+       ===================================================================== */
+    var PRODUTOS_RAIZ_EM_FE = [
+      {id:16, titulo:"Bíblia Lettering NVI", categoria:"biblias", selo:"Em alta", descricao:"Para presentear e para o estudo diário: capa em lettering na Nova Versão Internacional, bonita por fora e prática por dentro.", imagem:"", linkShopee:"", linkMercadoLivre:"", plataformas:["Shopee"], ordem:1},
+      {id:12, titulo:"Bíblia Premium ARC Letra Hipergigante com Zíper", categoria:"biblias", selo:"Letra grande", descricao:"Para quem tem dificuldade com letras pequenas: letra hipergigante na tradução ARC, com zíper para proteger — conforto de leitura.", imagem:"", linkShopee:"", linkMercadoLivre:"", plataformas:["Shopee"], ordem:2},
+      {id:11, titulo:"Bíblia Anote a Palavra", categoria:"biblias", selo:"Bíblia de Estudo", descricao:"Para quem estuda sublinhando e escrevendo: margens com espaço para anotações, para guardar o que Deus falou com você.", imagem:"", linkShopee:"", linkMercadoLivre:"", plataformas:["Mercado Livre"], ordem:3},
+      {id:10, titulo:"Bíblia da Mulher Segundo o Coração de Deus", categoria:"biblias", selo:"Presente cristão", descricao:"Para presentear uma mulher de fé (ou se presentear): Bíblia pensada para o público feminino, entre as mais procuradas.", imagem:"", linkShopee:"", linkMercadoLivre:"", plataformas:["Shopee"], ordem:4},
+      {id:1, titulo:"Cristianismo Puro e Simples", categoria:"teologia", selo:"Teologia", descricao:"Para quem está começando na fé ou quer voltar ao essencial: C. S. Lewis apresenta o cristianismo com clareza rara, sem rodeio.", imagem:"", linkShopee:"", linkMercadoLivre:"", plataformas:["Shopee"], ordem:5},
+      {id:6, titulo:"Teologia Sistemática Contemporânea", categoria:"teologia", selo:"Teologia", descricao:"Para quem quer sair do raso: teologia organizada por temas, em linguagem contemporânea, para estudo sério da fé.", imagem:"", linkShopee:"", linkMercadoLivre:"", plataformas:["Mercado Livre"], ordem:6},
+      {id:5, titulo:"O Livro de Enoque", categoria:"teologia", selo:"Estudo bíblico", descricao:"Para estudantes da Bíblia curiosos sobre os textos antigos: edição do livro atribuído a Enoque, para ler com discernimento.", imagem:"", linkShopee:"", linkMercadoLivre:"", plataformas:["Shopee"], ordem:7},
+      {id:2, titulo:"Davi — O Homem Segundo o Coração de Deus", categoria:"teologia", selo:"História bíblica", descricao:"Para quem admira Davi e quer aprender com seus acertos e quedas: biografia bíblica de Hernandes Dias Lopes, direta e edificante.", imagem:"", linkShopee:"", linkMercadoLivre:"", plataformas:["Mercado Livre"], ordem:8},
+      {id:8, titulo:"Eu, Minhas Lutas Internas e Deus", categoria:"ansiedade", selo:"Ansiedade", descricao:"Para quem enfrenta ansiedade e lutas por dentro: leitura acolhedora que coloca as emoções diante de Deus, sem culpa.", imagem:"", linkShopee:"", linkMercadoLivre:"", plataformas:["Shopee"], ordem:9},
+      {id:7, titulo:"Devocional Quarto de Guerra", categoria:"ansiedade", selo:"Oração e paz", descricao:"Para quem ora pela família e pelas batalhas do dia a dia: devocionais de oração curtos e diretos para o seu momento com Deus.", imagem:"", linkShopee:"", linkMercadoLivre:"", plataformas:["Shopee"], ordem:10},
+      {id:23, titulo:"Devocional Esperança", categoria:"ansiedade", selo:"Ansiedade", descricao:"Para presentear alguém que precisa de esperança — ou para os seus dias difíceis: devocional feito para acalmar o coração.", imagem:"", linkShopee:"", linkMercadoLivre:"", plataformas:["Mercado Livre"], ordem:11},
+      {id:25, titulo:"Pote de Esperança — 126 versículos", categoria:"ansiedade", selo:"Para dias difíceis", descricao:"Para ter no canto de oração ou presentear: pote de vidro com 126 versículos organizados por 6 emoções — um para cada dia difícil.", imagem:"", linkShopee:"", linkMercadoLivre:"", plataformas:["Shopee"], ordem:12},
+      {id:19, titulo:"Devocional Talmidim", categoria:"devocionais", selo:"Devocional diário", descricao:"Para quem quer caminhar como discípulo de Jesus, dia após dia: devocional de formação, um passo de cada vez.", imagem:"", linkShopee:"", linkMercadoLivre:"", plataformas:["Mercado Livre"], ordem:13},
+      {id:20, titulo:"Devocional Filhas Antes de Tudo", categoria:"devocionais", selo:"Para mulheres", descricao:"Para mulheres lembrarem, antes de qualquer papel, que são filhas: devocional de identidade e descanso em Deus.", imagem:"", linkShopee:"", linkMercadoLivre:"", plataformas:["Shopee"], ordem:14},
+      {id:26, titulo:"Kit Devocional + Pote de Esperança", categoria:"devocionais", selo:"Kit presenteável", descricao:"Para um presente completo e pronto: devocional e pote de versículos juntos em um kit só.", imagem:"", linkShopee:"", linkMercadoLivre:"", plataformas:["Mercado Livre"], ordem:15},
+      {id:27, titulo:"Combo Esperançar 6 itens", categoria:"devocionais", selo:"Presente completo", descricao:"Para datas especiais: caixa presente + pote + devocional + marca-texto + ecobag + vela — o presente cristão completo.", imagem:"", linkShopee:"", linkMercadoLivre:"", plataformas:["Shopee"], ordem:16}
+    ];
+    var VIT_CATS = [
+      {slug:"todas", nome:"Todas"},
+      {slug:"biblias", nome:"Bíblias"},
+      {slug:"teologia", nome:"Teologia"},
+      {slug:"ansiedade", nome:"Ansiedade & Saúde Emocional"},
+      {slug:"devocionais", nome:"Devocionais & Presentes"}
+    ];
+    var VIT_CATLABEL = {biblias:"Bíblias", teologia:"Teologia", ansiedade:"Ansiedade & Saúde Emocional", devocionais:"Devocionais & Presentes"};
+    var VIT_TIPO = {biblias:"Bíblia", teologia:"Livro", ansiedade:"Livro", devocionais:"Devocional"};
+    var vitState = {cat:"todas", q:"", sort:"destaque"};
+    function vitrineFiltrada(){
+      var list = PRODUTOS_RAIZ_EM_FE.filter(function(p){
+        if(vitState.cat !== "todas" && p.categoria !== vitState.cat) return false;
+        if(vitState.q){
+          var hay = normBusca(p.titulo + " " + p.descricao + " " + (p.selo || "") + " " + VIT_CATLABEL[p.categoria] + " " + p.plataformas.join(" "));
+          if(hay.indexOf(normBusca(vitState.q)) === -1) return false;
+        }
+        return true;
+      });
+      if(vitState.sort === "az") list.sort(function(a,b){ return a.titulo.localeCompare(b.titulo, "pt-BR"); });
+      else if(vitState.sort === "za") list.sort(function(a,b){ return b.titulo.localeCompare(a.titulo, "pt-BR"); });
+      else list.sort(function(a,b){ return a.ordem - b.ordem; });
+      return list;
+    }
+    function vitrineImgHtml(p){
+      var h = '<div class="pimg">' +
+        '<div class="fallback" aria-hidden="true">' +
+          '<span class="cross">✝</span>' +
+          '<span class="mono">' + esc(p.titulo.charAt(0)) + '</span>' +
+          '<span class="ftipo">' + esc(VIT_TIPO[p.categoria]) + '</span>' +
+        '</div>';
+      if(p.imagem){
+        h += '<img src="' + esc(p.imagem) + '" alt="Foto de ' + esc(p.titulo) + '" loading="lazy" style="object-fit:contain" onerror="this.style.display=\'none\'" />';
+      }
+      if(p.selo) h += '<span class="selo">' + esc(p.selo) + '</span>';
+      return h + '</div>';
+    }
+    /* Botão de cada loja: <a> clicável quando há link de afiliado;
+       "em ativação" (não clicável) enquanto o link estiver vazio. */
+    function vitrineBuyHtml(p){
+      var temAlgum = false;
+      var h = p.plataformas.map(function(loja){
+        var url = loja === "Shopee" ? p.linkShopee : p.linkMercadoLivre;
+        var rotulo = loja === "Shopee" ? "Ver na Shopee" : "Conferir no Mercado Livre";
+        var cls = loja === "Shopee" ? "buy buy-shopee" : "buy buy-ml";
+        if(url && String(url).trim()){
+          temAlgum = true;
+          return '<a class="' + cls + '" href="' + esc(url) + '" target="_blank" rel="nofollow sponsored noopener">' + rotulo + '</a>';
+        }
+        return '<button class="' + cls + '" type="button" disabled aria-disabled="true" title="Link de afiliado em ativação">' + rotulo + '</button>';
+      }).join('');
+      if(!temAlgum) h += '<p class="soon-note">Links de afiliado em ativação — em breve dá pra comprar por aqui.</p>';
+      return h;
+    }
+    function vitrineCardHtml(p){
+      var fav = wishlist[p.id] ? 'true' : 'false';
+      return '<article class="card" data-card="' + p.id + '" tabindex="0" role="button" aria-label="Ver detalhes de ' + esc(p.titulo) + '">' +
+        vitrineImgHtml(p) +
+        '<div class="body">' +
+          '<div class="plat-row">' + p.plataformas.map(function(l){ return '<span class="plat">' + esc(l) + '</span>'; }).join('') + '</div>' +
+          '<h3>' + esc(p.titulo) + '</h3>' +
+          '<p class="desc">' + esc(p.descricao) + '</p>' +
+          '<div class="actions-col">' + vitrineBuyHtml(p) + '</div>' +
+          '<div class="fav-row">' +
+            '<button class="fav" type="button" data-fav="' + p.id + '" aria-pressed="' + fav + '" aria-label="Guardar ' + esc(p.titulo) + ' na minha lista">♥</button>' +
+            '<span class="fav-label">Guardar na minha lista</span>' +
+          '</div>' +
+        '</div></article>';
+    }
+    function renderVitrine(){
+      var grid = $('vitGrid');
+      if(!grid) return;
+      var list = vitrineFiltrada();
+      $('vitCount').textContent = countText(list.length, 'produto na vitrine', 'produtos na vitrine') +
+        (vitState.cat !== 'todas' ? ' · ' + VIT_CATLABEL[vitState.cat] : '') +
+        (vitState.q ? ' · busca: “' + vitState.q + '”' : '');
+      grid.innerHTML = list.length
+        ? '<div class="grid">' + list.map(vitrineCardHtml).join('') + '</div>'
+        : '<div class="empty"><p><b>Nada por aqui com esse filtro.</b><br />Tente outra palavra — por exemplo: Bíblia, teologia, ansiedade, presente.</p></div>';
+    }
+    function initVitrine(){
+      if(!$('vitGrid')) return;
+      var chips = document.querySelectorAll('[data-vcat]');
+      for(var i=0;i<chips.length;i++){
+        chips[i].addEventListener('click', function(){
+          vitState.cat = this.getAttribute('data-vcat');
+          var all = document.querySelectorAll('[data-vcat]');
+          for(var j=0;j<all.length;j++) all[j].setAttribute('aria-pressed', all[j] === this ? 'true' : 'false');
+          renderVitrine();
+        });
+      }
+      $('vitSearch').addEventListener('input', function(){
+        vitState.q = this.value.trim();
+        renderVitrine();
+      });
+      $('vitSort').addEventListener('change', function(){
+        vitState.sort = this.value;
+        renderVitrine();
+      });
+      var linkBtns = document.querySelectorAll('[data-vcat-link]');
+      for(var k=0;k<linkBtns.length;k++){
+        linkBtns[k].addEventListener('click', function(){
+          var cat = this.getAttribute('data-vcat-link');
+          vitState.cat = cat;
+          var all2 = document.querySelectorAll('[data-vcat]');
+          for(var m=0;m<all2.length;m++) all2[m].setAttribute('aria-pressed', all2[m].getAttribute('data-vcat') === cat ? 'true' : 'false');
+          renderVitrine();
+          var sec = $('vitrine');
+          if(sec) sec.scrollIntoView({behavior: prefersReducedMotion() ? 'auto' : 'smooth'});
+        });
+      }
+      renderVitrine();
+    }
 
     /* ================= devocionais ================= */
     var DEVOCIONAIS = [
@@ -1103,6 +1308,29 @@
           '</div>' +
         '</div></div></div>';
 
+      h += '<section class="blk" id="vitrine"><div class="wrap">' +
+        '<div class="sec-head"><h2>Vitrine Raiz em Fé</h2><span class="sub">Bíblias, teologia, ansiedade e devocionais — escolhidos a dedo e vendidos pela Shopee e pelo Mercado Livre, sem estoque próprio.</span></div>' +
+        '<div class="rule"></div>' +
+        '<div class="vitrine-toolbar">' +
+          '<div class="chips" role="group" aria-label="Filtrar a vitrine por categoria">' +
+            VIT_CATS.map(function(c){
+              return '<button class="chip" type="button" data-vcat="' + c.slug + '" aria-pressed="' + (c.slug === 'todas' ? 'true' : 'false') + '">' + esc(c.nome) + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div class="vit-tools">' +
+            '<div class="vit-search"><input type="search" id="vitSearch" placeholder="Buscar na vitrine: ansiedade, teologia, Bíblia…" aria-label="Buscar na vitrine" autocomplete="off" /></div>' +
+            '<select class="vit-sort" id="vitSort" aria-label="Ordenar produtos da vitrine">' +
+              '<option value="destaque">Ordenar: destaques</option>' +
+              '<option value="az">Nome: A a Z</option>' +
+              '<option value="za">Nome: Z a A</option>' +
+            '</select>' +
+          '</div>' +
+        '</div>' +
+        '<p class="count-line" id="vitCount"></p>' +
+        '<div id="vitGrid"></div>' +
+        '<div class="affiliate-note" role="note"><b>Transparência · Afiliados Shopee e Mercado Livre</b><p>O Raiz em Fé participa dos programas de afiliados da <strong>Shopee</strong> e do <strong>Mercado Livre</strong>. Ao comprar pelos links desta vitrine, podemos receber uma comissão — sempre <strong>sem nenhum custo adicional para você</strong>. Preços e disponibilidade são os da loja oficial e podem mudar a qualquer momento.</p></div>' +
+        '</div></section>';
+
       h += '<section class="blk"><div class="wrap">' +
         '<div class="sec-head"><h2>Encontre sua próxima leitura</h2><span class="sub">Escolha pelo momento, pela pessoa ou pelo tipo de leitura.</span></div>' +
         '<div class="rule"></div>' +
@@ -1117,6 +1345,18 @@
         '<div class="rule"></div>' +
         '<div class="shelf"><div class="rail" aria-label="Prévia dos mais vendidos">' + mv.map(cardHtml).join('') + '</div></div>' +
         '</div></section>';
+
+      h += '<section class="blk"><div class="wrap">' +
+        '<div class="faith-card" aria-label="Reflexão: fé para os dias de ansiedade">' +
+          '<p class="k">Reflexão · Ansiedade e fé prática</p>' +
+          '<blockquote>“Não andeis ansiosos por coisa alguma; antes, em tudo, sejam os vossos pedidos conhecidos diante de Deus.”</blockquote>' +
+          '<p class="ref">Filipenses 4:6</p>' +
+          '<p style="margin:0 0 20px;max-width:62ch">Quando a mente não desliga, a Palavra não manda você se culpar — manda trocar a preocupação pela oração, um dia de cada vez, com raiz. Na vitrine, separamos as leituras feitas para esses dias: devocionais curtos, versículos para guardar e livros que colocam as emoções diante de Deus.</p>' +
+          '<div class="row">' +
+            '<button class="btn btn-gold btn-sm" type="button" data-vcat-link="ansiedade">Ver leituras para ansiedade</button>' +
+            '<a class="btn btn-light btn-sm" href="#/blog">Ler o devocional de hoje</a>' +
+          '</div>' +
+        '</div></div></section>';
 
       h += '<section class="blk"><div class="wrap">' +
         '<div class="sec-head"><h2>Palavra do Dia</h2><a class="more" href="#/blog">Ir para o Blog →</a></div>' +
@@ -1283,13 +1523,19 @@
         '</div>';
       return h;
     }
+    /* Busca sem acento: "biblia" encontra "Bíblia", "oracao" encontra "Oração".
+       Normaliza o termo digitado e o texto dos produtos removendo os sinais
+       diacríticos (NFD + faixa U+0300–U+036F) e igualando maiúsculas. */
+    function normBusca(s){
+      return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
     function screenBusca(q){
       var query = (q || '').trim();
       var list = [];
       if(query){
-        var ql = query.toLowerCase();
+        var ql = normBusca(query);
         list = PRODUTOS.filter(function(p){
-          var hay = (p.titulo + ' ' + p.paraQuem + ' ' + (p.selo || '') + ' ' + (p.autor || '') + ' ' + CATLABEL[p.categoria] + ' ' + p.subs.map(function(s){ return subNome(s) || ''; }).join(' ')).toLowerCase();
+          var hay = normBusca(p.titulo + ' ' + p.paraQuem + ' ' + (p.selo || '') + ' ' + (p.autor || '') + ' ' + CATLABEL[p.categoria] + ' ' + p.subs.map(function(s){ return subNome(s) || ''; }).join(' '));
           return hay.indexOf(ql) !== -1;
         });
       }
@@ -1465,7 +1711,7 @@
       var r = parseHash();
       var p = r.parts;
       var html, after = null;
-      if(p.length === 0){ html = screenHome(); }
+      if(p.length === 0){ html = screenHome(); after = initVitrine; }
       else if(p[0] === 'livros' && p.length === 1){ html = screenLivros(); }
       else if(p[0] === 'livros' && p.length === 2){ html = screenLivroSub(p[1]); }
       else if(p[0] === 'biblia' && p.length === 1){ html = screenBiblia(); }
