@@ -467,6 +467,26 @@
       footer small{color:var(--ink-soft);display:block;margin-top:6px;font-style:normal;font-family:"Public Sans",sans-serif;font-size:.85rem}
       footer .affiliate-note{flex:1 1 100%;margin-top:6px}
 
+      /* ---------- página direta do produto (link compartilhável) ---------- */
+      .prod-detail{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+      @media (max-width:860px){ .prod-detail{grid-template-columns:1fr} }
+      .prod-media{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+      .prod-media .gal{border-radius:0}
+      .prod-media .pimg{border-radius:0}
+      .prod-info h1{font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.2;margin:0 0 8px;font-weight:700}
+      .prod-info .prod-selo{font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);margin:0 0 14px}
+      .prod-info .why{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 16px}
+      .prod-info .why b{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);margin-bottom:5px}
+      .prod-info .why p{margin:0;font-size:.96rem}
+      .prod-info dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0 0 18px;font-size:.94rem}
+      .prod-info dt{font-weight:700;color:var(--ink-soft)}
+      .prod-info dd{margin:0}
+      .prod-actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+      .prod-linkbox{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 16px}
+      .prod-linkbox b{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);margin-bottom:6px}
+      .prod-linkbox a{font-weight:700;word-break:break-all}
+      .prod-linkbox p{margin:6px 0 0;font-size:.88rem;color:var(--ink-soft)}
+
       /* ---------- lista drawer ---------- */
       .scrim{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;z-index:50}
       .scrim.open{display:block;animation:fade-in .2s ease}
@@ -1633,6 +1653,153 @@
       drawFaith();
     }
 
+    /* ================= página direta do produto: #/produto/<id> =================
+       TODOS os produtos têm link direto neste formato — Bíblias, devocionais,
+       livros e presentes. O link abre esta página de detalhe, com galeria,
+       descrição e a seção "Onde comprar" (Mercado Livre / Shopee quando o
+       produto tem oferta). Ex.: Bíblia Lettering NVI (id 16) =
+       https://www.raizemfe.com.br/#/produto/16 */
+    function produtoUrl(id){ return SITE_URL + '/#/produto/' + id; }
+    function prodMediaHtml(p){
+      var fotos = fotosDe(p);
+      var itens = galItens(p);
+      if(itens.length < 2) return imgHtml(p);
+      var first = itens[0];
+      var mainInner = first.tipo === 'video'
+        ? '<a class="vthumb-link" href="' + esc(first.link) + '" target="_blank" rel="nofollow sponsored noopener" aria-label="Assistir ao vídeo de ' + esc(p.titulo) + ' no anúncio"><img src="' + esc(first.src) + '" alt="Vídeo de ' + esc(p.titulo) + '" /><span class="vplay"><span class="vicon" aria-hidden="true">▶</span>Assistir ao vídeo no anúncio</span></a>'
+        : '<img src="' + esc(first.src) + '" alt="Foto de ' + esc(p.titulo) + '" />';
+      var h = '<div class="gal">' +
+        '<div class="gal-main">' +
+          '<div id="prodGalMain">' + mainInner + '</div>' +
+          '<button class="gal-nav prev" type="button" data-prod-galnav="-1" aria-label="Foto anterior">‹</button>' +
+          '<button class="gal-nav next" type="button" data-prod-galnav="1" aria-label="Próxima foto">›</button>' +
+          '<span class="gal-count" id="prodGalCount">1 / ' + itens.length + '</span>' +
+        '</div>' +
+        '<span class="gal-label">Fotos do produto — ' + fotos.length + ' fotos' + (p.videoThumb ? ' · vídeo' : '') + '</span>' +
+        '<div class="gal-thumbs" role="group" aria-label="Fotos do produto">';
+      itens.forEach(function(it, i){
+        var isVideo = it.tipo === 'video';
+        h += '<button class="gal-thumb" type="button" data-prod-gal="' + i + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '" aria-label="' + (isVideo ? 'Ver o vídeo do produto' : 'Ver foto ' + (i + 1) + ' de ' + itens.length) + '"><img src="' + esc(it.src) + '" alt="" loading="lazy" />' + (isVideo ? '<span class="tplay" aria-hidden="true">▶</span>' : '') + '</button>';
+      });
+      return h + '</div></div>';
+    }
+    function prodVideoHtml(p){
+      var vids = videosDe(p);
+      if(!vids.length) return '';
+      var vh = '';
+      vids.forEach(function(v, vi){
+        vh += '<span class="vlabel">' + (vids.length > 1 ? 'Vídeo do produto ' + (vi + 1) + ' de ' + vids.length : 'Vídeo do produto') + '</span>';
+        if(v.youtube){
+          vh += '<div class="vyt"><iframe class="qvVideoYt" src="' + esc(v.youtube) + '" title="Vídeo de ' + esc(p.titulo) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+        } else if(v.src){
+          vh += '<video class="qvVideoEl" controls preload="none" playsinline' + (v.capa ? ' poster="' + esc(v.capa) + '"' : '') + '>' +
+              '<source src="' + esc(v.src) + '" type="video/mp4" />' +
+            '</video>' +
+            '<a class="vfallback" href="' + esc(p.linkAfiliado || '#') + '" target="_blank" rel="nofollow sponsored noopener" hidden>' +
+              (v.capa ? '<img src="' + esc(v.capa) + '" alt="Capa do vídeo de ' + esc(p.titulo) + '" loading="lazy" />' : '') +
+              '<span class="vplay"><span class="vicon" aria-hidden="true">▶</span>Assistir ao vídeo no anúncio</span>' +
+            '</a>';
+        }
+      });
+      return vh;
+    }
+    function screenProduto(p){
+      var catHref = p.categoria === 'biblias' ? '#/biblia' : (p.categoria === 'presentes' ? '#/' : '#/livros');
+      var catNome = p.categoria === 'biblias' ? 'Bíblia' : (p.categoria === 'presentes' ? 'Presentes' : 'Livros');
+      var ofertas = ofertasDe(p);
+      var comprar = ofertas.length ? ofertaHtml(p)
+        : '<span class="c-title">Onde comprar</span><p class="c-nota-geral">Ofertas deste título ainda estão em ativação. Volte em breve — ou guarde na sua lista para não perder.</p>';
+      var dl = '<dl><dt>Categoria</dt><dd>' + esc(prodLabel(p)) + '</dd><dt>Selo</dt><dd>' + esc(p.selo || '—') + '</dd>' +
+        (p.autor ? '<dt>Autor</dt><dd>' + esc(p.autor) + '</dd>' : '') + '</dl>';
+      return '<div class="wrap screen">' +
+        backHtml(catHref) +
+        crumbsHtml([{nome:'Início', href:'#/'}, {nome:catNome, href:catHref}, {nome:prodLabel(p)}, {nome:p.titulo}]) +
+        '<div class="prod-detail">' +
+          '<div class="prod-media" id="prodMedia">' + prodMediaHtml(p) + '</div>' +
+          '<div class="prod-info">' +
+            (p.selo ? '<p class="prod-selo">' + esc(p.selo) + ' · ' + esc(CATLABEL[p.categoria]) + '</p>' : '<p class="prod-selo">' + esc(CATLABEL[p.categoria]) + '</p>') +
+            '<h1>' + esc(p.titulo) + '</h1>' +
+            '<div class="why"><b>Para quem é · por que o @raizemfe recomenda</b><p>' + esc(p.paraQuem) + '</p></div>' +
+            dl +
+            '<div class="comprar">' + comprar + '</div>' +
+            '<div class="prod-actions">' +
+              '<button class="btn btn-outline" id="prodFav" type="button">Guardar na minha lista</button>' +
+            '</div>' +
+            '<div class="prod-linkbox">' +
+              '<b>Link direto deste produto</b>' +
+              '<a href="#/produto/' + p.id + '">' + esc(produtoUrl(p.id)) + '</a>' +
+              '<p>Quem abrir este link cai direto nesta página e escolhe onde comprar.</p>' +
+              '<div class="prod-actions" style="margin:12px 0 0"><button class="btn btn-gold btn-sm" id="prodCopyLink" type="button">Copiar link deste produto</button></div>' +
+            '</div>' +
+            '<div class="qv-video" id="prodVideo">' + prodVideoHtml(p) + '</div>' +
+          '</div>' +
+        '</div></div>';
+    }
+    function screenProdutoNaoEncontrado(){
+      return '<div class="wrap screen">' +
+        backHtml('#/') +
+        pageHead('Produto não encontrado', null) +
+        '<div class="empty"><p><b>Este link não leva a um produto da vitrine.</b><br />Confira o endereço ou explore as Bíblias e os livros do Raiz em Fé.</p></div>' +
+        '<div class="prod-actions" style="margin-top:16px"><a class="btn btn-gold" href="#/biblia">Ver Bíblias</a><a class="btn btn-outline" href="#/">Voltar ao início</a></div>' +
+        '</div>';
+    }
+    function initProdutoPage(p){
+      var media = $('prodMedia');
+      var itens = galItens(p);
+      if(media && itens.length > 1){
+        var galIdx = 0;
+        var showFoto = function(i){
+          galIdx = ((i % itens.length) + itens.length) % itens.length;
+          var wrap = $('prodGalMain');
+          var it = itens[galIdx];
+          if(wrap){
+            wrap.innerHTML = it.tipo === 'video'
+              ? '<a class="vthumb-link" href="' + esc(it.link) + '" target="_blank" rel="nofollow sponsored noopener" aria-label="Assistir ao vídeo de ' + esc(p.titulo) + ' no anúncio"><img src="' + esc(it.src) + '" alt="Vídeo de ' + esc(p.titulo) + '" /><span class="vplay"><span class="vicon" aria-hidden="true">▶</span>Assistir ao vídeo no anúncio</span></a>'
+              : '<img src="' + esc(it.src) + '" alt="Foto de ' + esc(p.titulo) + '" />';
+          }
+          var cnt = $('prodGalCount');
+          if(cnt) cnt.textContent = (galIdx + 1) + ' / ' + itens.length;
+          var thumbs = media.querySelectorAll('[data-prod-gal]');
+          for(var t = 0; t < thumbs.length; t++) thumbs[t].setAttribute('aria-pressed', t === galIdx ? 'true' : 'false');
+        };
+        media.addEventListener('click', function(e){
+          var nav = e.target.closest('[data-prod-galnav]');
+          if(nav){ showFoto(galIdx + parseInt(nav.getAttribute('data-prod-galnav'), 10)); return; }
+          var b = e.target.closest('[data-prod-gal]');
+          if(b) showFoto(parseInt(b.getAttribute('data-prod-gal'), 10));
+        });
+        var touchX = null;
+        media.addEventListener('touchstart', function(e){
+          touchX = e.changedTouches && e.changedTouches.length ? e.changedTouches[0].clientX : null;
+        }, {passive:true});
+        media.addEventListener('touchend', function(e){
+          if(touchX == null || !e.changedTouches || !e.changedTouches.length) return;
+          var dx = e.changedTouches[0].clientX - touchX;
+          touchX = null;
+          if(Math.abs(dx) > 42) showFoto(galIdx + (dx < 0 ? 1 : -1));
+        }, {passive:true});
+      }
+      var favBtn = $('prodFav');
+      function syncProdFav(){ if(favBtn) favBtn.textContent = wishlist[p.id] ? 'Remover da minha lista' : 'Guardar na minha lista'; }
+      if(favBtn) favBtn.addEventListener('click', function(){ toggleFav(p.id, null); syncProdFav(); });
+      syncProdFav();
+      var copyBtn = $('prodCopyLink');
+      if(copyBtn) copyBtn.addEventListener('click', function(){ copyText(produtoUrl(p.id), 'Link do produto copiado!'); });
+      var vbox = $('prodVideo');
+      if(vbox){
+        var vels = vbox.querySelectorAll('.qvVideoEl');
+        for(var vei = 0; vei < vels.length; vei++){
+          (function(vel){
+            var fb = vel.nextElementSibling;
+            var showVideoFallback = function(){ vel.style.display = 'none'; if(fb) fb.hidden = false; };
+            vel.addEventListener('error', showVideoFallback);
+            var vsrc = vel.querySelector('source');
+            if(vsrc) vsrc.addEventListener('error', showVideoFallback);
+          })(vels[vei]);
+        }
+      }
+    }
+
     /* ================= roteador (hash) ================= */
     var app = $('app');
     function parseHash(){
@@ -1665,6 +1832,16 @@
       else if(p[0] === 'lancamentos'){ html = screenLancamentos(); }
       else if(p[0] === 'blog'){ html = screenBlog(); after = initBlog; }
       else if(p[0] === 'busca'){ html = screenBusca(r.q); }
+      else if(p[0] === 'produto' && p.length === 2){
+        var prod = byId(parseInt(p[1], 10));
+        if(prod){ html = screenProduto(prod); after = (function(pr){ return function(){ initProdutoPage(pr); }; })(prod); }
+        else { html = screenProdutoNaoEncontrado(); }
+      }
+      else if(p[0] === 'biblia-nvi'){
+        var prodNvi = byId(16);
+        if(prodNvi){ html = screenProduto(prodNvi); after = function(){ initProdutoPage(prodNvi); }; }
+        else { html = screenProdutoNaoEncontrado(); }
+      }
       else if(p[0] === 'quem-somos'){ html = screenQuemSomos(); }
       else if(p[0] === 'autores'){ html = screenAutores(); }
       else if(p[0] === 'vem-ai'){ html = screenVemAi(); }
@@ -1759,7 +1936,7 @@
       ids.forEach(function(id){
         var p = byId(parseInt(id,10));
         if(!p) return;
-        lines.push('• ' + p.titulo);
+        lines.push('• ' + p.titulo + ' — ' + produtoUrl(p.id));
       });
       lines.push('', SITE_URL);
       return lines.join('\n');
@@ -1941,8 +2118,10 @@
          existem SÓ na seção "Onde comprar" (ofertaHtml, acima). */
       $('qvActions').innerHTML =
         '<button class="btn btn-outline" id="qvFav" type="button">Guardar na minha lista</button>' +
+        '<button class="btn btn-outline" id="qvCopyLink" type="button">Copiar link deste produto</button>' +
         '<button class="x-btn" id="qvClose" type="button" aria-label="Fechar detalhes" style="margin-left:auto">✕</button>';
       $('qvFav').addEventListener('click', function(){ if(qvId != null) toggleFav(qvId, null); });
+      $('qvCopyLink').addEventListener('click', function(){ if(qvId != null) copyText(produtoUrl(qvId), 'Link do produto copiado!'); });
       $('qvClose').addEventListener('click', closeQuick);
       syncQvFav();
       $('qvScrim').classList.add('open');
@@ -2009,15 +2188,21 @@
     }
 
     /* ================= início ================= */
-    /* Ao abrir ou recarregar (F5/atualizar), SEMPRE começa na página
-       inicial: limpa qualquer rota do hash (#/biblia, #/livros,
-       #/mais-vendidos, #/busca etc.) herdada da sessão anterior antes
-       do primeiro render. Usa replaceState para não criar uma entrada
-       extra no histórico e não disparar hashchange — assim a navegação
-       normal da sessão (menu, cards, "Voltar" e voltar do navegador)
-       continua funcionando normalmente depois da carga. */
+    /* Ao abrir ou recarregar (F5/atualizar), começa na página inicial:
+       limpa qualquer rota do hash (#/biblia, #/livros, #/mais-vendidos,
+       #/busca etc.) herdada da sessão anterior antes do primeiro render.
+       EXCEÇÃO: links diretos de produto (#/produto/<id>, de qualquer
+       produto, e o atalho #/biblia-nvi) são PRESERVADOS — quem chega por
+       um link compartilhado (bio, YouTube, mensagem) cai direto no
+       detalhe daquele produto, com as opções de compra. Usa replaceState
+       para não criar uma entrada extra no histórico e não disparar
+       hashchange — assim a navegação normal da sessão (menu, cards,
+       "Voltar" e voltar do navegador) continua funcionando depois. */
     try {
-      if (location.hash !== '#/') {
+      var startHash = location.hash || '';
+      if (startHash === '#/biblia-nvi') {
+        history.replaceState(null, '', '#/produto/16');
+      } else if (!/^#\/produto\/\d+$/.test(startHash) && startHash !== '#/') {
         history.replaceState(null, '', '#/');
       }
     } catch(e) {}
