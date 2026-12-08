@@ -216,18 +216,32 @@
       .sec-head .more:hover{text-decoration:underline}
       .rule{height:3px;width:64px;background:var(--gold);border-radius:3px;margin:10px 0 22px}
 
-      /* cards por tema (Encontre sua próxima leitura) */
-      .theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-      @media (min-width:861px){ .theme-grid{grid-template-columns:repeat(4,1fr)} }
+      /* cards por tema (Encontre sua próxima leitura) — UMA fileira horizontal com rolagem lateral, igual à referência: capa em cima, nome do tema embaixo e seta */
+      .theme-rail{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;max-width:100%;scroll-snap-type:x mandatory;padding:4px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold-deep) transparent}
+      .theme-rail::-webkit-scrollbar{height:6px}
+      .theme-rail::-webkit-scrollbar-thumb{background:var(--gold-deep);border-radius:3px}
+      .theme-rail::-webkit-scrollbar-track{background:transparent}
       .theme-card{
-        background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 16px;
-        text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:10px;min-height:132px;
+        flex:0 0 218px;width:218px;scroll-snap-align:start;
+        background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;
+        text-decoration:none;color:var(--ink);display:flex;flex-direction:column;
         box-shadow:var(--shadow);transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
       }
+      @media (max-width:640px){ .theme-card{flex-basis:172px;width:172px} .theme-rail{gap:12px} }
       .theme-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:var(--shadow-lg)}
-      .theme-card .tc-cross{color:var(--gold);font-size:1.3rem;line-height:1}
-      .theme-card b{font-family:"Lora",serif;font-size:1.05rem;line-height:1.3;font-weight:700}
-      .theme-card .tc-go{margin-top:auto;color:var(--gold-2);font-weight:700;font-size:.88rem}
+      .theme-cover{display:block;position:relative;aspect-ratio:1/1;background:var(--surface-2);overflow:hidden;flex:none}
+      .theme-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#F7EFE2}
+      .theme-cover .fallback{
+        position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+        background:radial-gradient(circle at 50% 30%, rgba(201,162,39,.18), transparent 60%),linear-gradient(160deg,#FAF6EF 0%,#F1E7D0 100%);
+        padding:18px;text-align:center;
+      }
+      .theme-cover .fallback .cross{font-size:1.5rem;color:var(--gold);line-height:1}
+      .theme-cover .fallback .mono{font-family:"Lora",serif;font-weight:700;font-size:3.6rem;line-height:1;color:var(--gold)}
+      .theme-cover .fallback .ftipo{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+      .theme-body{display:flex;align-items:center;gap:10px;padding:14px 16px;border-top:3px solid var(--gold);flex:1}
+      .theme-body b{font-family:"Lora",serif;font-size:1.02rem;line-height:1.3;font-weight:700;flex:1}
+      .theme-body .tc-arrow{color:var(--gold-2);font-weight:700;font-size:1.15rem;line-height:1;flex:none}
 
       /* prévia do devocional na home */
       .prev-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;box-shadow:var(--shadow)}
@@ -1076,16 +1090,37 @@
     }
 
     /* ================= telas ================= */
+    /* Temas da home: "rep" é o id do produto cuja capa representa o tema
+       na fileira (a capa usa a mesma arte fallback dos cards de produto
+       enquanto não há foto real; se o produto ganhar imagemUrl, a fileira
+       passa a mostrar a foto automaticamente). */
     var TEMAS = [
-      {nome:"Ansiedade e emoções", rota:"#/livros/cura-emocional"},
-      {nome:"Oração", rota:"#/livros/oracao"},
-      {nome:"Família", rota:"#/livros/pais-e-filhos"},
-      {nome:"Mulheres", rota:"#/livros/mulheres-de-fe"},
-      {nome:"Homens", rota:"#/livros/homens-de-fe"},
-      {nome:"Jovens", rota:"#/livros/jovens"},
-      {nome:"Infantil", rota:"#/livros/infantil"},
-      {nome:"Bíblias", rota:"#/biblia"}
+      {nome:"Ansiedade e emoções", rota:"#/livros/cura-emocional", rep:8},
+      {nome:"Oração", rota:"#/livros/oracao", rep:7},
+      {nome:"Família", rota:"#/livros/pais-e-filhos", rep:3},
+      {nome:"Mulheres", rota:"#/livros/mulheres-de-fe", rep:10},
+      {nome:"Homens", rota:"#/livros/homens-de-fe", rep:2},
+      {nome:"Jovens", rota:"#/livros/jovens", rep:14},
+      {nome:"Infantil", rota:"#/livros/infantil", rep:33},
+      {nome:"Bíblias", rota:"#/biblia", rep:16}
     ];
+    /* Capa do cartão de tema: mesma arte dos cards de produto (foto real
+       quando o produto tem imagemUrl; fallback com cruz, letra e tipo
+       enquanto não tem). Sem preço e sem nome de loja — só a capa. */
+    function themeCoverHtml(t){
+      var p = byId(t.rep);
+      if(!p) return '<span class="theme-cover"></span>';
+      var h = '<span class="theme-cover">' +
+        '<span class="fallback" aria-hidden="true">' +
+          '<span class="cross">✝</span>' +
+          '<span class="mono">' + esc(p.titulo.charAt(0)) + '</span>' +
+          '<span class="ftipo">' + esc(CATTIPO[p.categoria]) + '</span>' +
+        '</span>';
+      if(p.imagemUrl){
+        h += '<img src="' + esc(p.imagemUrl) + '" alt="Capa representativa do tema ' + esc(t.nome) + '" loading="lazy" onerror="this.style.display=\'none\'" />';
+      }
+      return h + '</span>';
+    }
     function screenHome(){
       var d = DEVOCIONAIS[0];
       var mv = maisVendidos();
@@ -1106,9 +1141,9 @@
       h += '<section class="blk"><div class="wrap">' +
         '<div class="sec-head"><h2>Encontre sua próxima leitura</h2><span class="sub">Escolha pelo momento, pela pessoa ou pelo tipo de leitura.</span></div>' +
         '<div class="rule"></div>' +
-        '<div class="theme-grid">' +
+        '<div class="theme-rail" aria-label="Temas em fileira — role para o lado para ver todos">' +
           TEMAS.map(function(t){
-            return '<a class="theme-card" href="' + t.rota + '"><span class="tc-cross" aria-hidden="true">✝</span><b>' + esc(t.nome) + '</b><span class="tc-go">Ver títulos →</span></a>';
+            return '<a class="theme-card" href="' + t.rota + '">' + themeCoverHtml(t) + '<span class="theme-body"><b>' + esc(t.nome) + '</b><span class="tc-arrow" aria-hidden="true">→</span></span></a>';
           }).join('') +
         '</div></div></section>';
 
