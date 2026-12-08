@@ -2009,6 +2009,18 @@
     }
 
     /* ================= início ================= */
+    /* Ao abrir ou recarregar (F5/atualizar), SEMPRE começa na página
+       inicial: limpa qualquer rota do hash (#/biblia, #/livros,
+       #/mais-vendidos, #/busca etc.) herdada da sessão anterior antes
+       do primeiro render. Usa replaceState para não criar uma entrada
+       extra no histórico e não disparar hashchange — assim a navegação
+       normal da sessão (menu, cards, "Voltar" e voltar do navegador)
+       continua funcionando normalmente depois da carga. */
+    try {
+      if (location.hash !== '#/') {
+        history.replaceState(null, '', '#/');
+      }
+    } catch(e) {}
     renderList();
     render();
     </script>
