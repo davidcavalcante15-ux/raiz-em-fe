@@ -455,6 +455,24 @@
       }
       .mini-btn:hover{border-color:var(--gold);color:var(--gold-2)}
 
+      /* ---------- tela Contatos ---------- */
+      .contact-mail{
+        background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        padding:24px 26px;box-shadow:var(--shadow);margin-bottom:26px;
+      }
+      .contact-mail b{display:block;font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+      .contact-mail a{font-family:"Lora",serif;font-size:clamp(1.2rem,4.5vw,1.4rem);font-weight:700;color:var(--gold-2);text-decoration:none;word-break:break-all}
+      .contact-mail a:hover{text-decoration:underline}
+      .contact-mail p{margin:8px 0 0;color:var(--ink-soft);font-size:.95rem}
+      .social-big{display:flex;gap:14px;flex-wrap:wrap}
+      .social-big a{
+        width:64px;height:64px;border-radius:50%;background:var(--surface);border:1px solid var(--line);
+        display:inline-flex;align-items:center;justify-content:center;color:var(--gold);
+        box-shadow:var(--shadow);transition:color .2s ease,border-color .2s ease,transform .2s ease;
+      }
+      .social-big a:hover{color:var(--gold-2);border-color:var(--gold);transform:translateY(-2px)}
+      .social-big svg{width:30px;height:30px;fill:currentColor}
+
       /* ---------- rodapé ---------- */
       .social-mini{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
       .social-mini a{
@@ -715,14 +733,14 @@
       #backTop:hover{background:var(--gold-2)}
       @media (prefers-reduced-motion: reduce){
         html{scroll-behavior:auto}
-        .scrim, aside.drawer, .toast, .modal, .modal-scrim, .card, .store-card, .author-card, .social-mini a, .theme-card, .rank-row, body{transition:none}
+        .scrim, aside.drawer, .toast, .modal, .modal-scrim, .card, .store-card, .author-card, .social-mini a, .social-big a, .theme-card, .rank-row, body{transition:none}
         .scrim.open, aside.drawer.open, .modal-scrim.open, .modal-scrim.open .modal, .menu-panel.open, .screen{animation:none}
         .fav.bump{animation:none}
         .reveal{opacity:1}
         .reveal.visible{animation:none}
         #backTop{transition:none}
         header.site, .bar, .brandmark{transition:none}
-        .card:hover, .store-card:hover, .author-card:hover, .social-mini a:hover, .theme-card:hover, .rank-row:hover{transform:none}
+        .card:hover, .store-card:hover, .author-card:hover, .social-mini a:hover, .social-big a:hover, .theme-card:hover, .rank-row:hover{transform:none}
       }
     </style>
   </head>
@@ -764,6 +782,7 @@
         <a href="#/mais-vendidos">Mais vendidos</a>
         <a href="#/lancamentos">Lançamentos</a>
         <a href="#/blog">Blog <span class="arr" aria-hidden="true">→</span></a>
+        <a href="#/contatos">Contatos</a>
       </div>
       <div class="menu-foot">
         <div class="social-mini">
@@ -1583,6 +1602,25 @@
         '</div>';
     }
 
+    function screenContatos(){
+      return '<div class="wrap screen">' +
+        backHtml('#/') +
+        crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Contatos'}]) +
+        pageHead('Contatos', 'Fale com a Raiz em Fé ou acompanhe o projeto nas redes sociais.') +
+        '<div class="contact-mail">' +
+          '<b>E-mail</b>' +
+          '<a href="mailto:raizemfe@gmail.com">raizemfe@gmail.com</a>' +
+          '<p>Toque no e-mail para enviar uma mensagem — responderemos com carinho assim que possível.</p>' +
+        '</div>' +
+        '<div class="social-big">' +
+          '<a href="https://www.instagram.com/raizemfe" target="_blank" rel="noopener" aria-label="Instagram do Raiz em Fé"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>' +
+          '<a href="https://www.tiktok.com/@raizemfe" target="_blank" rel="noopener" aria-label="TikTok do Raiz em Fé"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.4 2.1 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6a6.1 6.1 0 1 1-6.1-6.1c.3 0 .7 0 1 .1v3.1a3 3 0 1 0 2 2.9V3h3.1z"/></svg></a>' +
+          '<a href="https://x.com/raizemfe" target="_blank" rel="noopener" aria-label="X do Raiz em Fé"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.1h1.7L7.6 4.8H5.8l10.9 14.3z"/></svg></a>' +
+          '<a href="https://www.facebook.com/profile.php?id=61597444975596" target="_blank" rel="noopener" aria-label="Facebook do Raiz em Fé"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.2-1.4 1.4-1.4h1.5V5.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2H8v2.8h2.5V21h3z"/></svg></a>' +
+          '<a href="https://www.youtube.com/@RaizEmfe" target="_blank" rel="noopener" aria-label="YouTube do Raiz em Fé"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg></a>' +
+        '</div></div>';
+    }
+
     /* ================= devocional (Blog) ================= */
     var devIndex = 0;
     var devExpanded = false;
@@ -1863,6 +1901,7 @@
       else if(p[0] === 'autores'){ html = screenAutores(); }
       else if(p[0] === 'vem-ai'){ html = screenVemAi(); }
       else if(p[0] === 'lojas'){ html = screenLojas(); }
+      else if(p[0] === 'contatos'){ html = screenContatos(); }
       else { html = screenHome(); }
       app.innerHTML = html;
       if(p[0] === 'busca'){ $('searchInput').value = r.q; }
