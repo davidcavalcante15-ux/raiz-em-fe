@@ -2645,7 +2645,10 @@
        EXCEÇÃO: links diretos de produto (#/produto/<id>, de qualquer
        produto, e o atalho #/biblia-nvi) são PRESERVADOS — quem chega por
        um link compartilhado (bio, YouTube, mensagem) cai direto no
-       detalhe daquele produto, com as opções de compra. Usa replaceState
+       detalhe daquele produto, com as opções de compra. As rotas do Blog
+       (#/blog e #/blog/<slug>) também são PRESERVADAS pelo mesmo motivo —
+       quem chega pelo link direto de um post cai direto no texto dele.
+       Usa replaceState
        para não criar uma entrada extra no histórico e não disparar
        hashchange — assim a navegação normal da sessão (menu, cards,
        "Voltar" e voltar do navegador) continua funcionando depois. */
@@ -2653,7 +2656,7 @@
       var startHash = location.hash || '';
       if (startHash === '#/biblia-nvi') {
         history.replaceState(null, '', '#/produto/16');
-      } else if (!/^#\/produto\/\d+$/.test(startHash) && startHash !== '#/') {
+      } else if (!/^#\/produto\/\d+$/.test(startHash) && !/^#\/blog(\/[a-z0-9-]+)?$/.test(startHash) && startHash !== '#/') {
         history.replaceState(null, '', '#/');
       }
     } catch(e) {}
