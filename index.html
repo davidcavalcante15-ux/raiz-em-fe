@@ -276,7 +276,7 @@
       }
 
       /* ---------- telas (SPA) ---------- */
-      .screen{padding:30px 0 10px}
+      .screen{padding:30px 0 10px;scroll-margin-top:150px}
       .crumbs{font-size:.88rem;color:var(--ink-soft);margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
       .crumbs a{color:var(--ink-soft);text-decoration:none;font-weight:600}
       .crumbs a:hover{color:var(--gold-2)}
@@ -313,7 +313,7 @@
       .hero-card img.bg{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:.55}
       .hero-inner{
         position:relative;padding:52px 44px;max-width:680px;
-        background:linear-gradient(100deg, rgba(46,75,58,.97) 0%, rgba(46,75,58,.88) 55%, rgba(46,75,58,.35) 100%);
+        background:linear-gradient(100deg, rgba(46,75,58,.97) 0%, rgba(46,75,58,.88) 55%, rgba(46,75,58,.30) 82%, rgba(46,75,58,0) 100%);
         color:var(--ink);
       }
       .hero-inner .verse-ref{
@@ -345,7 +345,7 @@
       .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
       .sec-head h2{font-size:clamp(1.6rem,3.4vw,2.15rem);margin:0;font-weight:700}
       .sec-head .sub{color:var(--ink-soft);font-size:.98rem}
-      .sec-head .more{margin-left:auto;font-weight:700;font-size:.95rem;text-decoration:none}
+      .sec-head .more{margin-left:auto;font-weight:700;font-size:.95rem;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:2px 6px}
       .sec-head .more:hover{text-decoration:underline}
       .rule{height:3px;width:64px;background:var(--gold);border-radius:3px;margin:10px 0 22px}
 
@@ -361,6 +361,7 @@
         box-shadow:var(--shadow);transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
       }
       @media (max-width:640px){ .theme-card{flex-basis:172px;width:172px} .theme-rail{gap:12px} }
+      @media (min-width:641px){ .theme-rail{overflow-x:visible;scroll-snap-type:none} .theme-card{flex:1 1 0;width:auto;min-width:0} }
       .theme-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:var(--shadow-lg)}
       .theme-cover{display:block;position:relative;aspect-ratio:1/1;background:var(--surface-2);overflow:hidden;flex:none}
       .theme-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#F7EFE2}
@@ -436,15 +437,15 @@
       .pimg .fallback .mono{font-family:"Lora",serif;font-weight:700;font-size:3.6rem;line-height:1;color:var(--gold-2)}
       .pimg .fallback .ftipo{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
       .pimg .selo{
-        position:absolute;top:10px;left:10px;z-index:3;background:var(--gold);color:#171106;
-        font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
-        border-radius:6px;padding:5px 9px;box-shadow:0 2px 8px rgba(0,0,0,.4);max-width:75%;
+        position:absolute;top:8px;left:8px;z-index:3;background:var(--gold);color:#171106;
+        font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+        border-radius:6px;padding:4px 7px;box-shadow:0 2px 8px rgba(0,0,0,.4);max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
       }
       .card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
       .card h3{font-size:1.08rem;line-height:1.3;margin:0;flex:1}
       .card .actions{display:flex;gap:8px;margin-top:6px}
       .buy{
-        flex:1;background:var(--gold);color:#171106;border:1px solid var(--gold);
+        flex:1;white-space:nowrap;background:var(--gold);color:#171106;border:1px solid var(--gold);
         font:inherit;font-weight:800;font-size:.92rem;border-radius:10px;padding:10px 8px;min-height:48px;
         display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;
         transition:background .2s ease,border-color .2s ease,transform .2s ease;
@@ -476,7 +477,8 @@
       .rail::-webkit-scrollbar-thumb{background:var(--gold-deep);border-radius:3px}
       .rail::-webkit-scrollbar-track{background:transparent}
       .rail .card{flex:0 0 218px;width:218px;scroll-snap-align:start}
-      @media (max-width:640px){ .rail .card{flex-basis:172px;width:172px} .rail{gap:12px} }
+      @media (max-width:640px){ .rail .card{flex-basis:186px;width:186px} .rail{gap:12px} .rail .card .buy{padding:10px 4px} .pimg .fotos-badge{font-size:.7rem;padding:4px 9px;right:8px;bottom:8px} .pimg .selo{font-size:.62rem;padding:3px 6px} }
+      @media (max-width:640px){ .sec-head{flex-direction:column;align-items:flex-start;gap:2px} .sec-head .more{margin-left:0} }
 
       /* ranking (Mais vendidos) */
       .rank-list{display:flex;flex-direction:column;gap:12px;margin-bottom:30px}
@@ -519,7 +521,7 @@
       @media (max-width:640px){ .about{grid-template-columns:1fr;text-align:center;padding:30px 22px} .about img{margin:0 auto} }
       .about img{width:170px;height:170px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
       .about img.simbolo{object-fit:contain;background:#F7EEDD;padding:18px}
-      .about h2{margin:0 0 10px;font-size:1.8rem}
+      .about h1{margin:0 0 10px;font-size:1.8rem}
       .about p{margin:0 0 10px;color:var(--ink-soft);max-width:56ch}
       .about .bio{font-family:"Lora",serif;font-style:italic;font-size:1.08rem;color:var(--ink)}
       .authors{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
@@ -591,10 +593,12 @@
       .foot-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
       .foot-col a{
         color:#F7EEDD;text-decoration:none;font-size:1.02rem;line-height:1.4;
-        padding:9px 0;min-height:44px;display:inline-flex;align-items:center;
+        padding:9px 0;min-height:44px;display:flex;align-items:center;
         transition:color .2s ease;
       }
       .foot-col a:hover{color:#FFE9A8;text-decoration:underline}
+      .foot-col button.foot-link{background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:9px 0;min-height:44px;display:flex;align-items:center;width:100%}
+      .foot-col button.foot-link:hover{color:#FFE9A8;text-decoration:underline}
       .foot-apoie{
         border:1px solid rgba(247,238,221,.35);border-radius:14px;background:rgba(247,238,221,.06);
         padding:20px 22px;margin-bottom:32px;
@@ -712,6 +716,7 @@
         position:absolute;right:10px;bottom:10px;z-index:3;background:rgba(43,33,24,.82);color:#fff;
         font-size:.76rem;font-weight:700;border-radius:999px;padding:5px 11px;line-height:1.35;
         display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.35);
+        max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
       }
       .pimg .fotos-badge svg{width:14px;height:14px;fill:currentColor;flex:none}
       .gal-thumbs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px 4px;background:var(--surface)}
@@ -797,7 +802,7 @@
       .toast{background:var(--gold);color:#FFFFFF}
       .hero-card{background:linear-gradient(120deg,#FAF6EF 0%,#F3E9CF 60%,#EBDCB2 100%)}
       .hero-card img.bg{opacity:1}
-      .hero-inner{background:linear-gradient(100deg, rgba(250,246,239,.97) 0%, rgba(250,246,239,.90) 55%, rgba(250,246,239,.30) 100%);color:var(--ink)}
+      .hero-inner{background:linear-gradient(100deg, rgba(250,246,239,.97) 0%, rgba(250,246,239,.90) 55%, rgba(250,246,239,.30) 82%, rgba(250,246,239,0) 100%);color:var(--ink)}
       .hero-inner .verse-ref{color:var(--gold-2);border-color:rgba(139,90,43,.55)}
       .hero-inner .slogan{color:var(--gold-2)}
       .hero-inner blockquote{color:var(--ink)}
@@ -838,6 +843,8 @@
       #backTop.show{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .3s ease,transform .3s ease,background .2s ease,visibility 0s}
       #backTop:not(.show){display:none}
       #backTop:hover{background:var(--gold-2)}
+      body.overlay-open #backTop{display:none !important}
+      #backTop.hide-near-footer{display:none !important}
       @media (prefers-reduced-motion: reduce){
         html{scroll-behavior:auto}
         .scrim, aside.drawer, .toast, .modal, .modal-scrim, .card, .store-card, .author-card, .social-mini a, .social-big a, .theme-card, .rank-row, body{transition:none}
@@ -913,6 +920,7 @@
           <a href="https://www.tiktok.com/@raizemfe" target="_blank" rel="noopener" aria-label="TikTok do Raiz em Fé (@raizemfe)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.4 2.1 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6a6.1 6.1 0 1 1-6.1-6.1c.3 0 .7 0 1 .1v3.1a3 3 0 1 0 2 2.9V3h3.1z"/></svg></a>
           <a href="https://x.com/raizemfe" target="_blank" rel="noopener" aria-label="X (Twitter) do Raiz em Fé (@raizemfe)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.1h1.7L7.6 4.8H5.8l10.9 14.3z"/></svg></a>
           <a href="https://www.facebook.com/profile.php?id=61597444975596" target="_blank" rel="noopener" aria-label="Facebook do Raiz em Fé (@raizemfe)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.2-1.4 1.4-1.4h1.5V5.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2H8v2.8h2.5V21h3z"/></svg></a>
+          <a href="https://www.youtube.com/@RaizEmfe" target="_blank" rel="noopener" aria-label="YouTube do Raiz em Fé (@raizemfe)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg></a>
           <span class="handle">@raizemfe</span>
         </div>
       </div>
@@ -947,7 +955,7 @@
             <ul>
               <li><a href="#/">Loja</a></li>
               <li><a href="#/materiais-gratuitos">Materiais Gratuitos</a></li>
-              <li><a href="#/" id="footMinhaLista">Minha lista</a></li>
+              <li><button type="button" id="footMinhaLista" class="foot-link">Minha lista</button></li>
             </ul>
           </nav>
           <nav class="foot-col" aria-label="Informações">
@@ -984,7 +992,7 @@
       <div class="foot">
         <button class="btn btn-outline" id="copyList" type="button">Copiar minha lista</button>
         <button class="btn btn-outline" id="clearList" type="button">Limpar lista</button>
-        <small style="color:var(--ink-soft)">Sua lista fica salva neste aparelho, mesmo se você fechar e voltar depois. Os links de oferta de cada item serão ativados junto com a vitrine.</small>
+        <small style="color:var(--ink-soft)">Sua lista fica salva neste aparelho.</small>
       </div>
     </aside>
 
@@ -1080,6 +1088,7 @@
       {slug:"devocionais", nome:"Devocionais"},
       {slug:"mulheres-de-fe", nome:"Mulheres de Fé"},
       {slug:"homens-de-fe", nome:"Homens de Fé"},
+      {slug:"homens-e-mulheres", nome:"Homens e mulheres"},
       {slug:"jovens", nome:"Jovens e Adolescentes"},
       {slug:"infantil", nome:"Infantil"},
       {slug:"oracao", nome:"Oração"},
@@ -1094,7 +1103,8 @@
       {slug:"lideranca", nome:"Liderança Cristã"},
       {slug:"colorir", nome:"Atividades para Colorir"},
       {slug:"romances", nome:"Romances"},
-      {slug:"classicos", nome:"Clássicos da Literatura"}
+      {slug:"classicos", nome:"Clássicos da Literatura"},
+      {slug:"presentes", nome:"Presentes & Casa"}
     ];
     /* Opções da tela Bíblia (ordem do menu) */
     var BIBLIA_SUBS = [
@@ -1129,13 +1139,13 @@
       {id:8, titulo:"Eu, Minhas Lutas Internas e Deus", categoria:"livros", subs:["livros/cura-emocional"], loja:"Shopee", selo:"Para ansiedade e emoções", paraQuem:"Entre os mais vendidos da Família Cristã — leitura para quem enfrenta lutas por dentro.", preco:39.9, precoAntigo:null, desconto:null, precoTexto:null, precoTextoAntigo:null, imagemUrl:"assets/img-585a1c23c4b3.webp", linkAfiliado:"https://s.shopee.com.br/AAJOP1vliH", ofertas:[{loja:"Shopee", preco:39.9, link:"https://s.shopee.com.br/AAJOP1vliH"}], galeria:["assets/img-585a1c23c4b3.webp","assets/img-42359691ff16.webp"], videos:[{src:"assets/video-949aaa35231f.mp4", capa:"assets/img-585a1c23c4b3.webp"}]},
       {id:9, titulo:"A Mulher que Edifica o Lar", categoria:"livros", subs:["livros/mulheres-de-fe"], loja:"Shopee", selo:"Para mulheres", paraQuem:"Mais vendido da Família Cristã voltado às mulheres e à construção do lar.", preco:19.9, precoAntigo:59.9, desconto:"−67%", precoTexto:null, precoTextoAntigo:null, imagemUrl:"assets/img-861c728042ee.webp", linkAfiliado:"https://s.shopee.com.br/1Lhztfp6B0", ofertas:[{loja:"Shopee", preco:19.9, link:"https://s.shopee.com.br/1Lhztfp6B0"}], galeria:["assets/img-861c728042ee.webp","assets/img-15f4544107ef.webp","assets/img-cad908a2293b.webp","assets/img-1109a724cbe9.webp","assets/img-55eb57734157.webp","assets/img-ebdf11a4f43e.webp"], videos:[{src:"assets/video-a7e8709f2c6a.mp4", capa:"assets/img-861c728042ee.webp"}]},
       {id:10, titulo:"Bíblia da Mulher Segundo o Coração de Deus", categoria:"biblias", subs:["biblia/mulheres","biblia/estudo"], loja:"Mercado Livre", selo:"Presente cristão", paraQuem:"Bíblia pensada para o público feminino, entre as mais procuradas da Família Cristã.", preco:79.9, precoAntigo:null, desconto:null, precoTexto:null, precoTextoAntigo:null, imagemUrl:"assets/img-5b421e0cb956.webp", linkAfiliado:"https://meli.la/1aQKu9S", ofertas:[{loja:"Mercado Livre", preco:57.99, link:"https://meli.la/1aQKu9S"}, {loja:"Shopee", preco:79.9, link:"https://s.shopee.com.br/6AnCxeXQX5"}], galeria:["assets/img-5b421e0cb956.webp","assets/img-0d10d7e68caa.webp","assets/img-a01d4389d07b.webp","assets/img-2b94fa916a03.webp","assets/img-688169868fde.webp","assets/img-db2f5f1aee11.webp"], videos:[{src:"assets/video-425debcecbc9.mp4", capa:"assets/img-5b421e0cb956.webp"}]},
-      {id:11, titulo:"Bíblia Anote a Palavra", categoria:"biblias", subs:["biblia/anotacoes"], loja:"Mercado Livre", selo:"Para anotações", paraQuem:"Com espaço para anotações — para sublinhar, escrever e guardar o que Deus falou com você.", preco:115.9, precoAntigo:138.3, desconto:"−16%", precoTexto:null, precoTextoAntigo:null, imagemUrl:"assets/img-6e7a8b04ad52.webp", linkAfiliado:"https://meli.la/2MPG84s", ofertas:[{loja:"Mercado Livre", preco:78.99, link:"https://meli.la/2MPG84s"}, {loja:"Shopee", preco:115.9, link:"https://s.shopee.com.br/1CZb8tar2"}], galeria:["assets/img-6e7a8b04ad52.webp","assets/img-5e4de2aa8f4a.webp","assets/img-03c318aafd27.webp","assets/img-fbd0c5e4b76f.webp","assets/img-7ac5a9501510.webp","assets/img-e207fc833770.webp"], videos:[{src:"assets/video-977776036e2c.mp4", capa:"assets/img-6e7a8b04ad52.webp"}]},
+      {id:11, titulo:"Bíblia Anote a Palavra", categoria:"biblias", subs:["biblia/anotacoes"], loja:"Mercado Livre", selo:"Para anotações", paraQuem:"Com espaço para anotações — para sublinhar, escrever e guardar o que Deus falou com você.", preco:115.9, precoAntigo:138.3, desconto:"−16%", precoTexto:null, precoTextoAntigo:null, imagemUrl:"assets/img-5e4de2aa8f4a.webp", linkAfiliado:"https://meli.la/2MPG84s", ofertas:[{loja:"Mercado Livre", preco:78.99, link:"https://meli.la/2MPG84s"}, {loja:"Shopee", preco:115.9, link:"https://s.shopee.com.br/1CZb8tar2"}], galeria:["assets/img-5e4de2aa8f4a.webp","assets/img-03c318aafd27.webp","assets/img-fbd0c5e4b76f.webp","assets/img-7ac5a9501510.webp"], videos:[{src:"assets/video-977776036e2c.mp4", capa:"assets/img-5e4de2aa8f4a.webp"}]},
       {id:12, titulo:"Bíblia Premium ARC Letra Hipergigante com Zíper", categoria:"biblias", subs:["biblia/arc","biblia/letra-grande"], loja:"Mercado Livre", selo:"Letra gigante", paraQuem:"Letra hipergigante na tradução ARC, com zíper: conforto de leitura pela metade do preço.", preco:34.9, precoAntigo:57.99, desconto:"−40%", precoTexto:null, precoTextoAntigo:null, imagemUrl:"assets/img-8a21e79c7daf.webp", linkAfiliado:"https://meli.la/2ZgF8CE", ofertas:[{loja:"Mercado Livre", preco:33.99, link:"https://meli.la/2ZgF8CE"}, {loja:"Shopee", preco:34.9, link:"https://s.shopee.com.br/6VQ3KuUp77"}], galeria:["assets/img-8a21e79c7daf.webp","assets/img-b91b8ff49500.webp"]},
       {id:13, titulo:"Bíblia Letra Hipergigante com Harpa e Zíper", categoria:"biblias", subs:["biblia/letra-grande","biblia/harpa"], loja:"Shopee", selo:"Custo-benefício", paraQuem:"Letra hipergigante com harpa e zíper por R$ 32,00 na Gospel Goods — custo-benefício raro.", preco:34.9, precoAntigo:56.99, desconto:"−39%", precoTexto:null, precoTextoAntigo:null, imagemUrl:"assets/img-7a788535f235.webp", linkAfiliado:"https://s.shopee.com.br/W8qBu03oe", ofertas:[{loja:"Shopee", preco:34.9, link:"https://s.shopee.com.br/W8qBu03oe"}], galeria:["assets/img-7a788535f235.webp","assets/img-c19179938ff3.webp","assets/img-4d0aa7836565.webp","assets/img-4f409c857347.webp"]},
       {id:14, titulo:"Bíblia Slim Filament Preta NVT", categoria:"biblias", subs:["biblia/nvt"], loja:"Mercado Livre", selo:"Para levar todo dia", paraQuem:"Fina, preta e na Nova Versão Transformadora — a Bíblia de carregar todo dia, da JesusCopy.", preco:179.9, precoAntigo:null, desconto:null, precoTexto:null, precoTextoAntigo:null, imagemUrl:"assets/img-14b8e749dc4e.webp", linkAfiliado:"https://meli.la/2LB54hM", ofertas:[{loja:"Mercado Livre", preco:103.92, link:"https://meli.la/2LB54hM"}, {loja:"Shopee", preco:179.9, link:"https://s.shopee.com.br/7VIaWyll9m"}], galeria:["assets/img-14b8e749dc4e.webp","assets/img-ba0f275572ac.webp","assets/img-2e47c25dc440.webp","assets/img-2e19d83bf90d.webp","assets/img-6a5db4273a69.webp","assets/img-bed1d8345d3c.webp"]},
       {id:15, titulo:"Bíblia 365 NAA — Edição Limitada", categoria:"biblias", subs:[], loja:"Mercado Livre", selo:"Lançamento", paraQuem:"Plano de leitura da Bíblia inteira em um ano, na NAA. Edição limitada na JesusCopy.", preco:47.9, precoAntigo:79.9, desconto:"−40%", precoTexto:null, precoTextoAntigo:null, imagemUrl:"assets/img-7e246c2e0e36.webp", linkAfiliado:"https://meli.la/1AdnjPC", ofertas:[{loja:"Mercado Livre", preco:67.9, link:"https://meli.la/1AdnjPC"}, {loja:"Shopee", preco:47.9, link:"https://s.shopee.com.br/9KkHQh8e4v"}], galeria:["assets/img-7e246c2e0e36.webp","assets/img-61e8efa2e257.webp","assets/img-fe87c46d08ec.webp"], videos:[{src:"assets/video-188a9fc3c697.mp4", capa:"assets/img-7e246c2e0e36.webp"}]},
       {id:16, titulo:"Bíblia Lettering NVI", categoria:"biblias", subs:["biblia/nvi"], loja:"Mercado Livre", selo:"Presente cristão", paraQuem:"Capa em lettering na NVI — bonita para presentear e prática para o estudo diário.", preco:25.37, precoAntigo:null, desconto:null, precoTexto:null, precoTextoAntigo:null, imagemUrl:"assets/img-bca60fab7fad.webp", linkAfiliado:"https://meli.la/1P6dg53", ofertas:[{loja:"Mercado Livre", preco:48.6, link:"https://meli.la/1P6dg53"}, {loja:"Shopee", preco:25.37, link:"https://s.shopee.com.br/50bFYYHI8t"}], galeria:["assets/img-bca60fab7fad.webp","assets/img-5ec54c00f1d2.webp","assets/img-96b73778b9f3.webp"]},
-      {id:17, titulo:"Bíblia de Estudo Thompson AEC — Letra Grande, Capa Luxo Preta", categoria:"biblias", subs:["biblia/estudo"], loja:"Shopee", selo:"Para estudo", paraQuem:"A Bíblia de estudo mais respeitada do Brasil: Thompson, letra grande, capa luxo preta com índice — para aprofundar cada versículo.", preco:299.04, precoAntigo:314.77, desconto:"−5%", precoTexto:null, precoTextoAntigo:null, imagemUrl:"assets/img-2d02812bc5fb.webp", linkAfiliado:"https://s.shopee.com.br/1Lhzu5nOZ5", ofertas:[{loja:"Shopee", preco:299.04, link:"https://s.shopee.com.br/1Lhzu5nOZ5"}], galeria:["assets/img-2d02812bc5fb.webp","assets/img-f87a3cb232cc.webp","assets/img-8bc5d319a99a.webp","assets/img-a405c574fa61.webp"], videos:[{src:"assets/video-02dbfe478c76.mp4", capa:"assets/img-2d02812bc5fb.webp"}]},
+      {id:17, titulo:"Bíblia de Estudo Thompson AEC — Letra Grande, Capa Luxo Preta", categoria:"biblias", subs:["biblia/estudo"], loja:"Shopee", selo:"Para estudo", paraQuem:"A Bíblia de estudo mais respeitada do Brasil: Thompson, letra grande, capa luxo preta com índice — para aprofundar cada versículo.", preco:299.04, precoAntigo:314.77, desconto:"−5%", precoTexto:null, precoTextoAntigo:null, imagemUrl:"assets/img-8bc5d319a99a.webp", linkAfiliado:"https://s.shopee.com.br/1Lhzu5nOZ5", ofertas:[{loja:"Shopee", preco:299.04, link:"https://s.shopee.com.br/1Lhzu5nOZ5"}], galeria:["assets/img-8bc5d319a99a.webp","assets/img-f87a3cb232cc.webp","assets/img-a405c574fa61.webp"], videos:[{src:"assets/video-02dbfe478c76.mp4", capa:"assets/img-8bc5d319a99a.webp"}]},
       {id:18, titulo:"Bíblia Sagrada Compacta NVI Floral Vinho", categoria:"biblias", subs:["biblia/nvi"], loja:"Shopee", selo:"Compacta e leve", paraQuem:"Compacta, leve e com capa floral vinho: a Bíblia para levar na bolsa e presentear — agora na NVI.", preco:13.41, precoAntigo:14.9, desconto:"−10%", precoTexto:null, precoTextoAntigo:null, imagemUrl:"assets/img-e57e7501fff9.webp", linkAfiliado:"https://s.shopee.com.br/8AYK19LpiQ", ofertas:[{loja:"Shopee", preco:13.41, link:"https://s.shopee.com.br/8AYK19LpiQ"}], galeria:["assets/img-e57e7501fff9.webp","assets/img-876acfda0f31.webp"], videos:[{src:"assets/video-7c074a926cf7.mp4", capa:"assets/img-e57e7501fff9.webp"}]},
       {id:19, titulo:"Devocional Talmidim", categoria:"devocionais", subs:["livros/devocionais"], loja:"Shopee", selo:"Para discípulos", paraQuem:"Devocional da JesusCopy para aprender a caminhar como discípulo, dia após dia.", preco:65.9, precoAntigo:null, desconto:null, precoTexto:null, precoTextoAntigo:null, imagemUrl:"assets/img-7d8eba0f14a6.webp", linkAfiliado:"https://s.shopee.com.br/BW2TmpBJy", ofertas:[{loja:"Shopee", preco:65.9, link:"https://s.shopee.com.br/BW2TmpBJy"}], galeria:["assets/img-7d8eba0f14a6.webp"]},
       {id:20, titulo:"Devocional Filhas Antes de Tudo", categoria:"devocionais", subs:["livros/devocionais"], loja:"Shopee", selo:"Para mulheres", paraQuem:"Devocional para mulheres lembrarem, antes de qualquer papel, que são filhas.", preco:35.0, precoAntigo:40.9, desconto:"−14%", precoTexto:null, precoTextoAntigo:null, imagemUrl:"assets/img-1118e921a7a3.webp", linkAfiliado:"https://s.shopee.com.br/60TpQWSVDu", ofertas:[{loja:"Shopee", preco:35.0, link:"https://s.shopee.com.br/60TpQWSVDu"}], galeria:["assets/img-1118e921a7a3.webp"]},
@@ -1173,13 +1183,13 @@
         tema:"fé", base:"2 Coríntios 5:7", recomenda:1,
         gancho:"A fé não é sentir Deus sempre. É andar com Ele mesmo quando não sente nada.",
         verso:"Andamos por fé, e não pelo que vemos.",
-        citados:["2 Coríntios 5:7","Isaías 40:31","Salmos 46:10","2 Coríntios 12:9"],
+        citados:["2 Coríntios 5:7","Isaías 40:31","Salmo 46:10","2 Coríntios 12:9"],
         texto:[
           "Na maior parte das vezes, a gente acha que Deus só está agindo quando o coração está quente, quando há arrepio, quando há resposta rápida ou um clima especial. Mas a vida real não é feita só de dias de monte. Tem dia cansado, tem silêncio, tem rotina pesada e tem uma mente barulhenta dizendo que nada está acontecendo.",
           "É exatamente aí que a fé deixa de ser só emoção e vira decisão. Porque sentimento muda com o cansaço, com a notícia ruim, com o fim do mês ou com o peso do dia. Mas a fidelidade de Deus não depende do que você sente hoje.",
           "Por isso que lá em 2 Coríntios 5:7 está escrito que andamos por fé, e não pelo que vemos. Andar sem ver e sem sentir não é falta de fé — muitas vezes é o próprio exercício dela. É dar o próximo passo porque você confia em quem chamou, não porque o chão parece firme naquele segundo.",
           "Quando a emoção esfria, a Palavra segura o leme. Em Isaías 40:31, a promessa não é que você nunca vai cansar, mas que aqueles que esperam no Senhor renovam as suas forças. Esperar não é ficar parado reclamando; é continuar alinhado enquanto o fôlego volta.",
-          "E quando a cabeça tenta resolver tudo na base do desespero ou da cobrança por sentir algo, entra o convite de Salmos 46:10: “Aquietai-vos e sabei que eu sou Deus”. Não é “sinta que eu sou Deus”. É “sabei” — é convicção, é certeza de quem Ele é, mesmo quando o barulho por fora e por dentro não diminuiu.",
+          "E quando a cabeça tenta resolver tudo na base do desespero ou da cobrança por sentir algo, entra o convite de Salmo 46:10: “Aquietai-vos e sabei que eu sou Deus”. Não é “sinta que eu sou Deus”. É “sabei” — é convicção, é certeza de quem Ele é, mesmo quando o barulho por fora e por dentro não diminuiu.",
           "Até quando você se sente fraco ou sem palavras, a verdade de 2 Coríntios 12:9 continua de pé: “A minha graça te basta, porque o meu poder se aperfeiçoa na fraqueza”. Você não precisa fingir força o tempo inteiro para continuar caminhando.",
           "Então, se hoje você abriu a Bíblia, orou ou cumpriu o seu dia sem sentir nada de extraordinário, não ache que foi em vão. Fé de verdade é isso: raiz profunda embaixo da terra, onde ninguém vê, sustentando a árvore mesmo quando o vento sopra e o céu parece nublado. Continua andando. Ele continua contigo."
         ]
@@ -1191,10 +1201,10 @@
         citados:["Salmo 5:3","Marcos 1:35","Salmo 55:17"],
         texto:[
           "A gente acorda e a primeira coisa é pegar o celular: notícia, mensagem, o que o mundo quer da gente antes de levantar da cama. E o dia já começa pesado, porque a primeira hora foi pra pressa, pra cobrança e pra comparação.",
-          "Mas tem outro jeito de começar. Em Salmos 5:3, Davi diz: “De manhã ouvirás a minha voz, ó Senhor; de manhã me apresentarei a ti, e vigiarei”. Ele não esperava o dia se resolver sozinho: colocava o dia diante de Deus antes de viver o dia.",
-          "Orar de manhã não é fórmula mágica. É alinhamento. É você dizer, antes de qualquer coisa: “Senhor, hoje eu não vou sozinho”. E quando você entrega o dia antes de viver ele, até o problema da tarde encontra você com a cabeça no lugar.",
+          "Mas tem outro jeito de começar. Em Salmo 5:3, Davi diz: “De manhã ouvirás a minha voz, ó Senhor; de manhã me apresentarei a ti, e vigiarei”. Ele não esperava o dia se resolver sozinho: colocava o dia diante de Deus antes de viver o dia.",
+          "Orar de manhã não é fórmula mágica. É alinhamento. É você dizer, antes de qualquer coisa: “Senhor, hoje eu não vou sozinho”. E quando você entrega o dia antes de vivê-lo, até o problema da tarde encontra você com a cabeça no lugar.",
           "Jesus fazia isso. Em Marcos 1:35, ele se levantava de madrugada, ainda escuro, e ia para um lugar deserto orar. Se o próprio Jesus precisava desse tempo antes do dia começar, por que a gente acha que enfrenta tudo no automático?",
-          "A verdade é que a oração da manhã muda o peso do dia. Não muda os fatos — trânsito, conta, chefe, tudo continua. Mas muda quem carrega. Em Salmos 55:17, Davi orava de tarde, de manhã e ao meio-dia, e o Senhor ouvia a sua voz. Não era oração de emergência. Era rotina de quem sabe que não dá pra viver longe de Deus.",
+          "A verdade é que a oração da manhã muda o peso do dia. Não muda os fatos — trânsito, conta, chefe, tudo continua. Mas muda quem carrega. Em Salmo 55:17, Davi orava de tarde, de manhã e ao meio-dia, e o Senhor ouvia a sua voz. Não era oração de emergência. Era rotina de quem sabe que não dá pra viver longe de Deus.",
           "Então, antes de abrir o celular amanhã, abre a Bíblia. Antes de responder o mundo, responde a Deus. Cinco minutos de oração de manhã valem mais que um dia inteiro tentando se virar sozinho. Começa o dia com Ele — e o dia, mesmo difícil, não vai ser vivido sozinho."
         ]
       },
@@ -1218,8 +1228,8 @@
         citados:["Salmo 119:105","Salmo 119:11","João 15:7"],
         texto:[
           "A gente guarda a Bíblia na estante como quem guarda um objeto de decoração: bonita, mas fechada. E aí tenta viver o dia no escuro, tropeçando nas mesmas pedras, tomando as mesmas decisões erradas, e se pergunta por que nada muda.",
-          "Mas em Salmos 119:105 está escrito: “Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho”. Repara: lâmpada para os pés, não holofote para o ano inteiro. Deus não promete iluminar a estrada toda de uma vez. Ele ilumina o próximo passo — e é andando que o caminho aparece.",
-          "O problema é que a gente quer o mapa completo antes de sair do lugar. Quer saber como termina antes de começar. E a Palavra não funciona assim: ela se abre para quem abre ela. Em Salmos 119:11, o salmista diz: “Escondi a tua palavra no meu coração, para eu não pecar contra ti”. Não é decorar versículo para postar. É guardar dentro, para lembrar na hora da decisão.",
+          "Mas em Salmo 119:105 está escrito: “Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho”. Repara: lâmpada para os pés, não holofote para o ano inteiro. Deus não promete iluminar a estrada toda de uma vez. Ele ilumina o próximo passo — e é andando que o caminho aparece.",
+          "O problema é que a gente quer o mapa completo antes de sair do lugar. Quer saber como termina antes de começar. E a Palavra não funciona assim: ela se abre para quem abre ela. Em Salmo 119:11, o salmista diz: “Escondi a tua palavra no meu coração, para eu não pecar contra ti”. Não é decorar versículo para postar. É guardar dentro, para lembrar na hora da decisão.",
           "Quando a Palavra mora dentro, ela vira filtro: antes de responder com raiva, antes de aceitar o que todo mundo aceita, antes de desistir no primeiro obstáculo — ela lembra quem você é e de quem você é. Em João 15:7, Jesus diz: “Se vós estiverdes em mim, e as minhas palavras estiverem em vós, pedireis tudo o que quiserdes, e vos será feito”. Palavra dentro muda oração, muda escolha, muda vida.",
           "Então tira a Bíblia da estante hoje. Abre num salmo, lê devagar, deixa uma frase ficar na cabeça o dia inteiro. A Palavra não é enfeite: é o manual de quem quer viver de pé."
         ]
@@ -1332,7 +1342,7 @@
       return '<button class="' + cls + '" type="button" disabled aria-disabled="true" title="Ofertas em ativação">Em breve</button>';
     }
     /* Espaço da foto: <img> real quando há imagemUrl; fallback elegante em creme e marrom quando não há ou se a foto falhar. */
-    function imgHtml(p){
+    function imgHtml(p, eager, high){
       var h = '<div class="pimg">' +
         '<div class="fallback" aria-hidden="true">' +
           '<span class="cross">✝</span>' +
@@ -1340,7 +1350,7 @@
           '<span class="ftipo">' + esc(CATTIPO[p.categoria]) + '</span>' +
         '</div>';
       if(p.imagemUrl){
-        h += '<img src="' + esc(p.imagemUrl) + '" alt="Foto de ' + esc(p.titulo) + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'" />';
+        h += '<img src="' + esc(p.imagemUrl) + '" alt="Foto de ' + esc(p.titulo) + '" loading="' + (eager ? 'eager' : 'lazy') + '"' + (high ? ' fetchpriority="high"' : '') + ' decoding="async" onerror="this.style.display=\'none\'" />';
       }
       if(p.selo) h += '<span class="selo">' + esc(p.selo) + '</span>';
       if(p.galeria && p.galeria.length > 1){
@@ -1407,10 +1417,10 @@
     }
 
     /* ================= cards ================= */
-    function cardHtml(p){
+    function cardHtml(p, eager, high){
       var fav = wishlist[p.id] ? 'true' : 'false';
-      return '<article class="card" data-card="' + p.id + '" tabindex="0" role="button" aria-label="Ver detalhes de ' + esc(p.titulo) + '">' +
-        imgHtml(p) +
+      return '<article class="card" data-card="' + p.id + '">' +
+        imgHtml(p, eager, high) +
         '<div class="body">' +
           '<h3>' + esc(p.titulo) + '</h3>' +
           '<div class="actions">' +
@@ -1423,10 +1433,11 @@
       if(!list.length){
         return '<div class="empty"><p><b>Em breve por aqui.</b><br />Estamos escolhendo os títulos desta parte da vitrine a dedo. Volte logo — ou explore as outras seções enquanto isso.</p></div>';
       }
-      return '<div class="grid">' + list.map(cardHtml).join('') + '</div>';
+      return '<div class="grid">' + list.map(function(p, i){ return cardHtml(p, i < 4, i === 0); }).join('') + '</div>';
     }
     function livrosDaSub(slug){
       if(slug === 'todos') return PRODUTOS.filter(function(p){ return p.categoria === 'livros' || p.categoria === 'devocionais'; });
+      if(slug === 'presentes') return PRODUTOS.filter(function(p){ return p.categoria === 'presentes'; });
       if(slug === 'homens-e-mulheres') return PRODUTOS.filter(function(p){ return p.subs.indexOf('livros/homens-de-fe') !== -1 || p.subs.indexOf('livros/mulheres-de-fe') !== -1; });
       return PRODUTOS.filter(function(p){ return p.subs.indexOf('livros/' + slug) !== -1; });
     }
@@ -1464,7 +1475,7 @@
        passa a mostrar a foto automaticamente). */
     var TEMAS = [
       {nome:"Bíblia", rota:"#/biblia", rep:16},
-      {nome:"Família", rota:"#/livros/pais-e-filhos", rep:3},
+      {nome:"Família", rota:"#/livros/casamento", rep:3},
       {nome:"Oração", rota:"#/livros/oracao", rep:7},
       {nome:"Ansiedade e emoções", rota:"#/livros/cura-emocional", rep:8},
       {nome:"Homens e mulheres", rota:"#/livros/homens-e-mulheres", rep:2}
@@ -1482,9 +1493,9 @@
           '<span class="ftipo">' + esc(CATTIPO[p.categoria]) + '</span>' +
         '</span>';
       if(p.imagemUrl){
-        /* alt vazio: a capa é decorativa aqui — quem lê a tela ouve só o
-           nome do tema no link, sem duplicar a descrição da foto */
-        h += '<img src="' + esc(p.imagemUrl) + '" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'" />';
+        /* alt descritivo: nomeia a capa do produto que representa o tema */
+        var altCapa = (p.categoria === 'biblias' ? 'Capa de ' : (p.categoria === 'devocionais' ? 'Capa do ' : 'Capa do livro ')) + p.titulo;
+        h += '<img src="' + esc(p.imagemUrl) + '" alt="' + esc(altCapa) + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'" />';
       }
       return h + '</span>';
     }
@@ -1623,7 +1634,7 @@
         pageHead('Blog', 'Comentários bíblicos e mensagens pessoais, organizados por temas.') +
         '<p class="blog-intro">Este é o espaço dos <b>comentários bíblicos do Raiz em Fé</b>: mensagens longas com interpretação da Palavra, reflexões sobre as Escrituras e textos mais pessoais — daqueles que a gente lê e pensa “isso fala comigo”. Cada publicação vai entrar aqui <b>organizada por tema</b>, para você encontrar com calma o texto que precisa ler.</p>' +
         '<div class="blog-soon" role="status">' +
-          '<img class="simbolo" src="assets/img-5dfeeeed5c4c.webp" alt="" loading="lazy" />' +
+          '<img class="simbolo" src="assets/img-5dfeeeed5c4c.webp" alt="Símbolo do Raiz em Fé: muda de três folhas com raízes no torrão de terra, em verde-escuro sobre creme" loading="lazy" />' +
           '<h2>Em breve atualizações</h2>' +
           '<p>As primeiras publicações e comentários já estão sendo preparados. Em breve, este espaço estará cheio de mensagens para ler, guardar e compartilhar.</p>' +
           '<p>Enquanto isso, acompanhe as mensagens do dia a dia no <a href="https://www.instagram.com/raizemfe" target="_blank" rel="noopener">@raizemfe</a> — e volte aqui para conferir as novidades.</p>' +
@@ -1663,7 +1674,7 @@
         pageHead('E-books', 'Leituras digitais do Raiz em Fé, para ler onde você estiver.') +
         '<p class="blog-intro">Este vai ser o espaço dos <b>e-books próprios do Raiz em Fé</b>: livros digitais criados pelo projeto, para ler no celular, no tablet ou no computador — devocionais, estudos e mensagens para fortalecer a sua fé, com a mesma linguagem que você já conhece das nossas redes.</p>' +
         '<div class="blog-soon" role="status">' +
-          '<img class="simbolo" src="assets/img-5dfeeeed5c4c.webp" alt="" loading="lazy" />' +
+          '<img class="simbolo" src="assets/img-5dfeeeed5c4c.webp" alt="Símbolo do Raiz em Fé: muda de três folhas com raízes no torrão de terra, em verde-escuro sobre creme" loading="lazy" />' +
           '<h2>Em breve</h2>' +
           '<p>Ainda não há nenhum e-book à venda por aqui: os primeiros já estão sendo preparados e, quando estiverem prontos, vão aparecer nesta página.</p>' +
           '<p>Para não perder o lançamento, acompanhe o <a href="https://www.instagram.com/raizemfe" target="_blank" rel="noopener">@raizemfe</a> — e volte aqui para conferir as novidades.</p>' +
@@ -1705,7 +1716,7 @@
         '<div class="about">' +
           '<img class="simbolo" src="assets/img-5dfeeeed5c4c.webp" alt="Símbolo do Raiz em Fé: muda de três folhas com raízes no torrão de terra, em verde-escuro sobre creme" loading="lazy" />' +
           '<div>' +
-            '<h2>O que é o Raiz em Fé</h2>' +
+            '<h1>O que é o Raiz em Fé</h1>' +
             '<p class="bio">“Arraigados nEle. Cl 2:7 ✝️ Segue e compartilha o Evangelho.”</p>' +
             '<p>Um projeto cristão que nasceu nas redes sociais para ajudar você a criar raiz: devocional completo todos os dias, vídeos de fé sem rodeio e mensagens curtas para guardar no coração. Esta vitrine é a casa própria do projeto — o lugar para onde a audiência vem quando quer ir além do vídeo: ler o devocional inteiro e encontrar a Bíblia, o livro ou o presente certo.</p>' +
             '<p>Ninguém vê a raiz. Todo mundo vê a árvore em pé.</p>' +
@@ -1966,6 +1977,16 @@
       }
     }
 
+    function screenNaoEncontrada(){
+      return '<div class="wrap screen">' +
+        backHtml('#/') +
+        crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Página não encontrada'}]) +
+        pageHead('Página não encontrada', 'O endereço que você procurou não existe aqui.') +
+        '<div class="empty"><p><b>Esta página não existe.</b><br />O endereço pode ter mudado ou ter sido digitado com algum erro. Volte para a loja e continue explorando a vitrine.</p></div>' +
+        '<div class="prod-actions" style="margin-top:16px"><a class="btn btn-gold" href="#/">Voltar para a loja</a></div>' +
+        '</div>';
+    }
+
     /* ================= roteador (hash) ================= */
     var app = $('app');
     function parseHash(){
@@ -2019,7 +2040,7 @@
       else if(p[0] === 'materiais-gratuitos'){ html = screenMateriais(); }
       else if(p[0] === 'termos-de-uso'){ html = screenTermos(); }
       else if(p[0] === 'privacidade'){ html = screenPrivacidade(); }
-      else { html = screenHome(); }
+      else { html = screenNaoEncontrada(); }
       app.innerHTML = html;
       /* Título da aba muda por página (ex.: "Bíblia — Raiz em Fé") e o
          leitor de tela anuncia a troca de página na região aria-live. */
@@ -2028,13 +2049,14 @@
       document.title = (!nomePagina || nomePagina === 'Raiz em Fé')
         ? 'Raiz em Fé — Raízes fortes, fé viva'
         : nomePagina + ' — Raiz em Fé';
+      if(p[0] === 'quem-somos'){ document.title = 'Quem somos — Raiz em Fé'; }
       var ann = $('pageAnnouncer');
       if(ann){
         ann.textContent = '';
         setTimeout(function(){ ann.textContent = 'Página: ' + (nomePagina || 'Raiz em Fé'); }, 50);
       }
       markExternalLinks(app);
-      if(p[0] === 'busca'){ $('searchInput').value = r.q; }
+      if(p[0] === 'busca'){ $('searchInput').value = r.q; } else { $('searchInput').value = ''; }
       if(after) after();
       /* Volta ao topo ANTES de medir o que está visível (medir com a
          rolagem da tela anterior fazia o reveal esconder/mostrar errado)
@@ -2045,6 +2067,7 @@
       rootEl.style.scrollBehavior = 'auto';
       window.scrollTo(0, 0);
       rootEl.style.scrollBehavior = prevBehavior;
+      requestAnimationFrame(function(){ window.scrollTo(0, 0); });
       initReveal();
     }
     window.addEventListener('hashchange', render);
@@ -2100,13 +2123,14 @@
       menuPanel.classList.add('open');
       menuBtn.setAttribute('aria-expanded','true');
       document.body.style.overflow = 'hidden';
+      document.body.classList.add('overlay-open');
       $('menuClose').focus();
     }
     function closeMenu(){
       if(!menuPanel.classList.contains('open')) return;
       menuPanel.classList.remove('open');
       menuBtn.setAttribute('aria-expanded','false');
-      if(!drawer.classList.contains('open') && !$('qvScrim').classList.contains('open')) document.body.style.overflow = '';
+      if(!drawer.classList.contains('open') && !$('qvScrim').classList.contains('open')){ document.body.style.overflow = ''; document.body.classList.remove('overlay-open'); }
       /* devolve o foco para quem abriu o menu */
       if(menuReturnFocus && document.contains(menuReturnFocus)) menuReturnFocus.focus();
       menuReturnFocus = null;
@@ -2125,12 +2149,14 @@
       drawerReturnFocus = document.activeElement;
       drawer.classList.add('open'); scrim.classList.add('open');
       document.body.style.overflow = 'hidden';
+      document.body.classList.add('overlay-open');
       $('closeList').focus();
     }
     function closeDrawer(){
       var wasOpen = drawer.classList.contains('open');
       drawer.classList.remove('open'); scrim.classList.remove('open');
       if(wasOpen && !$('qvScrim').classList.contains('open')) document.body.style.overflow = '';
+      if(wasOpen && !$('qvScrim').classList.contains('open') && !menuPanel.classList.contains('open')) document.body.classList.remove('overlay-open');
       /* devolve o foco para quem abriu a lista */
       if(wasOpen && drawerReturnFocus && document.contains(drawerReturnFocus)) drawerReturnFocus.focus();
       if(wasOpen) drawerReturnFocus = null;
@@ -2349,6 +2375,7 @@
       syncQvFav();
       $('qvScrim').classList.add('open');
       document.body.style.overflow = 'hidden';
+      document.body.classList.add('overlay-open');
       markExternalLinks($('qvScrim'));
       $('qvClose').focus();
     }
@@ -2359,7 +2386,7 @@
       for(var j = 0; j < vyts.length; j++){ try { vyts[j].removeAttribute('src'); } catch(e){} }
       var wasOpen = $('qvScrim').classList.contains('open');
       $('qvScrim').classList.remove('open'); qvId = null; qvGalNav = null;
-      if(wasOpen && !drawer.classList.contains('open') && !menuPanel.classList.contains('open')) document.body.style.overflow = '';
+      if(wasOpen && !drawer.classList.contains('open') && !menuPanel.classList.contains('open')){ document.body.style.overflow = ''; document.body.classList.remove('overlay-open'); }
       /* devolve o foco para o cartão/botão que abriu o detalhe */
       if(wasOpen && qvReturnFocus && document.contains(qvReturnFocus)) qvReturnFocus.focus();
       if(wasOpen) qvReturnFocus = null;
@@ -2439,6 +2466,7 @@
         els[i].classList.add('reveal');
         revealObserver.observe(els[i]);
       }
+      requestAnimationFrame(function(){ var still = app.querySelectorAll('.reveal:not(.visible)'); for(var j=0;j<still.length;j++){ var rr = still[j].getBoundingClientRect(); if(rr.top < window.innerHeight + 120 && rr.bottom > -120) still[j].classList.add('visible'); } });
       /* trava de segurança: nada fica invisível se o observer não disparar */
       clearTimeout(revealFallbackTimer);
       revealFallbackTimer = setTimeout(revealAll, 900);
@@ -2452,6 +2480,14 @@
     }
     window.addEventListener('scroll', onScroll, {passive:true});
     onScroll();
+    /* esconde o botão "voltar ao topo" quando o rodapé está visível,
+       para ele não cobrir o botão de copiar a chave Pix */
+    var siteFooter = document.querySelector('footer.site');
+    if(backTopBtn && siteFooter && 'IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ backTopBtn.classList.toggle('hide-near-footer', en.isIntersecting); });
+      }, {threshold:0}).observe(siteFooter);
+    }
     if(backTopBtn){
       backTopBtn.addEventListener('click', function(){
         window.scrollTo({top:0, behavior: prefersReducedMotion() ? 'auto' : 'smooth'});
