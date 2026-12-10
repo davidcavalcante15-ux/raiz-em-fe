@@ -412,6 +412,23 @@
       .blog-soon p:last-child{margin-bottom:0}
       .blog-soon a{color:var(--gold-2);font-weight:700}
 
+      /* ---------- Blog: cartão do post na lista e texto completo ---------- */
+      .post-card{
+        display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        padding:26px 28px;box-shadow:var(--shadow);margin:0 0 26px;text-decoration:none;color:inherit;
+        transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+      }
+      .post-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--gold-deep)}
+      .post-card .post-date{display:block;font-size:.82rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-2);margin-bottom:8px}
+      .post-card h2{font-size:clamp(1.45rem,3.6vw,1.9rem);line-height:1.25;margin:0 0 10px}
+      .post-card p{color:var(--ink-soft);line-height:1.65;margin:0 0 14px;max-width:68ch}
+      .post-card .post-more{color:var(--gold-2);font-weight:700}
+      .post-article{max-width:68ch}
+      .post-article p{color:var(--ink-soft);font-size:1.05rem;line-height:1.8;margin:0 0 20px}
+      .post-article p strong{color:var(--ink)}
+      .post-article h2{font-size:clamp(1.4rem,3.4vw,1.8rem);line-height:1.3;color:var(--gold-2);margin:36px 0 14px}
+      .post-article .post-credit{font-style:italic;border-top:1px solid var(--line);padding-top:18px;margin-top:30px}
+
       /* ---------- produtos ---------- */
       .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px}
       .card{
@@ -1642,12 +1659,60 @@
         crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Blog'}]) +
         pageHead('Blog', 'Comentários bíblicos e mensagens pessoais, organizados por temas.') +
         '<p class="blog-intro">Este é o espaço dos <b>comentários bíblicos do Raiz em Fé</b>: mensagens longas com interpretação da Palavra, reflexões sobre as Escrituras e textos mais pessoais — daqueles que a gente lê e pensa “isso fala comigo”. Cada publicação vai entrar aqui <b>organizada por tema</b>, para você encontrar com calma o texto que precisa ler.</p>' +
+        '<a class="post-card" href="#/blog/cheios-de-tudo-menos-de-deus">' +
+          '<span class="post-date">10 de dezembro de 2026</span>' +
+          '<h2>Cheios de tudo, menos de Deus</h2>' +
+          '<p>A Igreja Evangélica Brasileira cresce como nunca cresceu antes. Somos gratos a Deus por esses números. Mas uma observação de um pregador me chamou a atenção anos atrás: nós nunca tivemos nossas igrejas tão cheias de tanta gente vazia.</p>' +
+          '<span class="post-more">Ler o texto completo →</span>' +
+        '</a>' +
         '<div class="blog-soon" role="status">' +
           '<img class="simbolo" src="assets/img-5dfeeeed5c4c.webp" alt="Símbolo do Raiz em Fé: muda de três folhas com raízes no torrão de terra, em verde-escuro sobre creme" loading="lazy" />' +
-          '<h2>Em breve atualizações</h2>' +
-          '<p>As primeiras publicações e comentários já estão sendo preparados. Em breve, este espaço estará cheio de mensagens para ler, guardar e compartilhar.</p>' +
+          '<h2>Mais textos em breve</h2>' +
+          '<p>Novos comentários e mensagens vão aparecer aqui — este espaço está só começando, e cada texto novo entra nesta página para você ler, guardar e compartilhar.</p>' +
           '<p>Enquanto isso, acompanhe as mensagens do dia a dia no <a href="https://www.instagram.com/raizemfe" target="_blank" rel="noopener">@raizemfe</a> — e volte aqui para conferir as novidades.</p>' +
         '</div>' +
+        '</div>';
+    }
+    /* Texto completo do primeiro post do Blog. Rota própria
+       (#/blog/cheios-de-tudo-menos-de-deus) para poder ser linkada
+       direto; slug desconhecido cai na "Página não encontrada". */
+    function screenBlogPost(){
+      return '<div class="wrap screen">' +
+        '<button class="backbtn" type="button" data-back="#/blog">← Voltar para o Blog</button>' +
+        crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Blog', href:'#/blog'}, {nome:'Cheios de tudo, menos de Deus'}]) +
+        pageHead('Cheios de tudo, menos de Deus', '10 de dezembro de 2026') +
+        '<article class="post-article">' +
+          '<p>A Igreja Evangélica Brasileira cresce como nunca cresceu antes. Somos gratos a Deus por esses números.</p>' +
+          '<p>Mas uma observação de um pregador me chamou a atenção anos atrás: <strong>nós nunca tivemos nossas igrejas tão cheias de tanta gente vazia.</strong></p>' +
+          '<p>Queremos auditórios cheios, queremos muita gente alcançada, queremos o céu cheio da salvação de muitos. Mas a nossa missão ainda é levar essas pessoas a estarem <strong>cheias de Deus</strong>. Infelizmente, há gente no nosso meio cheia de tudo, menos de Deus.</p>' +
+          '<h2>Dois alimentos</h2>' +
+          '<p>Jesus disse: "Nem só de pão viverá o homem, mas de toda palavra que sai da boca de Deus". Essa é a dieta espiritual. Pedro diz que devemos desejar o leite espiritual para crescermos para a salvação. Paulo diz que o leite é para as crianças, mas há alimento sólido para os adultos.</p>' +
+          '<p>O problema é que a Bíblia não apresenta só os dois tipos de alimento. Ela mostra um deles concorrendo com o outro. E é aí que entram a fome e a saciedade.</p>' +
+          '<p>A fome não é só apetite. É um anseio mais profundo do que a vontade de comer. E a saciedade nos impede de continuar querendo nos alimentar.</p>' +
+          '<h2>A fome que Jesus abençoa</h2>' +
+          '<p>No Sermão do Monte, Jesus diz: "Bem-aventurados vós, que agora tendes fome, porque sereis fartos" (Lc 6:21). Quatro versículos depois, ele diz: "Ai de vós, os que estais fartos, porque tereis fome" (Lc 6:25).</p>' +
+          '<p>Se Jesus falasse de fome natural, isso seria uma contradição: Deus saciaria a fome de uns e depois os puniria por estarem saciados. Ele não está falando de comida. <strong>Ele está falando de fome espiritual.</strong></p>' +
+          '<p>A fome, o anseio, o desejo fazem com que você seja saciado por Deus. Mas quem está farto — sem fome nem interesse pela comida espiritual — vai chegar a hora em que terá fome, e essa fome já não será saciada.</p>' +
+          '<p>É a profecia de Amós 8:11: "Eis que vêm dias, diz o Senhor Deus, em que enviarei fome sobre a terra, não fome de pão, nem sede de água, mas de ouvir as palavras do Senhor". E no verso 12: buscarão a palavra do Senhor por toda a parte, "mas não a acharão". É uma fome tardia, que chega quando já não pode ser saciada. Uma fome no contexto de juízo.</p>' +
+          '<p>Jesus diz o mesmo em Mateus 5:6: "Bem-aventurados os que têm fome e sede de justiça, porque eles serão fartos". E em João 6:35: "Eu sou o pão da vida; aquele que vem a mim não terá fome, e quem crê em mim nunca terá sede".</p>' +
+          '<h2>O que está roubando a nossa fome</h2>' +
+          '<p>Eu sou de uma época em que as mães jogavam duro na criação dos filhos. Se a gente pedisse para comer qualquer coisa antes do almoço, mamãe dizia: "Vocês querem se encher de porcaria. Quando eu colocar a comida saudável na mesa, vocês não vão ter apetite para ela".</p>' +
+          '<p>Espiritualmente, acontece a mesma coisa conosco. <strong>Temos nos saciado de coisas que nos roubam a fome espiritual.</strong> Até o alimento natural tem concorrido com o espiritual.</p>' +
+          '<p>Deus diz em Deuteronômio 8: "Comerás, e te fartarás, e louvarás o Senhor teu Deus" — mas tenham cuidado para que, depois de fartos, vocês não se esqueçam do Senhor. Comer bem não é o problema. O problema é se encher tanto que a alma não sente mais fome de Deus.</p>' +
+          '<p>É o que Jesus mostra em Marcos 10: "Quão dificilmente entrarão no Reino de Deus os que têm riquezas!" Não é impossibilidade, é dificuldade: "Para os homens é impossível, mas não para Deus, porque para Deus todas as coisas são possíveis".</p>' +
+          '<p>E é o rico de Lucas 12:19, que diz à sua alma: "Alma, tens em depósito muitos bens, para muitos anos; descansa, come, bebe e folga". Saciedade de alma. Alimento e bens materiais virando gratificação emocional — um preenchimento que nos rouba a percepção das coisas espirituais.</p>' +
+          '<p>Por isso Jesus fala de desprendimento, e por isso práticas como o jejum e a abstinência importam: elas nos mantêm num lugar onde a alma não se enche de coisas menores do que Deus.</p>' +
+          '<h2>O interesse é a chave</h2>' +
+          '<p>No Reino de Deus, o interesse é a chave de acesso ao que Deus tem. Isaías 44:3: "Derramarei água sobre o sedento". Deus entrega água a quem tem sede — a quem valoriza, a quem não desperdiça, a quem anseia por ela.</p>' +
+          '<p>Lembra de Jacó e Esaú? Alguém me perguntou como Jacó fez os céus autenticarem a compra da primogenitura. A Bíblia não diz isso. Ela diz que <strong>Esaú desprezou</strong> o seu direito. <strong>Os céus autenticaram o desinteresse de Esaú.</strong></p>' +
+          '<p>Jesus disse: "Não deis aos cães as coisas santas, nem deiteis aos porcos as vossas pérolas". Ele não vai dar nada de valor para quem não valoriza.</p>' +
+          '<h2>O que nos falta é fome</h2>' +
+          '<p>Nós somos a geração do entretenimento: nos enchemos de todo tipo de gratificação, mas não reservamos espaço na alma para o que é sublime e sagrado.</p>' +
+          '<p><strong>O que falta para a nossa geração não é pão, não é revelação da Palavra. O que nos falta é fome. Não é o mover do Espírito Santo, que está à nossa disposição. É sede. É o anseio por ele.</strong></p>' +
+          '<p>Precisamos cultivar essa outra fome, para sermos cheios de Deus em vez de cheios do resto. Porque tem gente cheia de tudo, menos de Deus.</p>' +
+          '<p>Minha oração é que esse entendimento mude não só a nossa percepção, mas as nossas ações — e nos leve a buscar a Deus com todo o coração. Porque é quando buscamos de todo o coração que nós o encontramos.</p>' +
+          '<p class="post-credit">Adaptado do ensino de Luciano Subirá, "Cheios de tudo, menos de Deus".</p>' +
+        '</article>' +
         '</div>';
     }
     /* Palavra do Dia completa: o devocional de hoje, inteiro — antes o
@@ -2027,7 +2092,8 @@
       else if(p[0] === 'biblia' && p.length === 2){ html = screenBibliaSub(p[1]); }
       else if(p[0] === 'mais-vendidos'){ html = screenMaisVendidos(); }
       else if(p[0] === 'lancamentos'){ html = screenLancamentos(); }
-      else if(p[0] === 'blog'){ html = screenBlog(); }
+      else if(p[0] === 'blog' && p.length === 1){ html = screenBlog(); }
+      else if(p[0] === 'blog' && p.length === 2 && p[1] === 'cheios-de-tudo-menos-de-deus'){ html = screenBlogPost(); }
       else if(p[0] === 'devocional'){ html = screenDevocional(); }
       else if(p[0] === 'ebooks'){ html = screenEbooks(); }
       else if(p[0] === 'busca'){ html = screenBusca(r.q); }
