@@ -2486,9 +2486,9 @@
     });
 
     /* captura de e-mail (newsletter): envia para a caixa da marca via
-       FormSubmit (gratuito, funciona em site estático). Na primeira
-       utilização o serviço manda um e-mail de confirmação para
-       raizemfe@gmail.com — é só confirmar uma vez para ativar. */
+       FormSubmit (gratuito, funciona em site estático). Formulário
+       ativado em 11/12/2026; o endpoint usa a string de identificação
+       do serviço em vez do e-mail, para não expor o endereço no código. */
     document.addEventListener('submit', function(e){
       var form = e.target.closest('[data-newsletter]');
       if(!form) return;
@@ -2500,7 +2500,7 @@
       if(!email || email.indexOf('@') === -1){ mostra('Confira o e-mail digitado e tente de novo.'); return; }
       var btn = form.querySelector('button[type="submit"]');
       if(btn){ btn.disabled = true; btn.textContent = 'Enviando…'; }
-      fetch('https://formsubmit.co/ajax/raizemfe@gmail.com', {
+      fetch('https://formsubmit.co/ajax/d87cef216b7517fc7bde50386741f210', {
         method: 'POST',
         headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
         body: JSON.stringify({email: email, _subject: 'Nova inscrição — devocional e novidades Raiz em Fé', _template: 'table'})
