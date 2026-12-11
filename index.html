@@ -874,6 +874,57 @@
         header.site, .bar, .brandmark{transition:none}
         .card:hover, .store-card:hover, .author-card:hover, .social-mini a:hover, .social-big a:hover, .theme-card:hover, .rank-row:hover{transform:none}
       }
+
+      /* ---------- melhorias 11/12: confiança, newsletter, FAQ, filtros, materiais ---------- */
+      .trust-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 4px}
+      @media (max-width:860px){ .trust-bar{grid-template-columns:repeat(2,1fr)} }
+      .trust-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+      .trust-item b{display:block;font-family:"Lora",serif;font-size:1.02rem;line-height:1.3;margin-bottom:4px;color:var(--green)}
+      .trust-item span{font-size:.9rem;color:var(--ink-soft);line-height:1.5}
+      .trust-mini{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+      .trust-mini span{font-size:.82rem;font-weight:700;background:var(--gold-soft);border:1px solid var(--gold-deep);color:var(--gold-2);border-radius:999px;padding:6px 12px}
+      .news-box{background:#2E4B3A;color:#F7EEDD;border-radius:var(--radius);padding:30px 32px;box-shadow:var(--shadow)}
+      @media (max-width:640px){ .news-box{padding:24px 20px} }
+      .news-box h2{margin:0 0 8px;font-size:clamp(1.45rem,3.6vw,2rem);line-height:1.25}
+      .news-box p{color:#EFE5CF;margin:0 0 18px;max-width:62ch;line-height:1.65}
+      .news-form{display:flex;gap:10px;flex-wrap:wrap}
+      .news-form input[type="email"]{flex:1 1 260px;min-height:52px;border-radius:999px;border:2px solid rgba(247,238,221,.5);background:#FFFFFF;color:var(--ink);font:inherit;padding:12px 20px;min-width:0}
+      .news-form input[type="email"]:focus{outline:3px solid rgba(201,162,39,.7);outline-offset:1px}
+      .news-note{font-size:.85rem;color:#D9C9A8;margin:12px 0 0}
+      .news-msg{font-weight:700;margin:14px 0 0;color:#FFE9A8}
+      .foot-news{border:1px solid rgba(247,238,221,.35);border-radius:14px;background:rgba(247,238,221,.06);padding:20px 22px;margin-bottom:18px}
+      .foot-news b{display:block;font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#D9C9A8;margin-bottom:7px}
+      .foot-news p{margin:0 0 14px;color:#EFE5CF;font-size:.97rem;line-height:1.6}
+      .faq-list{display:flex;flex-direction:column;gap:12px;max-width:820px}
+      .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+      .faq-item summary{cursor:pointer;font-family:"Lora",serif;font-weight:700;font-size:1.05rem;line-height:1.4;padding:18px 22px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:56px}
+      .faq-item summary::-webkit-details-marker{display:none}
+      .faq-item summary::after{content:"+";color:var(--gold-2);font-size:1.4rem;font-weight:700;flex:none}
+      .faq-item[open] summary::after{content:"–"}
+      .faq-item .faq-body{padding:0 22px 20px;color:var(--ink-soft);line-height:1.7}
+      .faq-item .faq-body p{margin:0 0 10px}
+      .faq-item .faq-body p:last-child{margin-bottom:0}
+      .filter-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);margin:0 0 22px}
+      .filter-field{display:flex;flex-direction:column;gap:6px;flex:1 1 180px;min-width:0}
+      .filter-field label{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2)}
+      .filter-field select{font:inherit;font-weight:600;min-height:50px;border-radius:999px;border:2px solid var(--line);background:var(--surface-2);color:var(--ink);padding:10px 16px;width:100%}
+      .filter-field select:focus{outline:3px solid rgba(201,162,39,.55);outline-offset:1px;border-color:var(--gold)}
+      .filter-count{font-size:.92rem;color:var(--ink-soft);font-weight:600;padding-bottom:12px}
+      .mat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin:0 0 26px}
+      .mat-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+      .mat-card .mat-tag{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-2);margin-bottom:10px}
+      .mat-card h2{font-size:1.4rem;line-height:1.3;margin:0 0 10px}
+      .mat-card p{color:var(--ink-soft);line-height:1.65;margin:0 0 18px;flex:1}
+      .related{margin-top:38px}
+      .ficha{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 16px}
+      .ficha b{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);margin-bottom:10px}
+      .ficha dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:.95rem}
+      .ficha dt{font-weight:700;color:var(--ink-soft)}
+      .ficha dd{margin:0}
+      .rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px;margin:18px 0 8px}
+      .about-sections{max-width:74ch;margin-top:34px}
+      .about-sections h2{font-size:1.35rem;color:var(--gold-2);margin:30px 0 10px}
+      .about-sections p{color:var(--ink-soft);line-height:1.75;margin:0 0 14px}
     </style>
   </head>
   <body>
@@ -916,6 +967,8 @@
         <a href="#/mais-vendidos">Mais vendidos</a>
         <a href="#/lancamentos">Lançamentos</a>
         <a href="#/blog">Blog <span class="arr" aria-hidden="true">→</span></a>
+        <a href="#/materiais-gratuitos">Materiais Gratuitos</a>
+        <a href="#/duvidas-frequentes">Dúvidas frequentes</a>
         <a href="#/contatos">Contatos</a>
       </div>
       <div class="a11y-box">
@@ -980,11 +1033,21 @@
             <h3>Informações</h3>
             <ul>
               <li><a href="#/quem-somos">Sobre nós</a></li>
+              <li><a href="#/duvidas-frequentes">Dúvidas frequentes</a></li>
               <li><a href="#/contatos">Contato</a></li>
               <li><a href="#/termos-de-uso">Termos de Uso</a></li>
               <li><a href="#/privacidade">Política de Privacidade</a></li>
             </ul>
           </nav>
+        </div>
+        <div class="foot-news">
+          <b>Devocional e novidades no seu e-mail</b>
+          <p>Receba a Palavra do Dia, os materiais gratuitos e os lançamentos da vitrine. Sem spam — só conteúdo para fortalecer a sua fé.</p>
+          <form class="news-form" data-newsletter>
+            <input type="email" name="email" placeholder="Seu melhor e-mail" aria-label="Seu e-mail para receber o devocional e as novidades" required autocomplete="email" />
+            <button class="btn btn-gold" type="submit">Quero receber</button>
+          </form>
+          <p class="news-msg" data-news-msg hidden></p>
         </div>
         <div class="foot-apoie" role="note">
           <b>Apoie essa página</b>
@@ -1468,6 +1531,158 @@
     }
     function maisVendidos(){ return PRODUTOS.filter(function(p){ return p.selo === 'Mais vendido'; }); }
     function lancamentos(){ return PRODUTOS.filter(function(p){ return p.selo === 'Lançamento'; }); }
+    /* ================= melhorias 11/12/2026 ================= */
+    function precoMin(p){
+      var ops = ofertasDe(p), vals = [];
+      ops.forEach(function(o){ if(typeof o.preco === 'number') vals.push(o.preco); });
+      if(!vals.length && typeof p.preco === 'number') vals.push(p.preco);
+      return vals.length ? Math.min.apply(null, vals) : null;
+    }
+    function selosHtml(){
+      return '<div class="trust-bar" aria-label="Por que confiar na vitrine">' +
+        '<div class="trust-item"><b>Curadoria a dedo</b><span>Cada título é escolhido um a um, pensando em quem vai ler.</span></div>' +
+        '<div class="trust-item"><b>Compra protegida</b><span>Pagamento, entrega e garantia acontecem na loja que você escolher.</span></div>' +
+        '<div class="trust-item"><b>Preços conferidos</b><span>As opções de compra mostram o preço de cada loja, lado a lado.</span></div>' +
+        '<div class="trust-item"><b>Conteúdo todos os dias</b><span>Devocional completo e vídeos de fé diariamente nas nossas redes.</span></div>' +
+      '</div>';
+    }
+    function selosMiniHtml(){
+      return '<div class="trust-mini" aria-label="Confiança"><span>Curadoria a dedo</span><span>Compra protegida na loja escolhida</span><span>Preços conferidos</span></div>';
+    }
+    function newsletterHtml(){
+      return '<section class="blk"><div class="wrap"><div class="news-box">' +
+        '<h2>Receba o devocional e as novidades</h2>' +
+        '<p>Deixe seu e-mail e receba a Palavra do Dia, os materiais gratuitos e os lançamentos da vitrine. Sem spam — só conteúdo para fortalecer a sua fé, e você pode sair quando quiser.</p>' +
+        '<form class="news-form" data-newsletter>' +
+          '<input type="email" name="email" placeholder="Seu melhor e-mail" aria-label="Seu e-mail para receber o devocional e as novidades" required autocomplete="email" />' +
+          '<button class="btn btn-gold" type="submit">Quero receber</button>' +
+        '</form>' +
+        '<p class="news-msg" data-news-msg hidden></p>' +
+        '<p class="news-note">Seu e-mail é usado só para enviar o devocional e as novidades da Raiz em Fé.</p>' +
+      '</div></div></section>';
+    }
+    var FAQ_ITENS = [
+      {q:'Como funciona a vitrine da Raiz em Fé?', a:'<p>A Raiz em Fé é uma vitrine de indicações: reunimos Bíblias, devocionais, livros e presentes cristãos escolhidos a dedo, com fotos, vídeo e descrição de cada título. Ao tocar em “Ver oferta”, você abre os detalhes do produto aqui no site e vê as opções de compra com o preço de cada loja.</p>'},
+      {q:'Onde eu pago? A compra é feita neste site?', a:'<p>A compra não é feita aqui: ao escolher uma das opções em “Onde comprar”, você é levado para a loja escolhida e finaliza tudo por lá, com as formas de pagamento dela (Pix, cartão, boleto, conforme a loja).</p>'},
+      {q:'Quem entrega o produto? E se eu precisar trocar?', a:'<p>A entrega, o prazo, a troca, a devolução e a garantia são de responsabilidade da loja onde a compra foi feita, seguindo as regras dela. Guarde o comprovante e o número do pedido da loja para qualquer necessidade.</p>'},
+      {q:'Os preços do site são os preços finais?', a:'<p>Os preços exibidos refletem os anúncios no momento da consulta e podem variar — frete, cupons e promoções aparecem na loja. O valor que vale é sempre o mostrado na loja no momento em que você fecha a compra.</p>'},
+      {q:'Os materiais gratuitos são gratuitos mesmo?', a:'<p>São. Os PDFs da página de Materiais Gratuitos foram criados pela Raiz em Fé para você baixar, guardar e compartilhar com quem você ama, sem custo nenhum.</p>'},
+      {q:'Como recebo o devocional e as novidades?', a:'<p>Deixe seu e-mail no campo “Receba o devocional e as novidades” aqui do site. Enviamos a Palavra do Dia, os materiais gratuitos e os lançamentos da vitrine — sem spam, e você pode sair da lista quando quiser.</p>'},
+      {q:'Posso apoiar o projeto?', a:'<p>Pode, e agradecemos de coração. No rodapé do site há a chave Pix da Raiz em Fé para contribuições de qualquer valor, que ajudam a manter o devocional diário e os materiais gratuitos.</p>'},
+      {q:'Como falo com a Raiz em Fé?', a:'<p>Pelo e-mail <a href="mailto:raizemfe@gmail.com">raizemfe@gmail.com</a> ou pelas nossas redes sociais: <a href="https://www.instagram.com/raizemfe" target="_blank" rel="noopener">@raizemfe</a> no Instagram, TikTok, X, Facebook e YouTube.</p>'}
+    ];
+    function faqHtml(itens){
+      return '<div class="faq-list">' + itens.map(function(it){
+        return '<details class="faq-item"><summary>' + esc(it.q) + '</summary><div class="faq-body">' + it.a + '</div></details>';
+      }).join('') + '</div>';
+    }
+    function screenFaq(){
+      return '<div class="wrap screen">' +
+        backHtml('#/') +
+        crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Dúvidas frequentes'}]) +
+        pageHead('Dúvidas frequentes', 'Como funciona a vitrine, onde você compra e como falar com a gente.') +
+        faqHtml(FAQ_ITENS) +
+        '<p style="margin-top:26px;color:var(--ink-soft)">Não achou a sua dúvida? Escreva para <a href="mailto:raizemfe@gmail.com" style="font-weight:700">raizemfe@gmail.com</a> — respondemos com carinho.</p>' +
+        '</div>';
+    }
+    var MATERIAIS = [
+      {titulo:'Plano de leitura bíblica em 30 dias', tag:'Plano de leitura · PDF gratuito', desc:'Um caminho guiado pelas páginas mais importantes da Bíblia em 30 dias, com caixinha para marcar cada leitura e oração para fechar o mês enraizado na Palavra.', arquivo:'materiais/plano-leitura-30-dias-raiz-em-fe.pdf'},
+      {titulo:'Devocional de 7 dias — Raízes fortes', tag:'Devocional · PDF gratuito', desc:'Sete dias de devocional completo: versículo, reflexão, oração e um passo prático por dia para firmar as raízes da sua fé.', arquivo:'materiais/devocional-7-dias-raizes-fortes.pdf'},
+      {titulo:'30 versículos para meditar', tag:'Versículos · PDF gratuito', desc:'Trinta versículos agrupados por tema — fé, paz, força, gratidão e esperança — com uma frase de meditação para cada um. Para guardar, imprimir e compartilhar.', arquivo:'materiais/30-versiculos-para-meditar.pdf'}
+    ];
+    function materiaisHtml(){
+      return '<div class="mat-grid">' + MATERIAIS.map(function(m){
+        return '<article class="mat-card"><span class="mat-tag">' + esc(m.tag) + '</span>' +
+          '<h2>' + esc(m.titulo) + '</h2><p>' + esc(m.desc) + '</p>' +
+          '<a class="btn btn-gold" href="' + esc(m.arquivo) + '" download>Baixar grátis (PDF)</a></article>';
+      }).join('') + '</div>';
+    }
+    function relacionados(p, n){
+      var scored = PRODUTOS.filter(function(x){ return x.id !== p.id; }).map(function(x){
+        var score = 0;
+        if(x.categoria === p.categoria) score += 2;
+        (x.subs || []).forEach(function(sb){ if((p.subs || []).indexOf(sb) !== -1) score += 3; });
+        if(x.selo === 'Mais vendido') score += 1;
+        return {p:x, score:score};
+      }).filter(function(o){ return o.score > 0; });
+      scored.sort(function(a,b){ return b.score - a.score || a.p.id - b.p.id; });
+      return scored.slice(0, n || 4).map(function(o){ return o.p; });
+    }
+    function fichaHtml(p){
+      var temas = (p.subs || []).map(function(sb){ return subNome(sb); }).filter(Boolean);
+      var rows = '<dt>Tipo</dt><dd>' + esc(CATTIPO[p.categoria]) + '</dd>' +
+        '<dt>Categoria</dt><dd>' + esc(CATLABEL[p.categoria]) + '</dd>';
+      if(temas.length) rows += '<dt>Temas</dt><dd>' + esc(temas.join(' · ')) + '</dd>';
+      if(p.autor) rows += '<dt>Autor</dt><dd>' + esc(p.autor) + '</dd>';
+      if(p.selo) rows += '<dt>Selo da vitrine</dt><dd>' + esc(p.selo) + '</dd>';
+      var nfotos = fotosDe(p).length;
+      rows += '<dt>Fotos e vídeo</dt><dd>' + nfotos + (nfotos === 1 ? ' foto' : ' fotos') + (temVideo(p) ? ' · com vídeo do produto' : '') + '</dd>';
+      return '<div class="ficha"><b>Ficha do produto</b><dl>' + rows + '</dl></div>';
+    }
+    /* Filtros e ordenação do catálogo: a lista base fica guardada nos ids
+       do contêiner; ordenar/filtrar só rearranja os cartões (preço e loja
+       continuam aparecendo só no detalhe do produto). */
+    function filtroBarHtml(list){
+      if(list.length < 3) return '';
+      var ids = list.map(function(p){ return p.id; }).join(',');
+      return '<div class="filter-bar" data-filtros data-ids="' + ids + '">' +
+        '<div class="filter-field"><label for="filtroOrdem">Ordenar por</label>' +
+          '<select id="filtroOrdem" data-filtro="ordem">' +
+            '<option value="relevancia">Relevância</option>' +
+            '<option value="mais-vendidos">Mais vendidos primeiro</option>' +
+            '<option value="lancamentos">Lançamentos primeiro</option>' +
+            '<option value="menor-preco">Menor preço</option>' +
+            '<option value="maior-preco">Maior preço</option>' +
+            '<option value="az">Nome (A–Z)</option>' +
+          '</select></div>' +
+        '<div class="filter-field"><label for="filtroFaixa">Faixa de preço</label>' +
+          '<select id="filtroFaixa" data-filtro="faixa">' +
+            '<option value="">Todas as faixas</option>' +
+            '<option value="0-30">Até R$ 30</option>' +
+            '<option value="30-60">De R$ 30 a R$ 60</option>' +
+            '<option value="60-100">De R$ 60 a R$ 100</option>' +
+            '<option value="100-">Acima de R$ 100</option>' +
+          '</select></div>' +
+        '<div class="filter-field"><label for="filtroTipo">Mostrar</label>' +
+          '<select id="filtroTipo" data-filtro="tipo">' +
+            '<option value="">Todos os títulos</option>' +
+            '<option value="mais-vendidos">Só mais vendidos</option>' +
+            '<option value="lancamentos">Só lançamentos</option>' +
+            '<option value="com-video">Só com vídeo</option>' +
+          '</select></div>' +
+        '<span class="filter-count" data-filtro-count aria-live="polite"></span>' +
+      '</div>';
+    }
+    function gridFiltradoHtml(list){
+      return filtroBarHtml(list) + '<div data-grid-box>' + gridHtml(list) + '</div>';
+    }
+    function aplicarFiltros(bar){
+      var ids = (bar.getAttribute('data-ids') || '').split(',').filter(Boolean).map(function(x){ return parseInt(x, 10); });
+      var list = ids.map(byId).filter(Boolean);
+      var ordem = bar.querySelector('[data-filtro="ordem"]').value;
+      var faixa = bar.querySelector('[data-filtro="faixa"]').value;
+      var tipo = bar.querySelector('[data-filtro="tipo"]').value;
+      if(tipo === 'mais-vendidos') list = list.filter(function(p){ return p.selo === 'Mais vendido'; });
+      if(tipo === 'lancamentos') list = list.filter(function(p){ return p.selo === 'Lançamento'; });
+      if(tipo === 'com-video') list = list.filter(temVideo);
+      if(faixa){
+        var partes = faixa.split('-');
+        var min = parseFloat(partes[0]) || 0;
+        var max = partes[1] ? parseFloat(partes[1]) : Infinity;
+        list = list.filter(function(p){ var v = precoMin(p); return v !== null && v >= min && v < max; });
+      }
+      if(ordem === 'mais-vendidos') list.sort(function(a,b){ return (b.selo === 'Mais vendido') - (a.selo === 'Mais vendido') || a.id - b.id; });
+      if(ordem === 'lancamentos') list.sort(function(a,b){ return (b.selo === 'Lançamento') - (a.selo === 'Lançamento') || a.id - b.id; });
+      if(ordem === 'menor-preco') list.sort(function(a,b){ return (precoMin(a) === null ? 1e9 : precoMin(a)) - (precoMin(b) === null ? 1e9 : precoMin(b)); });
+      if(ordem === 'maior-preco') list.sort(function(a,b){ return (precoMin(b) === null ? -1 : precoMin(b)) - (precoMin(a) === null ? -1 : precoMin(a)); });
+      if(ordem === 'az') list.sort(function(a,b){ return a.titulo.localeCompare(b.titulo, 'pt-BR'); });
+      var box = bar.parentNode.querySelector('[data-grid-box]');
+      if(box) box.innerHTML = list.length ? gridHtml(list)
+        : '<div class="empty"><p><b>Nenhum título nesta combinação.</b><br />Tente outra faixa de preço ou limpe os filtros para ver tudo de novo.</p></div>';
+      var cnt = bar.querySelector('[data-filtro-count]');
+      if(cnt) cnt.textContent = countText(list.length, 'título', 'títulos');
+    }
+
 
     /* ================= pedaços de tela ================= */
     function crumbsHtml(items){
@@ -1538,6 +1753,8 @@
           '</div>' +
         '</div></div></div>';
 
+      h += '<div class="wrap">' + selosHtml() + '</div>';
+
       h += '<section class="blk"><div class="wrap">' +
         '<div class="sec-head"><h2>Encontre sua próxima leitura</h2><span class="sub">Escolha pelo momento, pela pessoa ou pelo tipo de leitura.</span></div>' +
         '<div class="rule"></div>' +
@@ -1569,6 +1786,15 @@
           '<p>' + esc(d.texto[0]) + '</p>' +
           '<a class="btn btn-gold" href="#/devocional">Ler o devocional completo</a>' +
         '</div></div></section>';
+
+      h += '<section class="blk"><div class="wrap">' +
+        '<div class="sec-head"><h2>Materiais gratuitos</h2><a class="more" href="#/materiais-gratuitos">Ver todos →</a></div>' +
+        '<div class="rule"></div>' +
+        '<p class="blog-intro">Devocional de 7 dias, plano de leitura em 30 dias e versículos para meditar — criados pela Raiz em Fé para você baixar, guardar e compartilhar, sem custo nenhum.</p>' +
+        materiaisHtml() +
+        '</div></section>';
+
+      h += newsletterHtml();
       return h;
     }
 
@@ -1596,7 +1822,7 @@
         crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Livros', href:'#/livros'}, {nome:s.nome}]) +
         pageHead(s.nome, null) +
         '<p class="count-line">' + (list.length ? countText(list.length,'título nesta categoria','títulos nesta categoria') : 'Nenhum título por aqui ainda') + '</p>' +
-        gridHtml(list) +
+        gridFiltradoHtml(list) +
         '</div>';
     }
     function screenBiblia(){
@@ -1622,7 +1848,7 @@
         crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Bíblia', href:'#/biblia'}, {nome:s.nome}]) +
         pageHead(s.nome, null) +
         '<p class="count-line">' + (list.length ? countText(list.length,'título nesta categoria','títulos nesta categoria') : 'Nenhum título por aqui ainda') + '</p>' +
-        gridHtml(list) +
+        gridFiltradoHtml(list) +
         '</div>';
     }
     function screenMaisVendidos(){
@@ -1641,7 +1867,7 @@
           }).join('') +
         '</div>' +
         '<h2 class="serif" style="font-size:1.4rem;margin:0 0 14px">Campeões de venda</h2>' +
-        gridHtml(mv) +
+        gridFiltradoHtml(mv) +
         '</div>';
       return h;
     }
@@ -1652,7 +1878,7 @@
         crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Lançamentos'}]) +
         pageHead('Lançamentos', 'As novidades que acabaram de chegar à vitrine.') +
         '<p class="count-line">' + countText(l.length,'lançamento','lançamentos') + '</p>' +
-        gridHtml(l) +
+        gridFiltradoHtml(l) +
         '</div>';
     }
     function screenBlog(){
@@ -1661,6 +1887,7 @@
         crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Blog'}]) +
         pageHead('Blog', 'Comentários bíblicos e mensagens pessoais, organizados por temas.') +
         '<p class="blog-intro">Este é o espaço dos <b>comentários bíblicos do Raiz em Fé</b>: mensagens longas com interpretação da Palavra, reflexões sobre as Escrituras e textos mais pessoais — daqueles que a gente lê e pensa “isso fala comigo”. Cada publicação vai entrar aqui <b>organizada por tema</b>, para você encontrar com calma o texto que precisa ler.</p>' +
+        BLOG_POSTS.map(blogCardHtml).join('') +
         '<a class="post-card" href="#/blog/cheios-de-tudo-menos-de-deus">' +
           '<span class="post-date">10 de dezembro de 2026</span>' +
           '<h2>Cheios de tudo, menos de Deus</h2>' +
@@ -1669,11 +1896,39 @@
         '</a>' +
         '<div class="blog-soon" role="status">' +
           '<img class="simbolo" src="assets/img-5dfeeeed5c4c.webp" alt="Símbolo do Raiz em Fé: muda de três folhas com raízes no torrão de terra, em verde-escuro sobre creme" loading="lazy" />' +
-          '<h2>Mais textos em breve</h2>' +
-          '<p>Novos comentários e mensagens vão aparecer aqui — este espaço está só começando, e cada texto novo entra nesta página para você ler, guardar e compartilhar.</p>' +
+          '<h2>Novos textos toda semana</h2>' +
+          '<p>Novos comentários e mensagens entram aqui toda semana, para você ler, guardar e compartilhar. Deixe seu e-mail abaixo para receber cada texto novo.</p>' +
           '<p>Enquanto isso, acompanhe as mensagens do dia a dia no <a href="https://www.instagram.com/raizemfe" target="_blank" rel="noopener">@raizemfe</a> — e volte aqui para conferir as novidades.</p>' +
         '</div>' +
-        '</div>';
+        '</div>' + newsletterHtml();
+    }
+
+    /* Posts novos do Blog (11/12/2026), com leitura recomendada da vitrine */
+    var BLOG_POSTS = [{slug:"deus-anota-as-suas-lagrimas", titulo:"Deus anota as suas lágrimas", data:"11 de dezembro de 2026", resumo:"Há dores que ninguém viu e lágrimas que ninguém contou. No Salmo 56, Davi descobre que Deus viu cada uma delas — e as guardou no Seu livro.", corpo:"<article class=\"post-article\">`, com `<p>`, `<h2>` e `<strong>`, como no post existente. Resumo pensado para o card da listagem (`post-card`, com data, título e texto curto).\n\n---\n\n## Post 1\n\n- **Título:** Deus anota as suas lágrimas\n- **Slug sugerido:** `deus-anota-as-suas-lagrimas`\n- **Rota:** `#/blog/deus-anota-as-suas-lagrimas`\n- **Data:** 11/12/2026 (na listagem: “11 de dezembro de 2026”)\n- **Resumo (listagem):** Há dores que ninguém viu e lágrimas que ninguém contou. No Salmo 56, Davi descobre que Deus viu cada uma delas — e as guardou no Seu livro.\n\n### Corpo (HTML, formato do site)\n\n<article class=\"post-article\">\n<p>Existem lágrimas que não têm testemunha nenhuma: as que caem no banho, no ônibus, no travesseiro depois que a casa dorme — e que a gente enxuga rápido, porque explicar a dor cansa mais do que senti-la.</p>\n<p>É para esse tipo de lágrima que o Salmo 56 foi escrito.</p>\n<p>O título do salmo situa a cena: Davi havia sido detido pelos filisteus em Gate — justamente a cidade de Golias, o gigante que ele derrotara. Fugindo de Saul, ele foi parar nas mãos de outros inimigos. Não era um dia de vitória nem de culto bonito. Era um dia de medo, de humilhação e de sobrevivência. E é nesse dia que ele ora: “Contaste as minhas andanças; põe as minhas lágrimas no teu odre. Não estão elas no teu livro?” (Salmo 56:8).</p>\n<h2>Um Deus que conta</h2>\n<p>Repare no verbo: <strong>contaste</strong>. Davi não diz apenas que Deus viu. Ele diz que Deus contou — as andanças, os dias de fuga, os passos de quem não tinha para onde ir. E pede que as lágrimas sejam recolhidas num odre, como quem guarda algo precioso demais para deixar cair no chão, e registradas num livro, como quem anota o que não quer esquecer.</p>\n<p>A nossa dor costuma vir acompanhada de uma segunda dor, mais silenciosa: a sensação de que ninguém percebeu — que a noite mal dormida não contou para nada, que a oração feita chorando se perdeu no ar. O Salmo 56 responde com uma verdade profunda: <strong>antes de Deus mudar a situação de Davi, Ele já tinha registrado cada lágrima de Davi.</strong> O céu não estava distraído.</p>\n<p>Deus não é um espectador distante: Ele se aproxima a ponto de guardar lágrimas. O nosso Salvador chorou diante do túmulo de um amigo (João 11:35) e derramou o próprio sangue por nós. Quem já chorou assim sabe o peso de uma lágrima.</p>\n<h2>Confiança no meio do medo</h2>\n<p>Vale notar o que Davi não faz nesse salmo. Ele não finge que não está com medo. Pelo contrário: “Em me vindo o temor, hei de confiar em ti” (Salmo 56:3). A fé dele não é ausência de medo; é uma decisão tomada dentro do medo. Ele sabe que os inimigos são reais, que as palavras contra ele são reais, que o perigo é real. E, ainda assim, escolhe onde apoiar o coração.</p>\n<p>Fé madura não é a que nunca chora; é a que chora na direção certa. Davi apresentou as lágrimas a Deus, certo de que seriam recebidas e anotadas. Chorar diante de Deus não é fraqueza espiritual — é oração na sua forma mais honesta.</p>\n<p>E o salmo termina com uma declaração que só quem foi sustentado pode fazer: “Pois me livraste da morte, e os meus pés, de tropeçarem, para que eu ande diante de Deus na luz da vida” (Salmo 56:13). Davi ainda não estava em segurança quando escreveu isso, mas já enxergava a história a partir do cuidado de Deus, e não apenas a partir da ameaça dos homens.</p>\n<h2>O que Deus faz com lágrimas guardadas</h2>\n<p>A Bíblia não trata lágrima como desperdício: “os que semeiam em lágrimas segarão com alegria” (Salmo 126:5). E o destino final de todas elas está prometido: Deus “enxugará dos olhos toda lágrima” (Apocalipse 21:4). O Deus que hoje anota as suas lágrimas é o mesmo que um dia as enxugará para sempre.</p>\n<p>Isso não significa que toda dor será resolvida do jeito que imaginamos, nem no prazo que gostaríamos. Davi continuou fugindo por um bom tempo depois do Salmo 56. Mas significa que nenhuma dor é invisível, nenhuma noite é esquecida e nenhuma lágrima cai fora do livro de Deus. O que hoje parece apenas sofrimento, nas mãos dEle, está sendo guardado com propósito.</p>\n<p>Se você tem chorado em silêncio, saiba: o seu choro tem testemunha. Você não precisa secar as lágrimas para se aproximar de Deus — pode levá-las com você, porque é assim que Ele as recebe.</p>\n<p>E você: qual lágrima você achava que ninguém tinha visto, mas hoje descobre que Deus já anotou?</p>\n</article>", recs:[{id:2, frase:"Para conhecer de perto o rei que escreveu o Salmo 56 — suas fugas, quedas, lágrimas e o coração que Deus chamou de segundo o dEle."},{id:8, frase:"Leitura para quem tem chorado por dentro e precisa organizar as emoções diante de Deus, sem fingir que está tudo bem."},{id:25, frase:"Versículos organizados por emoções, para abrir justamente nos dias em que as lágrimas falam mais alto que as palavras."}]},
+      {slug:"jo-em-dobro-o-que-deus-restaurou", titulo:"Jó em dobro: o que Deus restaurou — e o que Ele não duplicou", data:"11 de dezembro de 2026", resumo:"Deus restaurou Jó em dobro nos bens e lhe deu 140 anos de vida — mas não duplicou o número de filhos. Esse detalhe de Jó 42 muda tudo o que entendemos sobre restauração.", corpo:"<article class=\"post-article\">\n<p>Quase todo mundo conhece o final da história de Jó de um jeito resumido: “Deus deu tudo em dobro para ele.” A frase não está errada, mas está incompleta — e é justamente no detalhe que ela esconde que mora uma das lições mais bonitas e mais sérias do livro inteiro.</p>\n<p>Vamos aos números, porque o texto faz questão de registrá-los. No começo, Jó tinha sete filhos e três filhas, sete mil ovelhas, três mil camelos, quinhentas juntas de bois e quinhentas jumentas (Jó 1:2-3). No final, depois de tudo o que sofreu, ele recebe quatorze mil ovelhas, seis mil camelos, mil juntas de bois e mil jumentas (Jó 42:12). Bens: exatamente o dobro. Vida: cento e quarenta anos, tempo de ver filhos, netos e até a quarta geração (Jó 42:16).</p>\n<p>Mas repare nos filhos: no final, Jó tem de novo sete filhos e três filhas (Jó 42:13). <strong>Não são vinte. São dez — o mesmo número de antes.</strong></p>\n<h2>Pessoas não são bens</h2>\n<p>Esse detalhe não é um descuido do texto. É uma declaração. Ovelhas podem ser repostas em dobro; camelos podem ser repostos em dobro; patrimônio pode ser reconstruído em dobro. Filhos, não. Pessoas não são substituíveis, não entram numa conta de compensação e não são tratadas por Deus como itens de um inventário.</p>\n<p>Isso protege a nossa fé de uma ideia muito comum e muito cruel: a de que Deus “paga” o sofrimento com coisas, como se uma perda pudesse ser quitada com um ganho. A restauração de Jó não apagou o luto dele, não fingiu que os dez filhos que morreram nunca existiram e não transformou a dor em uma transação comercial. Deus restaurou o que podia ser restaurado — e tratou com reverência o que só podia ser lembrado.</p>\n<p>Quem já perdeu alguém sabe disso no corpo: nenhuma conquista nova ocupa o lugar de quem se foi. A Bíblia sabe disso também. E é por isso que o final de Jó não é uma propaganda de prosperidade, mas um retrato honesto de um Deus que abençoa sem banalizar a perda.</p>\n<h2>Antes do dobro, a presença</h2>\n<p>Há outro detalhe que costuma passar despercebido: a restauração não começa com bens, começa com relacionamento. Antes de receber qualquer coisa, Jó ouve Deus falar — não com explicações sobre o porquê do sofrimento, mas com a revelação de quem Ele é (Jó 38–41). E a resposta de Jó não é “agora entendi tudo”, mas: “Antes eu te conhecia só de ouvir, mas agora os meus olhos te veem” (Jó 42:5).</p>\n<p>Depois disso, Deus repreende os amigos que falaram de Jó sem conhecer a verdade — e é Jó, o homem ferido, quem ora por eles. O texto diz que “o Senhor restaurou a sorte de Jó, quando ele orava pelos seus amigos” (Jó 42:10). A restauração passou pelo perdão. Antes de Deus encher as mãos de Jó outra vez, Ele curou o coração de Jó outra vez.</p>\n<p>A ordem importa. Se o dobro tivesse vindo primeiro, Jó teria bens sem resposta. Como a presença veio primeiro, ele teve Deus — e os bens vieram depois, como acréscimo, não como consolo principal. <strong>O maior presente do capítulo 42 não são as quatorze mil ovelhas. É um homem que, depois de perder tudo, ainda consegue dizer que viu a Deus.</strong></p>\n<h2>Uma esperança sem fórmula</h2>\n<p>É importante dizer com clareza: Jó 42 não é uma fórmula. O livro não promete que todo sofrimento termina em dobro nesta vida, nem que a fidelidade funciona como um investimento com retorno garantido. Jó não sabia do final enquanto estava no meio da história — e é exatamente aí que a fé dele se parece com a nossa. Tiago resume assim: “Vocês ouviram falar da perseverança de Jó e viram o fim que o Senhor lhe proporcionou. O Senhor é cheio de compaixão e misericórdia” (Tiago 5:11).</p>\n<p>O que o texto nos entrega, então, não é uma conta, mas um caráter: o Deus que restaura é compassivo, não apressado; generoso, não calculista; e tão atento à nossa dor que nem na hora de abençoar Ele trata pessoas como números. A bênção final de Jó foi maior que a do começo (Jó 42:12) — mas a grandeza dela está menos na quantidade e mais em quem a deu, e em como Ele a deu.</p>\n<p>Se você está numa estação de perda, essa história não pede que você finja que não dói, nem que chame a dor de bênção disfarçada. Ela só sussurra que a última palavra sobre a sua vida ainda não foi dita — e que, quando Deus restaurar, Ele saberá exatamente o que pode ser refeito e o que precisa ser honrado.</p>\n<p>E você: o que você tem pedido para Deus “duplicar”, quando talvez Ele queira primeiro restaurar o seu coração?</p>\n</article>", recs:[{id:17, frase:"Para estudar Jó e toda a Bíblia com notas e referências ao lado do texto, sem depender de achismo."},{id:28, frase:"Para quem está no meio da batalha e precisa voltar à oração com direção, como Jó fez no fim da história."},{id:21, frase:"Devocional diário para recomeçar as manhãs com Deus, um dia de cada vez, no processo de restauração."}]}];
+    function blogCardHtml(post){
+      return '<a class="post-card" href="#/blog/' + post.slug + '">' +
+        '<span class="post-date">' + esc(post.data) + '</span>' +
+        '<h2>' + esc(post.titulo) + '</h2>' +
+        '<p>' + esc(post.resumo) + '</p>' +
+        '<span class="post-more">Ler o texto completo →</span></a>';
+    }
+    function screenBlogPostNovo(slug){
+      var post = null;
+      BLOG_POSTS.forEach(function(x){ if(x.slug === slug) post = x; });
+      if(!post) return screenNaoEncontrada();
+      var recs = post.recs.map(function(r){ return {p: byId(r.id), frase: r.frase}; }).filter(function(r){ return r.p; });
+      var h = '<div class="wrap screen">' +
+        '<button class="backbtn" type="button" data-back="#/blog">← Voltar para o Blog</button>' +
+        crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Blog', href:'#/blog'}, {nome:post.titulo}]) +
+        pageHead(post.titulo, post.data) +
+        post.corpo;
+      if(recs.length){
+        h += '<section class="related"><h2 class="serif" style="font-size:1.5rem;margin:0 0 6px">Leitura recomendada</h2><div class="rule"></div>' +
+          recs.map(function(r){ return '<p style="color:var(--ink-soft);max-width:68ch;margin:0 0 6px"><b style="color:var(--ink)">' + esc(r.p.titulo) + '</b> — ' + esc(r.frase) + '</p>'; }).join('') +
+          '<div class="rec-grid">' + recs.map(function(r){ return cardHtml(r.p); }).join('') + '</div></section>';
+      }
+      return h + '</div>' + newsletterHtml();
     }
     /* Texto completo do primeiro post do Blog. Rota própria
        (#/blog/cheios-de-tudo-menos-de-deus) para poder ser linkada
@@ -1747,15 +2002,14 @@
       return '<div class="wrap screen">' +
         backHtml('#/') +
         crumbsHtml([{nome:'Início', href:'#/'}, {nome:'E-books'}]) +
-        pageHead('E-books', 'Leituras digitais do Raiz em Fé, para ler onde você estiver.') +
-        '<p class="blog-intro">Este vai ser o espaço dos <b>e-books próprios do Raiz em Fé</b>: livros digitais criados pelo projeto, para ler no celular, no tablet ou no computador — devocionais, estudos e mensagens para fortalecer a sua fé, com a mesma linguagem que você já conhece das nossas redes.</p>' +
-        '<div class="blog-soon" role="status">' +
-          '<img class="simbolo" src="assets/img-5dfeeeed5c4c.webp" alt="Símbolo do Raiz em Fé: muda de três folhas com raízes no torrão de terra, em verde-escuro sobre creme" loading="lazy" />' +
-          '<h2>Em breve</h2>' +
-          '<p>Ainda não há nenhum e-book à venda por aqui: os primeiros já estão sendo preparados e, quando estiverem prontos, vão aparecer nesta página.</p>' +
-          '<p>Para não perder o lançamento, acompanhe o <a href="https://www.instagram.com/raizemfe" target="_blank" rel="noopener">@raizemfe</a> — e volte aqui para conferir as novidades.</p>' +
+        pageHead('E-books e materiais gratuitos', 'Leituras digitais da Raiz em Fé, para ler onde você estiver — comece pelos gratuitos.') +
+        '<p class="blog-intro">Estes materiais foram criados pela Raiz em Fé para fortalecer a sua caminhada: baixe, guarde no celular e compartilhe com quem você ama. <b>Sem custo nenhum.</b></p>' +
+        materiaisHtml() +
+        '<div class="soon-box">' +
+          '<p><b>E os e-books próprios?</b> Os primeiros livros digitais da Raiz em Fé já estão sendo preparados e, quando estiverem prontos, vão aparecer nesta página.</p>' +
+          '<p>Deixe seu e-mail abaixo para ser avisado do lançamento — e receber o devocional e as novidades enquanto isso.</p>' +
         '</div>' +
-        '</div>';
+        '</div>' + newsletterHtml();
     }
     /* Busca sem acento: "biblia" encontra "Bíblia", "oracao" encontra "Oração".
        Normaliza o termo digitado e o texto dos produtos removendo os sinais
@@ -1781,7 +2035,7 @@
       if(query && !list.length){
         h += '<div class="empty"><p><b>Nada por aqui com essa busca.</b><br />Tente outra palavra — por exemplo: Bíblia, devocional, ansiedade, presente.</p></div>';
       } else if(list.length){
-        h += gridHtml(list);
+        h += gridFiltradoHtml(list);
       }
       return h + '</div>';
     }
@@ -1797,6 +2051,17 @@
             '<p>Um projeto cristão que nasceu nas redes sociais para ajudar você a criar raiz: devocional completo todos os dias, vídeos de fé sem rodeio e mensagens curtas para guardar no coração. Esta vitrine é a casa própria do projeto — o lugar para onde a audiência vem quando quer ir além do vídeo: ler o devocional inteiro e encontrar a Bíblia, o livro ou o presente certo.</p>' +
             '<p>Ninguém vê a raiz. Todo mundo vê a árvore em pé.</p>' +
           '</div>' +
+        '</div>' +
+        '<div class="about-sections">' +
+          '<h2>Nosso propósito</h2>' +
+          '<p>A Raiz em Fé existe para ajudar você a criar raiz na Palavra: fé que não depende do vento do dia, porque está firmada em Cristo. Fazemos isso com devocional completo todos os dias, vídeos curtos e diretos, textos no blog, materiais gratuitos e uma vitrine de Bíblias, livros e devocionais escolhidos a dedo.</p>' +
+          '<h2>Para quem é</h2>' +
+          '<p>Para quem está começando na fé e não sabe por onde ler; para quem já caminha há anos e quer profundidade; para quem enfrenta ansiedade, luto ou dias difíceis e precisa de uma palavra firme; e para quem quer presentear alguém com algo que fortaleça a fé de verdade.</p>' +
+          '<h2>O que cremos</h2>' +
+          '<p>Cremos na Bíblia como a Palavra de Deus, em Jesus Cristo como Senhor e Salvador, e no Espírito Santo que nos consola, ensina e transforma. Cremos que ninguém cresce sozinho: por isso indicamos leitura, oração diária e vida em comunidade na igreja local.</p>' +
+          '<p>“Arraigados e sobre-edificados nEle, e confirmados na fé, assim como fostes ensinados, crescendo em ação de graças.” (Colossenses 2:7) — é daqui que vem o nosso nome e a nossa missão.</p>' +
+          '<h2>Como a vitrine funciona</h2>' +
+          '<p>Cada título da vitrine passa por curadoria: só entra o que recomendamos de verdade. Ao abrir um produto, você vê fotos, vídeo, descrição e as opções de compra com o preço de cada loja, para escolher com calma onde comprar. Dúvidas? Veja as <a href="#/duvidas-frequentes" style="font-weight:700">dúvidas frequentes</a> ou escreva para <a href="mailto:raizemfe@gmail.com" style="font-weight:700">raizemfe@gmail.com</a>.</p>' +
         '</div></div>';
     }
     function screenAutores(){
@@ -1855,11 +2120,11 @@
       return '<div class="wrap screen">' +
         backHtml('#/') +
         crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Materiais Gratuitos'}]) +
-        pageHead('Materiais Gratuitos', 'Conteúdos gratuitos do Raiz em Fé para baixar, guardar e compartilhar.') +
-        '<div class="soon-box">' +
-          '<p><b>Em breve.</b> Os materiais gratuitos do Raiz em Fé ainda estão sendo preparados — devocionais, planos de leitura e conteúdos para você baixar e compartilhar com quem você ama.</p>' +
-          '<p>Quando eles chegarem, vão aparecer aqui. Enquanto isso, acompanhe as novidades no <a href="https://www.instagram.com/raizemfe" target="_blank" rel="noopener">@raizemfe</a>.</p>' +
-        '</div></div>';
+        pageHead('Materiais Gratuitos', 'Conteúdos gratuitos da Raiz em Fé para baixar, guardar e compartilhar.') +
+        '<p class="blog-intro">Devocional, plano de leitura e versículos para meditar — criados pela Raiz em Fé com carinho, para você baixar em PDF e compartilhar com quem você ama. <b>Sem custo nenhum.</b></p>' +
+        materiaisHtml() +
+        selosHtml() +
+        '</div>' + newsletterHtml();
     }
     function screenTermos(){
       return '<div class="wrap screen">' +
@@ -1870,7 +2135,7 @@
           '<h2>1. Sobre este site</h2>' +
           '<p>A Raiz em Fé é uma vitrine de indicações: aqui você encontra Bíblias, livros, devocionais e presentes cristãos escolhidos com carinho, com fotos, descrições e os links para onde cada produto é vendido.</p>' +
           '<h2>2. O site não vende diretamente</h2>' +
-          '<p>A Raiz em Fé não vende produtos, não processa pagamentos e não faz entregas. As compras acontecem nas lojas parceiras — Shopee e Mercado Livre — por meio dos links de afiliado indicados na página de cada produto, na seção “Onde comprar”. Pagamento, entrega, troca, devolução e garantia são de responsabilidade da loja onde a compra foi feita, conforme as regras dela.</p>' +
+          '<p>A Raiz em Fé não vende produtos, não processa pagamentos e não faz entregas. As compras acontecem nas lojas parceiras — Shopee e Mercado Livre — por meio dos links indicados na página de cada produto, na seção “Onde comprar”. Pagamento, entrega, troca, devolução e garantia são de responsabilidade da loja onde a compra foi feita, conforme as regras dela.</p>' +
           '<h2>3. Preços e disponibilidade</h2>' +
           '<p>Os preços e a disponibilidade exibidos neste site refletem os anúncios das lojas no momento da consulta e podem mudar a qualquer momento, sem aviso prévio. O preço que vale é sempre o mostrado na loja parceira no momento em que você fecha a compra.</p>' +
           '<h2>4. Minha lista</h2>' +
@@ -1889,13 +2154,13 @@
         crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Política de Privacidade'}]) +
         pageHead('Política de Privacidade', 'Como a Raiz em Fé trata as suas informações: com simplicidade e respeito.') +
         '<div class="legal">' +
-          '<h2>1. Não coletamos dados pessoais</h2>' +
-          '<p>A Raiz em Fé não coleta, não armazena e não vende dados pessoais dos visitantes. Não há cadastro, login, senha nem formulário neste site.</p>' +
+          '<h2>1. Só coletamos o que você nos entrega</h2>' +
+          '<p>A Raiz em Fé não vende dados pessoais e não exige cadastro nem login para navegar. O único dado que você pode nos entregar é o seu e-mail, se quiser receber o devocional e as novidades — e ele é usado só para isso, sem spam, com saída a qualquer momento.</p>' +
           '<h2>2. A única informação guardada é a sua lista</h2>' +
           '<p>A “Minha lista” — os produtos que você guarda tocando no coração — fica salva localmente, no navegador do seu próprio aparelho. Nada dessa informação é enviado para a Raiz em Fé ou para qualquer servidor. Você pode apagá-la quando quiser, pelo botão “Limpar lista” ou limpando os dados do navegador.</p>' +
           '<p>As suas preferências de acessibilidade — o tamanho do texto, o alto contraste e a redução de movimento, ajustados no menu do site — também ficam salvas somente no seu aparelho, para o site abrir sempre do seu jeito. Elas não são enviadas para a Raiz em Fé nem para terceiros, e somem se você limpar os dados do navegador.</p>' +
           '<h2>3. Links para as lojas parceiras</h2>' +
-          '<p>Os botões de compra deste site são links de afiliado que levam à Shopee e ao Mercado Livre. Ao clicar, você passa a navegar no site da loja, que tem a sua própria política de privacidade. Esses links podem registrar a origem da visita nas lojas parceiras — é assim que a loja sabe que você chegou por aqui. Os dados da compra, do pagamento e da entrega são tratados somente pela loja.</p>' +
+          '<p>Os botões de compra deste site levam à Shopee e ao Mercado Livre. Ao clicar, você passa a navegar no site da loja, que tem a sua própria política de privacidade. Esses links podem registrar a origem da visita nas lojas parceiras — é assim que a loja sabe que você chegou por aqui. Os dados da compra, do pagamento e da entrega são tratados somente pela loja.</p>' +
           '<h2>4. E-mail de contato</h2>' +
           '<p>Se você enviar uma mensagem para <a href="mailto:raizemfe@gmail.com">raizemfe@gmail.com</a>, o seu endereço e o conteúdo da mensagem serão usados apenas para responder você. Não enviamos propaganda e não compartilhamos o seu endereço com terceiros.</p>' +
           '<h2>5. Mudanças nesta política</h2>' +
@@ -1959,8 +2224,8 @@
       var ofertas = ofertasDe(p);
       var comprar = ofertas.length ? ofertaHtml(p)
         : '<span class="c-title">Onde comprar</span><p class="c-nota-geral">Ofertas deste título ainda estão em ativação. Volte em breve — ou guarde na sua lista para não perder.</p>';
-      var dl = '<dl><dt>Categoria</dt><dd>' + esc(prodLabel(p)) + '</dd><dt>Selo</dt><dd>' + esc(p.selo || '—') + '</dd>' +
-        (p.autor ? '<dt>Autor</dt><dd>' + esc(p.autor) + '</dd>' : '') + '</dl>';
+      var dl = fichaHtml(p);
+      var rel = relacionados(p, 4);
       return '<div class="wrap screen">' +
         backHtml(catHref) +
         crumbsHtml([{nome:'Início', href:'#/'}, {nome:catNome, href:catHref}, {nome:prodLabel(p)}, {nome:p.titulo}]) +
@@ -1972,8 +2237,10 @@
             '<div class="why"><b>Para quem é · por que o @raizemfe recomenda</b><p>' + esc(p.paraQuem) + '</p></div>' +
             dl +
             '<div class="comprar">' + comprar + '</div>' +
+            selosMiniHtml() +
             '<div class="prod-actions">' +
               '<button class="btn btn-outline" id="prodFav" type="button">Guardar na minha lista</button>' +
+              '<button class="btn btn-outline" id="prodShare" type="button">Compartilhar</button>' +
             '</div>' +
             '<div class="prod-linkbox">' +
               '<b>Link direto deste produto</b>' +
@@ -1983,7 +2250,13 @@
             '</div>' +
             '<div class="qv-video" id="prodVideo">' + prodVideoHtml(p) + '</div>' +
           '</div>' +
-        '</div></div>';
+        '</div>' +
+        '<section class="related"><h2 class="serif" style="font-size:1.5rem;margin:0 0 6px">Dúvidas sobre a compra</h2><div class="rule"></div>' +
+          faqHtml(FAQ_ITENS.slice(0, 4)) +
+          '<p style="margin-top:16px"><a href="#/duvidas-frequentes" style="font-weight:700">Ver todas as dúvidas frequentes →</a></p>' +
+        '</section>' +
+        (rel.length ? '<section class="related"><h2 class="serif" style="font-size:1.5rem;margin:0 0 6px">Continue explorando</h2><div class="rule"></div>' + gridHtml(rel) + '</section>' : '') +
+        '</div>';
     }
     function screenProdutoNaoEncontrado(){
       return '<div class="wrap screen">' +
@@ -2038,6 +2311,12 @@
       syncProdFav();
       var copyBtn = $('prodCopyLink');
       if(copyBtn) copyBtn.addEventListener('click', function(){ copyText(produtoUrl(p.id), 'Link do produto copiado!'); });
+      var shareBtn = $('prodShare');
+      if(shareBtn) shareBtn.addEventListener('click', function(){
+        var dados = {title: p.titulo + ' — Raiz em Fé', text: p.titulo + ' — indicação da Raiz em Fé', url: produtoUrl(p.id)};
+        if(navigator.share){ navigator.share(dados).catch(function(){}); }
+        else { copyText(produtoUrl(p.id), 'Link do produto copiado para compartilhar!'); }
+      });
       var vbox = $('prodVideo');
       if(vbox){
         var vels = vbox.querySelectorAll('.qvVideoEl');
@@ -2096,6 +2375,7 @@
       else if(p[0] === 'lancamentos'){ html = screenLancamentos(); }
       else if(p[0] === 'blog' && p.length === 1){ html = screenBlog(); }
       else if(p[0] === 'blog' && p.length === 2 && p[1] === 'cheios-de-tudo-menos-de-deus'){ html = screenBlogPost(); }
+      else if(p[0] === 'blog' && p.length === 2){ html = screenBlogPostNovo(p[1]); }
       else if(p[0] === 'devocional'){ html = screenDevocional(); }
       else if(p[0] === 'ebooks'){ html = screenEbooks(); }
       else if(p[0] === 'busca'){ html = screenBusca(r.q); }
@@ -2115,6 +2395,7 @@
       else if(p[0] === 'lojas'){ html = screenLojas(); }
       else if(p[0] === 'contatos'){ html = screenContatos(); }
       else if(p[0] === 'materiais-gratuitos'){ html = screenMateriais(); }
+      else if(p[0] === 'duvidas-frequentes'){ html = screenFaq(); }
       else if(p[0] === 'termos-de-uso'){ html = screenTermos(); }
       else if(p[0] === 'privacidade'){ html = screenPrivacidade(); }
       else { html = screenNaoEncontrada(); }
@@ -2180,6 +2461,43 @@
       if(e.target.closest('[data-fav]') || e.target.closest('a') || e.target.closest('button')) return;
       var card = e.target.closest('[data-card]');
       if(card){ e.preventDefault(); openQuick(parseInt(card.getAttribute('data-card'),10)); }
+    });
+
+    /* filtros e ordenação do catálogo */
+    app.addEventListener('change', function(e){
+      var sel = e.target.closest('[data-filtro]');
+      if(!sel) return;
+      var bar = sel.closest('[data-filtros]');
+      if(bar) aplicarFiltros(bar);
+    });
+
+    /* captura de e-mail (newsletter): envia para a caixa da marca via
+       FormSubmit (gratuito, funciona em site estático). Na primeira
+       utilização o serviço manda um e-mail de confirmação para
+       raizemfe@gmail.com — é só confirmar uma vez para ativar. */
+    document.addEventListener('submit', function(e){
+      var form = e.target.closest('[data-newsletter]');
+      if(!form) return;
+      e.preventDefault();
+      var input = form.querySelector('input[type="email"]');
+      var email = (input.value || '').trim();
+      var msg = form.parentNode.querySelector('[data-news-msg]');
+      function mostra(texto){ if(msg){ msg.textContent = texto; msg.hidden = false; } }
+      if(!email || email.indexOf('@') === -1){ mostra('Confira o e-mail digitado e tente de novo.'); return; }
+      var btn = form.querySelector('button[type="submit"]');
+      if(btn){ btn.disabled = true; btn.textContent = 'Enviando…'; }
+      fetch('https://formsubmit.co/ajax/raizemfe@gmail.com', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify({email: email, _subject: 'Nova inscrição — devocional e novidades Raiz em Fé', _template: 'table'})
+      }).then(function(r){ return r.json(); }).then(function(){
+        mostra('Inscrição recebida! Que Deus abençoe a sua leitura. 🌱');
+        form.reset();
+      }).catch(function(){
+        mostra('Não conseguimos enviar agora. Tente de novo em instantes ou escreva para raizemfe@gmail.com.');
+      }).then(function(){
+        if(btn){ btn.disabled = false; btn.textContent = 'Quero receber'; }
+      });
     });
 
     /* busca do cabeçalho → tela de resultados */
