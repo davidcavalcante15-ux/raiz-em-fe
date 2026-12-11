@@ -2452,7 +2452,11 @@
       if(openBtn){ openQuick(parseInt(openBtn.getAttribute('data-open'),10)); return; }
       var backBtn = e.target.closest('[data-back]');
       if(backBtn){
-        if(window.history.length > 1){ window.history.back(); }
+        /* Na primeira tela da visita (marcada com raizRoot na abertura),
+           o "Voltar" da página vai para a tela indicada em vez de usar o
+           histórico — senão quem chegou direto do Google sairia do site. */
+        var stBack = history.state;
+        if(window.history.length > 1 && !(stBack && stBack.raizRoot)){ window.history.back(); }
         else { location.hash = backBtn.getAttribute('data-back'); }
         return;
       }
@@ -2699,9 +2703,27 @@
       });
       return h + '</div></div>';
     }
-    function openQuick(id){
+    /* Histórico e botão VOLTAR: abrir o detalhe (modal) registra um passo
+       no histórico do navegador (pushState com {qv: id, qvDepth: n}, sem
+       mudar a URL). Assim, apertar "voltar" no celular fecha o modal e
+       permanece na tela onde a pessoa estava — antes, como o modal não
+       registrava nada, o voltar pulava direto para a página anterior ao
+       site (ex.: a pesquisa do Google de onde o cliente veio).
+       Trocar de produto pelos relacionados registra outro passo, então o
+       voltar retorna ao produto anterior dentro do modal, passo a passo.
+       Fechar pelo X, clicando fora ou com Esc volta de uma vez todos os
+       passos do modal (history.go(-qvDepth)), sem deixar modal fantasma.
+       O popstate abaixo sincroniza a tela com o histórico nos dois
+       sentidos (voltar e avançar). */
+    function openQuick(id, opts){
       var p = byId(id);
       if(!p) return;
+      if(!opts || !opts.fromHistory){
+        var st = history.state;
+        var depth = (st && st.qv != null && $('qvScrim').classList.contains('open'))
+          ? (st.qvDepth || 1) + 1 : 1;
+        try { history.pushState({qv: id, qvDepth: depth}, '', location.href); } catch(e) {}
+      }
       qvId = id;
       qvReturnFocus = document.activeElement;
       qvGalNav = null;
@@ -2821,7 +2843,10 @@
       markExternalLinks($('qvScrim'));
       $('qvClose').focus();
     }
-    function closeQuick(){
+    /* Fecha só a interface do modal (sem mexer no histórico). Usado pelo
+       popstate e pelo clique em link interno do modal, que navega para
+       outra tela e registra o próprio passo no histórico. */
+    function fecharModalUI(){
       var vels = document.querySelectorAll('.qvVideoEl');
       for(var i = 0; i < vels.length; i++){ try { vels[i].pause(); } catch(e){} }
       var vyts = document.querySelectorAll('.qvVideoYt');
@@ -2833,6 +2858,26 @@
       if(wasOpen && qvReturnFocus && document.contains(qvReturnFocus)) qvReturnFocus.focus();
       if(wasOpen) qvReturnFocus = null;
     }
+    /* Fechar pelo X, clicando fora ou com Esc: consome os passos que o
+       modal registrou no histórico, voltando para a tela de onde ele foi
+       aberto. O popstate resultante fecha a interface. Se o modal estiver
+       aberto sem passo próprio no histórico, fecha direto. */
+    function closeQuick(){
+      var st = history.state;
+      if($('qvScrim').classList.contains('open') && st && st.qv != null){
+        history.go(-(st.qvDepth || 1));
+      } else {
+        fecharModalUI();
+      }
+    }
+    /* Voltar/avançar do navegador: se o passo atual é de um produto,
+       (re)abre o modal dele; se não é, o modal fecha e a tela de baixo
+       (que o hashchange já renderiza, quando a rota muda) fica visível. */
+    window.addEventListener('popstate', function(e){
+      var st = e.state;
+      if(st && st.qv != null){ openQuick(st.qv, {fromHistory: true}); }
+      else { fecharModalUI(); }
+    });
     $('qvScrim').addEventListener('click', function(e){
       if(e.target === this){ closeQuick(); return; }
       /* o modal fica fora do #app, então os cartões de "Continue
@@ -2843,9 +2888,11 @@
       if(openBtn){ openQuick(parseInt(openBtn.getAttribute('data-open'),10)); return; }
       var card = e.target.closest('[data-card]');
       if(card){ openQuick(parseInt(card.getAttribute('data-card'),10)); return; }
-      /* link interno (ex.: ver todas as dúvidas) fecha o modal e navega */
+      /* link interno (ex.: ver todas as dúvidas) fecha o modal e navega;
+         fecha só a interface, sem consumir o histórico — o link registra
+         o passo dele, e o voltar retorna para este produto */
       var intLink = e.target.closest('a[href^="#/"]');
-      if(intLink) closeQuick();
+      if(intLink) fecharModalUI();
     });
 
     /* ============ teclado: Esc fecha, Tab fica preso no painel aberto,
@@ -3039,6 +3086,9 @@
       } else if (!/^#\/produto\/\d+$/.test(startHash) && !/^#\/blog(\/[a-z0-9-]+)?$/.test(startHash) && startHash !== '#/') {
         history.replaceState(null, '', '#/');
       }
+      /* Marca a primeira tela da visita: é o que permite ao botão
+         "Voltar" interno saber que não há tela anterior DENTRO do site. */
+      history.replaceState({raizRoot: true}, '', location.href);
     } catch(e) {}
     markExternalLinks(document.body);
     renderList();
