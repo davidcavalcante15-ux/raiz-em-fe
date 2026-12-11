@@ -2490,15 +2490,20 @@
     });
 
     /* captura de e-mail (newsletter): envia para a caixa da marca via
-       FormSubmit (gratuito, funciona em site estático). Formulário
-       ativado em 11/12/2026; o endpoint usa a string de identificação
-       do serviço em vez do e-mail, para não expor o endereço no código.
-       ATENÇÃO: o FormSubmit ficou fora do ar a partir de 07/12/2026
-       (erro 521/522/500); por isso o envio tem timeout de 15s e, se o
-       serviço não responder, mostra alternativa por e-mail em vez de
-       deixar o botão em "Enviando..." para sempre. Para trocar de
-       provedor, basta mudar NEWS_ENDPOINT e o corpo do envio. */
-    var NEWS_ENDPOINT = 'https://formsubmit.co/ajax/d87cef216b7517fc7bde50386741f210';
+       endpoint próprio em Google Apps Script (conta raizemfe@gmail.com),
+       que responde {"success":true} em JSON. O FormSubmit, provedor
+       anterior, ficou fora do ar a partir de 07/12/2026 (erro
+       521/522/500) e Web3Forms/StaticForms bloquearam na verificação
+       humana — por isso o endpoint próprio, sem depender de terceiro.
+       O Apps Script responde com redirect 302 para
+       script.googleusercontent.com; o fetch do navegador segue o
+       redirect convertendo o POST em GET e lê o JSON final (CORS
+       liberado com Access-Control-Allow-Origin: *). O corpo vai
+       form-encoded com o campo `email`, que é o que o script lê
+       (e.parameter.email). Mantidos: timeout de 15s e, se o serviço
+       não responder, alternativa por e-mail em vez de deixar o botão
+       em "Enviando..." para sempre. */
+    var NEWS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzdGEuggQHlE1qdGCl7-2k_--YA1vvngMm3j5b_g81Yu7KjArXDhgwHDBGTefTyADnG/exec';
     document.addEventListener('submit', function(e){
       var form = e.target.closest('[data-newsletter]');
       if(!form) return;
@@ -2521,8 +2526,8 @@
       var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 15000) : null;
       fetch(NEWS_ENDPOINT, {
         method: 'POST',
-        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-        body: JSON.stringify({email: email, _subject: 'Nova inscrição — devocional e novidades Raiz em Fé', _template: 'table', _captcha: 'false'}),
+        headers: {'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'},
+        body: 'email=' + encodeURIComponent(email),
         signal: ctrl ? ctrl.signal : undefined
       }).then(function(r){
         if(!r.ok) throw new Error('HTTP ' + r.status);
