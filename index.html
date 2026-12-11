@@ -2488,7 +2488,13 @@
     /* captura de e-mail (newsletter): envia para a caixa da marca via
        FormSubmit (gratuito, funciona em site estático). Formulário
        ativado em 11/12/2026; o endpoint usa a string de identificação
-       do serviço em vez do e-mail, para não expor o endereço no código. */
+       do serviço em vez do e-mail, para não expor o endereço no código.
+       ATENÇÃO: o FormSubmit ficou fora do ar a partir de 07/12/2026
+       (erro 521/522/500); por isso o envio tem timeout de 15s e, se o
+       serviço não responder, mostra alternativa por e-mail em vez de
+       deixar o botão em "Enviando..." para sempre. Para trocar de
+       provedor, basta mudar NEWS_ENDPOINT e o corpo do envio. */
+    var NEWS_ENDPOINT = 'https://formsubmit.co/ajax/d87cef216b7517fc7bde50386741f210';
     document.addEventListener('submit', function(e){
       var form = e.target.closest('[data-newsletter]');
       if(!form) return;
@@ -2497,19 +2503,34 @@
       var email = (input.value || '').trim();
       var msg = form.parentNode.querySelector('[data-news-msg]');
       function mostra(texto){ if(msg){ msg.textContent = texto; msg.hidden = false; } }
+      function mostraErro(){
+        if(!msg) return;
+        var assunto = encodeURIComponent('Quero receber o devocional e as novidades');
+        var corpo = encodeURIComponent('Olá! Quero receber o devocional e as novidades da Raiz em Fé neste e-mail: ' + email);
+        msg.innerHTML = 'Não conseguimos enviar agora. Toque <a href="mailto:raizemfe@gmail.com?subject=' + assunto + '&body=' + corpo + '" style="font-weight:800;text-decoration:underline">aqui para se inscrever por e-mail</a> ou tente de novo em instantes.';
+        msg.hidden = false;
+      }
       if(!email || email.indexOf('@') === -1){ mostra('Confira o e-mail digitado e tente de novo.'); return; }
       var btn = form.querySelector('button[type="submit"]');
       if(btn){ btn.disabled = true; btn.textContent = 'Enviando…'; }
-      fetch('https://formsubmit.co/ajax/d87cef216b7517fc7bde50386741f210', {
+      var ctrl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 15000) : null;
+      fetch(NEWS_ENDPOINT, {
         method: 'POST',
         headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-        body: JSON.stringify({email: email, _subject: 'Nova inscrição — devocional e novidades Raiz em Fé', _template: 'table'})
-      }).then(function(r){ return r.json(); }).then(function(){
+        body: JSON.stringify({email: email, _subject: 'Nova inscrição — devocional e novidades Raiz em Fé', _template: 'table', _captcha: 'false'}),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function(r){
+        if(!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function(dados){
+        if(!dados || (dados.success !== true && dados.success !== 'true')) throw new Error('sem confirmação');
         mostra('Inscrição recebida! Que Deus abençoe a sua leitura. 🌱');
         form.reset();
       }).catch(function(){
-        mostra('Não conseguimos enviar agora. Tente de novo em instantes ou escreva para raizemfe@gmail.com.');
+        mostraErro();
       }).then(function(){
+        if(timer) clearTimeout(timer);
         if(btn){ btn.disabled = false; btn.textContent = 'Quero receber'; }
       });
     });
