@@ -89,6 +89,16 @@
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    
+      .cookie-banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:999;background:#2E4B3A;color:#F7EEDD;border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:640px;margin:0 auto}
+      .cookie-banner p{margin:0 0 12px;font-size:.95rem;line-height:1.45}
+      .cookie-banner a{color:#E9C46A;font-weight:700}
+      .cookie-actions{display:flex;gap:10px;flex-wrap:wrap}
+      .cookie-actions button{flex:1;min-width:130px;padding:12px;border-radius:999px;border:1px solid #F7EEDD;font-weight:800;cursor:pointer}
+      .cookie-accept{background:#E9C46A;color:#2E4B3A;border-color:#E9C46A}
+      .cookie-refuse{background:transparent;color:#F7EEDD}
+      .news-consent{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;margin-top:10px;text-align:left}
+      .news-consent input{margin-top:3px}
     </style>
     <style>
       /* ============ ACESSIBILIDADE ============ */
@@ -1048,6 +1058,8 @@
               <li><a href="#/contatos">Contato</a></li>
               <li><a href="#/termos-de-uso">Termos de Uso</a></li>
               <li><a href="#/privacidade">Política de Privacidade</a></li>
+              <li><a href="#/cookies">Política de Cookies</a></li>
+              <li><button type="button" class="foot-link" data-cookie-prefs>Preferências de cookies</button></li>
             </ul>
           </nav>
         </div>
@@ -1058,6 +1070,7 @@
             <input type="email" name="email" placeholder="Seu melhor e-mail" aria-label="Seu e-mail para receber o devocional e as novidades" required autocomplete="email" />
             <div class="news-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" /></div>
             <button class="btn btn-gold" type="submit">Quero receber</button>
+            <label class="news-consent"><input type="checkbox" name="consent" required /> <span>Concordo em receber o devocional e as novidades e aceito a <a href="#/privacidade">Política de Privacidade</a>. Posso sair quando quiser.</span></label>
           </form>
           <p class="news-msg" data-news-msg hidden></p>
         </div>
@@ -1067,7 +1080,7 @@
           <button class="pix-btn" id="copyPix" type="button">Copiar chave Pix</button>
         </div>
         <div class="foot-bottom">
-          <p>© Raiz em Fé 2026 · Todos os direitos reservados</p>
+          <p>© Raiz em Fé 2026 · Todos os direitos reservados · Contato: <a href="mailto:raizemfe@gmail.com" style="color:#D9C9A8">raizemfe@gmail.com</a></p>
           <p style="margin-top:8px"><a href="/loja/" style="color:#D9C9A8">Loja</a> · <a href="/biblias/" style="color:#D9C9A8">Bíblias</a> · <a href="/livros/" style="color:#D9C9A8">Livros</a> · <a href="/devocionais/" style="color:#D9C9A8">Devocionais</a> · <a href="/presentes/" style="color:#D9C9A8">Presentes</a> · <a href="/lancamentos/" style="color:#D9C9A8">Lançamentos</a> · <a href="/e-books/" style="color:#D9C9A8">E-books</a> · <a href="/blog/" style="color:#D9C9A8">Blog</a> · <a href="/mais-vendidos/" style="color:#D9C9A8">Mais vendidos</a></p>
         </div>
       </div>
@@ -1568,6 +1581,7 @@
           '<input type="email" name="email" placeholder="Seu melhor e-mail" aria-label="Seu e-mail para receber o devocional e as novidades" required autocomplete="email" />' +
           '<div class="news-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" /></div>' +
           '<button class="btn btn-gold" type="submit">Quero receber</button>' +
+          '<label class="news-consent"><input type="checkbox" name="consent" required /> <span>Concordo em receber o devocional e as novidades e aceito a <a href="#/privacidade">Política de Privacidade</a>. Posso sair quando quiser.</span></label>' +
         '</form>' +
         '<p class="news-msg" data-news-msg hidden></p>' +
         '<p class="news-note">Seu e-mail é usado só para enviar o devocional e as novidades da Raiz em Fé.</p>' +
@@ -2175,11 +2189,33 @@
           '<p>Os botões de compra deste site levam à Shopee e ao Mercado Livre. Ao clicar, você passa a navegar no site da loja, que tem a sua própria política de privacidade. Esses links podem registrar a origem da visita nas lojas parceiras — é assim que a loja sabe que você chegou por aqui. Os dados da compra, do pagamento e da entrega são tratados somente pela loja.</p>' +
           '<h2>4. E-mail de contato</h2>' +
           '<p>Se você enviar uma mensagem para <a href="mailto:raizemfe@gmail.com">raizemfe@gmail.com</a>, o seu endereço e o conteúdo da mensagem serão usados apenas para responder você. Não enviamos propaganda e não compartilhamos o seu endereço com terceiros.</p>' +
-          '<h2>5. Mudanças nesta política</h2>' +
+          '<h2>5. Cookies e armazenamento no seu aparelho</h2>' +
+          '<p>Este site não usa cookies de publicidade nem ferramentas de análise de audiência. Guardamos apenas, no seu próprio aparelho, o que faz o site funcionar do seu jeito: a sua lista, as preferências de acessibilidade e a sua escolha sobre cookies. Detalhes na <a href="#/cookies">Política de Cookies</a> — e você pode mudar a sua escolha quando quiser, em “Preferências de cookies”, no rodapé.</p>' +
+          '<h2>6. Os seus direitos</h2>' +
+          '<p>Você pode pedir, a qualquer momento e sem custo, a confirmação, o acesso, a correção ou a exclusão dos dados que nos entregou (como o seu e-mail), e revogar o consentimento de recebimento. Basta escrever para <a href="mailto:raizemfe@gmail.com">raizemfe@gmail.com</a>.</p>' +
+          '<h2>7. Mudanças nesta política</h2>' +
           '<p>Se esta política mudar, a nova versão será publicada nesta página.</p>' +
         '</div></div>';
     }
 
+    function screenCookies(){
+      return '<div class="wrap screen">' +
+        backHtml('#/') +
+        crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Política de Cookies'}]) +
+        pageHead('Política de Cookies', 'O que fica guardado no seu aparelho quando você visita a Raiz em Fé — e o que não fica.') +
+        '<div class="legal">' +
+          '<h2>1. Sem rastreamento de publicidade</h2>' +
+          '<p>Este site não usa cookies de publicidade, pixels de redes sociais nem ferramentas de análise de audiência. Ninguém fica seguindo você por aqui para mostrar anúncio depois.</p>' +
+          '<h2>2. O que fica no seu aparelho</h2>' +
+          '<p>Para o site funcionar do seu jeito, guardamos apenas no navegador do seu próprio aparelho: a sua “Minha lista”, as preferências de acessibilidade (tamanho do texto, contraste, movimento) e a sua escolha no aviso de cookies. Nada disso é enviado para a Raiz em Fé.</p>' +
+          '<h2>3. Fontes e lojas parceiras</h2>' +
+          '<p>As letras do site são carregadas do Google Fonts, que pode registrar o acesso técnico ao arquivo da fonte. Ao clicar para comprar, você passa ao site da loja escolhida, que tem as próprias regras de cookies e privacidade.</p>' +
+          '<h2>4. A sua escolha</h2>' +
+          '<p>No aviso que aparece na primeira visita, você pode aceitar ou recusar. A escolha fica lembrada no seu aparelho e pode ser mudada quando quiser em “Preferências de cookies”, no rodapé do site. Recusar não impede você de navegar, ver produtos ou comprar.</p>' +
+          '<h2>5. Contato</h2>' +
+          '<p>Dúvidas? Escreva para <a href="mailto:raizemfe@gmail.com">raizemfe@gmail.com</a>.</p>' +
+        '</div></div>';
+    }
     /* ================= página direta do produto: #/produto/<id> =================
        TODOS os produtos têm link direto neste formato — Bíblias, devocionais,
        livros e presentes. O link abre esta página de detalhe, com galeria,
@@ -2410,6 +2446,7 @@
       else if(p[0] === 'duvidas-frequentes'){ html = screenFaq(); }
       else if(p[0] === 'termos-de-uso'){ html = screenTermos(); }
       else if(p[0] === 'privacidade'){ html = screenPrivacidade(); }
+      else if(p[0] === 'cookies'){ html = screenCookies(); }
       else { html = screenNaoEncontrada(); }
       app.innerHTML = html;
       /* Um bloco de captura de e-mail por página: se a tela já traz o
@@ -3148,6 +3185,27 @@
     markExternalLinks(document.body);
     renderList();
     render();
+    </script>
+  
+    <script>
+    (function(){
+      var KEY='raizemfe:cookies';
+      function escolha(){ try{return localStorage.getItem(KEY);}catch(e){return null;} }
+      function mostrar(){
+        if(document.getElementById('cookieBanner')) return;
+        var d=document.createElement('div');
+        d.id='cookieBanner'; d.className='cookie-banner'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Aviso de cookies');
+        d.innerHTML='<p>Usamos apenas o armazenamento essencial no seu aparelho — sua lista, acessibilidade e esta escolha. Sem cookies de publicidade nem análise de audiência. Saiba mais na <a href="#/cookies">Política de Cookies</a>.</p><div class="cookie-actions"><button type="button" class="cookie-refuse" id="cookieRefuse">Recusar</button><button type="button" class="cookie-accept" id="cookieAccept">Aceitar</button></div>';
+        document.body.appendChild(d);
+        function salvar(v){ try{localStorage.setItem(KEY,v);}catch(e){} d.remove(); }
+        document.getElementById('cookieAccept').addEventListener('click',function(){salvar('aceito');});
+        document.getElementById('cookieRefuse').addEventListener('click',function(){salvar('recusado');});
+      }
+      if(!escolha()) mostrar();
+      document.addEventListener('click',function(e){
+        if(e.target.closest('[data-cookie-prefs]')){ try{localStorage.removeItem(KEY);}catch(err){} mostrar(); window.scrollTo(0,document.body.scrollHeight); }
+      });
+    })();
     </script>
   </body>
 </html>
