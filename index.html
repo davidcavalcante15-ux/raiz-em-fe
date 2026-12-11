@@ -698,6 +698,14 @@
       .modal dd{margin:0}
       .modal .mactions{display:flex;gap:10px;flex-wrap:wrap}
       .modal .mactions .buy{flex:1 1 200px}
+      /* blocos do detalhe dentro do modal: ficha, dúvidas e relacionados
+         (mesmos blocos da página #/produto/<id>, adaptados à largura) */
+      .modal .related{margin-top:28px}
+      .modal .related h4{font-size:1.25rem;margin:0 0 6px}
+      .modal .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+      .modal .card .body{padding:12px 14px 14px}
+      .modal .card h3{font-size:.98rem}
+      @media (max-width:420px){.modal .grid{grid-template-columns:1fr 1fr;gap:10px}}
       /* oferta no detalhe: loja e preço aparecem SÓ aqui, nunca nos cards/listagens */
       .modal .oferta{background:var(--gold-soft);border:1px solid var(--gold-deep);border-radius:12px;padding:14px 16px;margin:0 0 16px}
       .modal .oferta:empty{display:none;margin:0}
@@ -1088,13 +1096,12 @@
             <b>Para quem é · por que o @raizemfe recomenda</b>
             <p id="qvNote"></p>
           </div>
-          <dl>
-            <dt>Categoria</dt><dd id="qvCat"></dd>
-            <dt>Selo</dt><dd id="qvSelo"></dd>
-          </dl>
+          <div id="qvFicha"></div>
           <div class="comprar" id="qvOferta"></div>
+          <div id="qvSelos"></div>
           <div class="qv-video" id="qvVideo"></div>
           <div class="mactions" id="qvActions"></div>
+          <div id="qvExtras"></div>
         </div>
       </div>
     </div>
@@ -2755,8 +2762,18 @@
       }
       $('qvTitle').textContent = p.titulo;
       $('qvNote').textContent = p.paraQuem;
-      $('qvCat').textContent = prodLabel(p);
-      $('qvSelo').textContent = p.selo || '—';
+      /* ficha, selos, dúvidas e relacionados: os mesmos blocos da página
+         #/produto/<id> — o detalhe que o visitante abre pelo "Ver oferta"
+         é este modal, então os blocos precisam viver aqui também */
+      $('qvFicha').innerHTML = fichaHtml(p);
+      $('qvSelos').innerHTML = selosMiniHtml();
+      var relQv = relacionados(p, 4);
+      $('qvExtras').innerHTML =
+        '<section class="related"><h4 class="serif">Dúvidas sobre a compra</h4><div class="rule"></div>' +
+          faqHtml(FAQ_ITENS.slice(0, 4)) +
+          '<p style="margin-top:16px"><a href="#/duvidas-frequentes" style="font-weight:700">Ver todas as dúvidas frequentes →</a></p>' +
+        '</section>' +
+        (relQv.length ? '<section class="related"><h4 class="serif">Continue explorando</h4><div class="rule"></div>' + gridHtml(relQv) + '</section>' : '');
       $('qvOferta').innerHTML = ofertaHtml(p);
       /* Sem botão de compra aqui: dentro do detalhe, os links de afiliado
          existem SÓ na seção "Onde comprar" (ofertaHtml, acima). */
@@ -2769,6 +2786,8 @@
       $('qvClose').addEventListener('click', closeQuick);
       syncQvFav();
       $('qvScrim').classList.add('open');
+      var modalEl = $('qvScrim').querySelector('.modal');
+      if(modalEl) modalEl.scrollTop = 0;
       document.body.style.overflow = 'hidden';
       document.body.classList.add('overlay-open');
       markExternalLinks($('qvScrim'));
@@ -2786,7 +2805,20 @@
       if(wasOpen && qvReturnFocus && document.contains(qvReturnFocus)) qvReturnFocus.focus();
       if(wasOpen) qvReturnFocus = null;
     }
-    $('qvScrim').addEventListener('click', function(e){ if(e.target === this) closeQuick(); });
+    $('qvScrim').addEventListener('click', function(e){
+      if(e.target === this){ closeQuick(); return; }
+      /* o modal fica fora do #app, então os cartões de "Continue
+         explorando" precisam do próprio tratamento de clique aqui */
+      var favBtn = e.target.closest('[data-fav]');
+      if(favBtn){ toggleFav(parseInt(favBtn.getAttribute('data-fav'),10), favBtn); return; }
+      var openBtn = e.target.closest('[data-open]');
+      if(openBtn){ openQuick(parseInt(openBtn.getAttribute('data-open'),10)); return; }
+      var card = e.target.closest('[data-card]');
+      if(card){ openQuick(parseInt(card.getAttribute('data-card'),10)); return; }
+      /* link interno (ex.: ver todas as dúvidas) fecha o modal e navega */
+      var intLink = e.target.closest('a[href^="#/"]');
+      if(intLink) closeQuick();
+    });
 
     /* ============ teclado: Esc fecha, Tab fica preso no painel aberto,
        setas trocam as fotos da galeria ============ */
