@@ -901,6 +901,7 @@
       .news-note{font-size:.85rem;color:#D9C9A8;margin:12px 0 0}
       .news-msg{font-weight:700;margin:14px 0 0;color:#FFE9A8}
       .foot-news{border:1px solid rgba(247,238,221,.35);border-radius:14px;background:rgba(247,238,221,.06);padding:20px 22px;margin-bottom:18px}
+      .foot-news[hidden]{display:none}
       .foot-news b{display:block;font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#D9C9A8;margin-bottom:7px}
       .foot-news p{margin:0 0 14px;color:#EFE5CF;font-size:.97rem;line-height:1.6}
       .faq-list{display:flex;flex-direction:column;gap:12px;max-width:820px}
@@ -2407,6 +2408,12 @@
       else if(p[0] === 'privacidade'){ html = screenPrivacidade(); }
       else { html = screenNaoEncontrada(); }
       app.innerHTML = html;
+      /* Um bloco de captura de e-mail por página: se a tela já traz o
+         bloco principal ("Receba o devocional e as novidades"), o bloco
+         do rodapé é escondido para não duplicar; nas demais telas, o
+         rodapé mantém a captura. */
+      var footNews = document.querySelector('footer.site .foot-news');
+      if(footNews){ footNews.hidden = !!app.querySelector('.news-box'); }
       /* Título da aba muda por página (ex.: "Bíblia — Raiz em Fé") e o
          leitor de tela anuncia a troca de página na região aria-live. */
       var h1 = app.querySelector('h1');
