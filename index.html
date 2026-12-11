@@ -895,7 +895,9 @@
       @media (max-width:640px){ .news-box{padding:24px 20px} }
       .news-box h2{margin:0 0 8px;font-size:clamp(1.45rem,3.6vw,2rem);line-height:1.25}
       .news-box p{color:#EFE5CF;margin:0 0 18px;max-width:62ch;line-height:1.65}
-      .news-form{display:flex;gap:10px;flex-wrap:wrap}
+      .news-form{display:flex;gap:10px;flex-wrap:wrap;position:relative}
+      /* anti-spam: campo-armadilha (honeypot) fora da tela — humano nao ve nem preenche */
+      .news-hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
       .news-form input[type="email"]{flex:1 1 260px;min-height:52px;border-radius:999px;border:2px solid rgba(247,238,221,.5);background:#FFFFFF;color:var(--ink);font:inherit;padding:12px 20px;min-width:0}
       .news-form input[type="email"]:focus{outline:3px solid rgba(201,162,39,.7);outline-offset:1px}
       .news-note{font-size:.85rem;color:#D9C9A8;margin:12px 0 0}
@@ -1054,6 +1056,7 @@
           <p>Receba a Palavra do Dia, os materiais gratuitos e os lançamentos da vitrine. Sem spam — só conteúdo para fortalecer a sua fé.</p>
           <form class="news-form" data-newsletter>
             <input type="email" name="email" placeholder="Seu melhor e-mail" aria-label="Seu e-mail para receber o devocional e as novidades" required autocomplete="email" />
+            <div class="news-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" /></div>
             <button class="btn btn-gold" type="submit">Quero receber</button>
           </form>
           <p class="news-msg" data-news-msg hidden></p>
@@ -1563,6 +1566,7 @@
         '<p>Deixe seu e-mail e receba a Palavra do Dia, os materiais gratuitos e os lançamentos da vitrine. Sem spam — só conteúdo para fortalecer a sua fé, e você pode sair quando quiser.</p>' +
         '<form class="news-form" data-newsletter>' +
           '<input type="email" name="email" placeholder="Seu melhor e-mail" aria-label="Seu e-mail para receber o devocional e as novidades" required autocomplete="email" />' +
+          '<div class="news-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" /></div>' +
           '<button class="btn btn-gold" type="submit">Quero receber</button>' +
         '</form>' +
         '<p class="news-msg" data-news-msg hidden></p>' +
@@ -2414,6 +2418,7 @@
          rodapé mantém a captura. */
       var footNews = document.querySelector('footer.site .foot-news');
       if(footNews){ footNews.hidden = !!app.querySelector('.news-box'); }
+      carimbarNewsForms();
       /* Título da aba muda por página (ex.: "Bíblia — Raiz em Fé") e o
          leitor de tela anuncia a troca de página na região aria-live. */
       var h1 = app.querySelector('h1');
@@ -2504,6 +2509,33 @@
        não responder, alternativa por e-mail em vez de deixar o botão
        em "Enviando..." para sempre. */
     var NEWS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzdGEuggQHlE1qdGCl7-2k_--YA1vvngMm3j5b_g81Yu7KjArXDhgwHDBGTefTyADnG/exec';
+
+    /* anti-spam da captura (11/12/2026):
+       1) Honeypot: campo "website" invisivel (fora da tela, tabindex -1,
+          autocomplete off, aria-hidden). Humano nao ve nem preenche;
+          robo que preenche tudo cai na armadilha.
+       2) Trava de tempo: envio em menos de 1,2s depois que o bloco
+          entrou na tela nao e humano (a pessoa precisa rolar ate o
+          bloco, tocar no campo e enviar — mesmo com o e-mail ja colado
+          ou preenchido pelo navegador, isso leva mais de 1,2s; 2s
+          puniria quem ja estava com tudo pronto).
+       Nos dois casos o descarte e SILENCIOSO: o endpoint NAO e chamado
+       e a tela mostra a mesma mensagem de sucesso de uma inscricao de
+       verdade, para o robo nao perceber que foi barrado.
+       O campo website tambem vai (vazio) no corpo do envio legitimo,
+       para o Apps Script poder rejeitar do lado do servidor quem
+       postar direto no endpoint com o honeypot preenchido. */
+    var NEWS_TEMPO_MINIMO_MS = 1200;
+    function carimbarNewsForms(){
+      var forms = document.querySelectorAll('[data-newsletter]');
+      for(var i = 0; i < forms.length; i++){
+        if(!forms[i].getAttribute('data-news-desde')){
+          forms[i].setAttribute('data-news-desde', String(Date.now()));
+        }
+      }
+    }
+    carimbarNewsForms(); /* bloco do rodape, presente desde a carga */
+
     document.addEventListener('submit', function(e){
       var form = e.target.closest('[data-newsletter]');
       if(!form) return;
@@ -2521,13 +2553,29 @@
       }
       if(!email || email.indexOf('@') === -1){ mostra('Confira o e-mail digitado e tente de novo.'); return; }
       var btn = form.querySelector('button[type="submit"]');
+      var hp = form.querySelector('input[name="website"]');
+      var website = hp ? (hp.value || '').trim() : '';
+      var desde = parseInt(form.getAttribute('data-news-desde') || '0', 10);
+      var rapidoDemais = desde > 0 && (Date.now() - desde) < NEWS_TEMPO_MINIMO_MS;
+      if(website || rapidoDemais){
+        /* robo: descarta sem chamar o endpoint, com sucesso aparente */
+        if(btn){ btn.disabled = true; btn.textContent = 'Enviando…'; }
+        setTimeout(function(){
+          mostra('Inscrição recebida! Que Deus abençoe a sua leitura. 🌱');
+          form.reset();
+          form.removeAttribute('data-news-desde');
+          carimbarNewsForms();
+          if(btn){ btn.disabled = false; btn.textContent = 'Quero receber'; }
+        }, 700);
+        return;
+      }
       if(btn){ btn.disabled = true; btn.textContent = 'Enviando…'; }
       var ctrl = ('AbortController' in window) ? new AbortController() : null;
       var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 15000) : null;
       fetch(NEWS_ENDPOINT, {
         method: 'POST',
         headers: {'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'},
-        body: 'email=' + encodeURIComponent(email),
+        body: 'email=' + encodeURIComponent(email) + '&website=' + encodeURIComponent(website),
         signal: ctrl ? ctrl.signal : undefined
       }).then(function(r){
         if(!r.ok) throw new Error('HTTP ' + r.status);
@@ -2536,6 +2584,8 @@
         if(!dados || (dados.success !== true && dados.success !== 'true')) throw new Error('sem confirmação');
         mostra('Inscrição recebida! Que Deus abençoe a sua leitura. 🌱');
         form.reset();
+        form.removeAttribute('data-news-desde');
+        carimbarNewsForms();
       }).catch(function(){
         mostraErro();
       }).then(function(){
