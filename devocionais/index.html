@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#2E4B3A" />
+<title>Devocionais — Raiz em Fé</title>
+<meta name="description" content="Devocionais diários para orar, meditar na Palavra e caminhar com Deus todos os dias — para mulheres, discípulos e toda a família." />
+<link rel="canonical" href="https://www.raizemfe.com.br/devocionais/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Raiz em Fé" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:title" content="Devocionais — Raiz em Fé" />
+<meta property="og:description" content="Devocionais diários para orar, meditar na Palavra e caminhar com Deus todos os dias — para mulheres, discípulos e toda a família." />
+<meta property="og:url" content="https://www.raizemfe.com.br/devocionais/" />
+<meta property="og:image" content="https://www.raizemfe.com.br/assets/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Devocionais — Raiz em Fé" />
+<meta name="twitter:description" content="Devocionais diários para orar, meditar na Palavra e caminhar com Deus todos os dias — para mulheres, discípulos e toda a família." />
+<meta name="twitter:image" content="https://www.raizemfe.com.br/assets/og-image.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{--verde:#2E4B3A;--creme:#F7EEDD;--creme2:#EFE5CF;--dourado:#B98A2F;--tinta:#22301F;--suave:#5A6650}
+*{box-sizing:border-box}body{margin:0;background:var(--creme);color:var(--tinta);font-family:"Public Sans",system-ui,sans-serif;line-height:1.65}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+header.site{background:var(--verde);color:var(--creme);padding:16px 0}
+header.site .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;color:var(--creme);text-decoration:none}
+.brand img{width:52px;height:52px;border-radius:50%;background:var(--creme);object-fit:contain;padding:4px}
+.brand b{font-family:Lora,Georgia,serif;font-size:1.5rem}
+nav.topo{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+nav.topo a{color:var(--creme2);text-decoration:none;font-weight:600}
+nav.topo a:hover{color:#FFE9A8;text-decoration:underline}
+main{padding:44px 0 56px}
+h1{font-family:Lora,Georgia,serif;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.15;margin:0 0 12px;color:var(--verde)}
+h2{font-family:Lora,Georgia,serif;color:var(--verde);margin:38px 0 14px;font-size:1.45rem}
+.intro{max-width:68ch;font-size:1.05rem}
+.verso{font-family:Lora,serif;font-style:italic;color:var(--suave)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:18px}
+.card{background:#FFFDF6;border:1px solid #E3D6B8;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-family:Lora,Georgia,serif;font-size:1.12rem;line-height:1.3;color:var(--verde)}
+.card p{margin:0;color:var(--suave);font-size:.96rem;flex:1}
+.preco{font-weight:800;font-size:1.15rem;color:var(--tinta)}
+.btn{display:inline-block;background:var(--verde);color:var(--creme);text-decoration:none;font-weight:700;padding:11px 18px;border-radius:10px;text-align:center}
+.btn:hover{background:#24402F}
+.post{background:#FFFDF6;border:1px solid #E3D6B8;border-radius:14px;padding:26px;margin-top:22px}
+.post .data{font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dourado)}
+.post h2{margin:6px 0 10px}
+.post a{color:var(--verde);font-weight:700}
+.cats{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.cats a{border:1.5px solid var(--verde);color:var(--verde);border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:700}
+.cats a:hover{background:var(--verde);color:var(--creme)}
+footer.site{background:var(--verde);color:var(--creme);padding:34px 0 28px;border-top:3px solid var(--dourado)}
+footer.site a{color:#FFE9A8}
+footer .links{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}
+footer p{margin:6px 0;color:var(--creme2)}
+.crumbs{font-size:.92rem;color:var(--suave);margin-bottom:18px}.crumbs a{color:var(--verde);font-weight:600;text-decoration:none}
+.prod{display:grid;grid-template-columns:minmax(240px,380px) 1fr;gap:34px;align-items:start}@media(max-width:700px){.prod{grid-template-columns:1fr}}
+.prod img.foto{width:100%;border-radius:16px;border:1px solid #E3D6B8;background:#FFFDF6}
+.selo{display:inline-block;background:var(--dourado);color:#fff;font-weight:700;font-size:.82rem;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.autor{color:var(--suave);font-weight:600}.preco-grande{font-size:1.7rem;font-weight:800;margin:14px 0}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#F3EAD2}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="https://www.raizemfe.com.br/"><img src="/assets/img-5dfeeeed5c4c.webp" alt="Símbolo da Raiz em Fé: muda de três folhas com raízes" /><b>Raiz em Fé</b></a>
+<nav class="topo" aria-label="Navegação principal">
+<a href="/loja/">Loja</a><a href="/biblias/">Bíblias</a><a href="/livros/">Livros</a><a href="/devocionais/">Devocionais</a><a href="/mais-vendidos/">Mais vendidos</a><a href="/blog/">Blog</a>
+</nav></div></header>
+<main><div class="wrap">
+<nav class="crumbs" aria-label="Você está aqui"><a href="/">Início</a> › <a href="/loja/">Loja</a> › Devocionais</nav>
+<h1>Devocionais</h1>
+<p class="intro">Devocionais diários para orar, meditar na Palavra e caminhar com Deus todos os dias — para mulheres, discípulos e toda a família.</p>
+<p class="verso">“Arraigados e sobre-edificados nEle, e confirmados na fé.” (Colossenses 2:7)</p>
+<div class="grid"><article class="card"><img src="/assets/img-1558fac51175.webp" alt="Capa de Devocional Quarto de Guerra" loading="lazy" />
+<h3>Devocional Quarto de Guerra</h3><p>Devocional de oração: devocional de oração para a batalha do dia a dia.</p>
+<p class="preco">R$ 14,90</p><a class="btn" href="/produto/devocional-quarto-de-guerra/">Ver detalhes</a></article><article class="card"><img src="/assets/img-7d8eba0f14a6.webp" alt="Capa de Devocional Talmidim" loading="lazy" />
+<h3>Devocional Talmidim</h3><p>Devocional para aprender a caminhar como discípulo, dia após dia.</p>
+<p class="preco">R$ 65,90</p><a class="btn" href="/produto/devocional-talmidim/">Ver detalhes</a></article><article class="card"><img src="/assets/img-1118e921a7a3.webp" alt="Capa de Devocional Filhas Antes de Tudo" loading="lazy" />
+<h3>Devocional Filhas Antes de Tudo</h3><p>Devocional para mulheres lembrarem, antes de qualquer papel, que são filhas.</p>
+<p class="preco">R$ 35,00</p><a class="btn" href="/produto/devocional-filhas-antes-de-tudo/">Ver detalhes</a></article><article class="card"><img src="/assets/img-e45854f63965.webp" alt="Capa de Devocional Café com Deus Pai 2026" loading="lazy" />
+<h3>Devocional Café com Deus Pai 2026</h3><p>O devocional mais lido do Brasil: uma palavra por dia para começar a manhã com Deus — edição 2026.</p>
+<p class="preco">R$ 34,90</p><a class="btn" href="/produto/devocional-cafe-com-deus-pai-2026/">Ver detalhes</a></article><article class="card"><img src="/assets/img-df8fd8c00e6c.webp" alt="Capa de Planner Life 2027 Completo — A5, Capa Dura, Wire-o" loading="lazy" />
+<h3>Planner Life 2027 Completo — A5, Capa Dura, Wire-o</h3><p>264 páginas em A5, capa dura e Wire-o para planejar 2027 com metas, hábitos e financeiro — e com Deus no centro do ano.</p>
+<p class="preco">R$ 69,90</p><a class="btn" href="/produto/planner-life-2027-completo-a5-capa-dura-wire-o/">Ver detalhes</a></article><article class="card"><img src="/assets/img-d0bb888dd137.webp" alt="Capa de Bom Dia, Espírito Santo — Devocional Diário" loading="lazy" />
+<h3>Bom Dia, Espírito Santo — Devocional Diário</h3><p>Um devocional por dia para começar a manhã na presença do Espírito Santo — palavra e oração para todos os dias.</p>
+<p class="preco">R$ 22,90</p><a class="btn" href="/produto/bom-dia-espirito-santo-devocional-diario/">Ver detalhes</a></article><article class="card"><img src="/assets/img-548f2b24e790.webp" alt="Capa de Devocional Divertidamente — 40 Dias (Físico)" loading="lazy" />
+<h3>Devocional Divertidamente — 40 Dias (Físico)</h3><p>Livro físico, brochura, 190 páginas, 21×15 cm, uma jornada bíblica de 40 dias através das emoções — em versão impressa para o dia a dia.</p>
+<p class="preco">R$ 30,00</p><a class="btn" href="/produto/devocional-divertidamente-40-dias-fisico/">Ver detalhes</a></article></div>
+<h2>Explore também</h2>
+<p><a href="/biblias/">Bíblias</a> · <a href="/livros/">Livros cristãos</a> · <a href="/presentes/">Presentes cristãos</a> · <a href="/lancamentos/">Lançamentos</a> · <a href="/e-books/">E-books</a> · <a href="/mais-vendidos/">Mais vendidos</a> · <a href="/loja/">Loja completa</a></p>
+</div></main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Devocionais", "url": "https://www.raizemfe.com.br/devocionais/", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Devocional Quarto de Guerra", "url": "https://www.raizemfe.com.br/produto/devocional-quarto-de-guerra/"}, {"@type": "ListItem", "position": 2, "name": "Devocional Talmidim", "url": "https://www.raizemfe.com.br/produto/devocional-talmidim/"}, {"@type": "ListItem", "position": 3, "name": "Devocional Filhas Antes de Tudo", "url": "https://www.raizemfe.com.br/produto/devocional-filhas-antes-de-tudo/"}, {"@type": "ListItem", "position": 4, "name": "Devocional Café com Deus Pai 2026", "url": "https://www.raizemfe.com.br/produto/devocional-cafe-com-deus-pai-2026/"}, {"@type": "ListItem", "position": 5, "name": "Planner Life 2027 Completo — A5, Capa Dura, Wire-o", "url": "https://www.raizemfe.com.br/produto/planner-life-2027-completo-a5-capa-dura-wire-o/"}, {"@type": "ListItem", "position": 6, "name": "Bom Dia, Espírito Santo — Devocional Diário", "url": "https://www.raizemfe.com.br/produto/bom-dia-espirito-santo-devocional-diario/"}, {"@type": "ListItem", "position": 7, "name": "Devocional Divertidamente — 40 Dias (Físico)", "url": "https://www.raizemfe.com.br/produto/devocional-divertidamente-40-dias-fisico/"}]}</script>
+<footer class="site"><div class="wrap">
+<p><b>Raiz em Fé</b> — raízes fortes, fé viva. “Arraigados e sobre-edificados nEle, e confirmados na fé.” (Colossenses 2:7)</p>
+<div class="links"><a href="/loja/">Loja</a><a href="/biblias/">Bíblias</a><a href="/livros/">Livros</a><a href="/devocionais/">Devocionais</a><a href="/presentes/">Presentes</a><a href="/lancamentos/">Lançamentos</a><a href="/e-books/">E-books</a><a href="/mais-vendidos/">Mais vendidos</a><a href="/blog/">Blog</a></div>
+<p><a href="https://www.raizemfe.com.br/">www.raizemfe.com.br</a> · Instagram, TikTok, X e YouTube: @raizemfe</p>
+</div></footer>
+</body>
+</html>
