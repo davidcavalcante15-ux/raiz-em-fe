@@ -9,16 +9,16 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#2E4B3A" />
+    <meta name="theme-color" content="#FFFFFF" />
     <title>Raiz em Fé — Raízes fortes, fé viva</title>
-    <meta name="description" content="Raiz em Fé: devocional diário e uma vitrine de Bíblias de estudo, devocionais, livros cristãos e presentes escolhidos a dedo. Arraigados nEle — Colossenses 2:7." />
+    <meta name="description" content="Raiz em Fé: devocional diário e uma vitrine de Bíblias de estudo, devocionais, livros cristãos e presentes selecionados pela Raiz em Fé. Arraigados nEle — Colossenses 2:7." />
     <link rel="canonical" href="https://www.raizemfe.com.br/" />
     <!-- Compartilhamento (WhatsApp, Instagram, Facebook, X) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Raiz em Fé" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:title" content="Raiz em Fé — Raízes fortes, fé viva" />
-    <meta property="og:description" content="Devocional diário e uma vitrine de Bíblias de estudo, devocionais, livros cristãos e presentes escolhidos a dedo. Arraigados nEle — Colossenses 2:7." />
+    <meta property="og:description" content="Devocional diário e uma vitrine de Bíblias de estudo, devocionais, livros cristãos e presentes selecionados pela Raiz em Fé. Arraigados nEle — Colossenses 2:7." />
     <meta property="og:url" content="https://www.raizemfe.com.br/" />
     <meta property="og:image" content="https://www.raizemfe.com.br/assets/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -26,7 +26,7 @@
     <meta property="og:image:alt" content="Símbolo da muda com raízes da Raiz em Fé e o texto: Raiz em Fé — raízes fortes, fé viva" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Raiz em Fé — Raízes fortes, fé viva" />
-    <meta name="twitter:description" content="Devocional diário e uma vitrine de Bíblias de estudo, devocionais, livros cristãos e presentes escolhidos a dedo. Arraigados nEle — Colossenses 2:7." />
+    <meta name="twitter:description" content="Devocional diário e uma vitrine de Bíblias de estudo, devocionais, livros cristãos e presentes selecionados pela Raiz em Fé. Arraigados nEle — Colossenses 2:7." />
     <meta name="twitter:image" content="https://www.raizemfe.com.br/assets/og-image.jpg" />
     <meta name="twitter:image:alt" content="Símbolo da muda com raízes da Raiz em Fé e o texto: Raiz em Fé — raízes fortes, fé viva" />
     <!-- Dados estruturados (schema.org) -->
@@ -81,872 +81,12 @@
     <!-- Fontes carregadas SEM bloquear a primeira pintura: a página aparece
          na hora com a fonte do sistema e troca para Lora/Public Sans assim
          que o CSS das fontes chega (display=swap). -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Public+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
     <!-- A imagem do hero é o maior elemento da primeira tela: começa a
          baixar junto com o HTML, antes do script montar a página. -->
     <link rel="preload" as="image" href="assets/img-4c02eb35a920.webp" fetchpriority="high" />
-    <style>
-      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
-      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
-    
-      .cookie-banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:999;background:#2E4B3A;color:#F7EEDD;border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:640px;margin:0 auto}
-      .cookie-banner p{margin:0 0 12px;font-size:.95rem;line-height:1.45}
-      .cookie-banner a{color:#E9C46A;font-weight:700}
-      .cookie-actions{display:flex;gap:10px;flex-wrap:wrap}
-      .cookie-actions button{flex:1;min-width:130px;padding:12px;border-radius:999px;border:1px solid #F7EEDD;font-weight:800;cursor:pointer}
-      .cookie-accept{background:#E9C46A;color:#2E4B3A;border-color:#E9C46A}
-      .cookie-refuse{background:transparent;color:#F7EEDD}
-      .news-consent{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;margin-top:10px;text-align:left}
-      .news-consent input{margin-top:3px}
-    </style>
-    <style>
-      /* ============ ACESSIBILIDADE ============ */
-      /* texto só para leitor de tela */
-      .sr-only{
-        position:absolute;width:1px;height:1px;padding:0;margin:-1px;
-        overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
-      }
-      /* "Pular para o conteúdo": invisível até receber o foco do teclado */
-      .skip-link{
-        position:fixed;top:10px;left:10px;z-index:200;
-        background:#2E4B3A;color:#F7EEDD;font-weight:700;text-decoration:none;
-        padding:12px 20px;border-radius:999px;box-shadow:0 8px 22px rgba(20,35,27,.35);
-        transform:translateY(-300%);transition:transform .2s ease;
-      }
-      .skip-link:focus{transform:none;outline:3px solid #FFD94D;outline-offset:2px}
-      /* foco bem visível sobre os fundos verde-escuros (cabeçalho e rodapé) */
-      header.site :focus-visible, footer.site :focus-visible, .skip-link:focus-visible{
-        outline:3px solid #FFD94D;outline-offset:2px;
-      }
-      /* tamanho do texto (A- / A+ / Normal): escala a raiz, e tudo em rem acompanha */
-      html[data-fs="-1"]{font-size:15px}
-      html[data-fs="1"]{font-size:18px}
-      html[data-fs="2"]{font-size:20px}
-      /* alto contraste: mesmos tons da identidade, com contraste reforçado */
-      html.hc{
-        --ink:#1C130B;--ink-soft:#3E2D1D;--gold:#6E4520;--gold-2:#54330F;
-        --gold-deep:#A68D5F;--line:#C4B096;
-      }
-      html.hc .crumbs .sep{color:#6E4520}
-      html.hc .drawer .li .soon, html.hc .soon{color:#3E2D1D}
-      html.hc .searchbar input[type="search"]::placeholder{color:#54432F}
-      html.hc .gal-count{background:rgba(20,14,8,.92)}
-      /* movimento reduzido (escolha da pessoa, salva no aparelho) */
-      html.rm{scroll-behavior:auto}
-      html.rm *, html.rm *::before, html.rm *::after{
-        animation:none !important;transition:none !important;
-      }
-      html.rm .reveal{opacity:1}
-      /* controles de acessibilidade dentro do menu */
-      .a11y-box{margin-top:34px;border-top:1px solid var(--line);padding-top:22px}
-      .a11y-box h2{font-family:"Lora",Georgia,serif;font-size:1.15rem;margin:0 0 6px}
-      .a11y-box p{margin:0 0 14px;color:var(--ink-soft);font-size:.92rem}
-      .a11y-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
-      .a11y-row .lbl{font-weight:700;font-size:.95rem;margin-right:2px}
-      .a11y-btn{
-        background:var(--surface);border:2px solid var(--line);color:var(--ink);
-        border-radius:999px;font:inherit;font-weight:700;min-height:48px;padding:8px 18px;
-      }
-      .a11y-btn:hover{border-color:var(--gold)}
-      .a11y-btn[aria-pressed="true"]{background:#2E4B3A;border-color:#2E4B3A;color:#F7EEDD}
-      /* botão de copiar a chave Pix, no bloco "Apoie essa página" do rodapé */
-      .pix-btn{
-        margin-top:12px;background:transparent;color:#F7EEDD;border:2px solid #D9C9A8;
-        border-radius:999px;font:inherit;font-weight:700;min-height:48px;padding:9px 20px;
-        display:inline-flex;align-items:center;gap:8px;
-      }
-      .pix-btn:hover{background:#F7EEDD;color:#2E4B3A;border-color:#F7EEDD}
-    </style>
-    <style>
-      /* ============ IDENTIDADE: TEMA CLARO — BRANCO, CREME, MARROM RAIZ E VERDE ESCURO ============ */
-      :root{
-        --bg:#FFFFFF;
-        --bg-soft:#2E4B3A;
-        --surface:#FFFFFF;
-        --surface-2:#FAF6EF;
-        --ink:#2B2118;
-        --ink-soft:#5C4A38;
-        --gold:#8B5A2B;
-        --gold-2:#6E4520;
-        --gold-deep:#C9B99A;
-        --gold-soft:#F7EEDD;
-        --gold-accent:#C9A227;
-        --green:#2E4B3A;
-        --line:#E8DFD3;
-        --shadow:0 4px 16px rgba(43,33,24,.08);
-        --shadow-lg:0 10px 28px rgba(43,33,24,.13);
-        --radius:18px;
-        color-scheme:light;
-      }
-      *{box-sizing:border-box}
-      html{scroll-behavior:smooth}
-      body{
-        margin:0;background:var(--bg);color:var(--ink);
-        font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-        font-size:1rem;line-height:1.55;
-        -webkit-font-smoothing:antialiased;
-      }
-      h1,h2,h3,.serif{font-family:"Lora",Georgia,serif}
-      a{color:var(--gold-2)}
-      img{max-width:100%;display:block}
-      button, a, select, .chip, .card, [role="button"]{cursor:pointer}
-      :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
-      .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-
-      /* ---------- header: faixa + logo centrada + busca em pílula ---------- */
-      header.site{
-        position:sticky;top:0;z-index:40;
-        background:#2E4B3A;
-        border-bottom:1px solid var(--line);
-      }
-      .bar{
-        display:grid;grid-template-columns:52px 1fr 52px;align-items:center;gap:10px;
-        max-width:1120px;margin:0 auto;padding:10px 20px 2px;
-      }
-      .burger{
-        background:transparent;border:0;border-radius:10px;width:48px;height:48px;justify-self:start;
-        display:inline-flex;align-items:center;justify-content:center;color:#FFFFFF;
-        transition:color .2s ease;
-      }
-      .burger:hover{color:#FFE9A8}
-      .burger svg{width:27px;height:27px}
-      .brandmark{display:flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;justify-self:center;min-width:0}
-      .brand-circle{
-        width:64px;height:64px;border-radius:50%;background:#F7EEDD;flex:none;
-        border:2px solid #D9C9A8;overflow:hidden;
-        display:inline-flex;align-items:center;justify-content:center;
-      }
-      .brand-circle img{height:84%;width:auto;object-fit:contain;display:block}
-      .brand-name{font-family:"Lora",Georgia,serif;font-weight:700;font-size:1.9rem;line-height:1;color:#F7EEDD;white-space:nowrap}
-      .bagbtn{
-        position:relative;background:transparent;border:0;border-radius:10px;width:48px;height:48px;justify-self:end;
-        display:inline-flex;align-items:center;justify-content:center;color:#FFFFFF;
-        transition:color .2s ease;
-      }
-      .bagbtn:hover{color:#FFE9A8}
-      .bagbtn svg{width:26px;height:26px}
-      .bagbtn .n{
-        position:absolute;top:1px;right:0;background:var(--gold-accent);color:#2E4B3A;border-radius:999px;
-        min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;
-        font-size:.72rem;font-weight:800;padding:0 5px;line-height:1;
-      }
-      .searchbar{max-width:1120px;margin:0 auto;padding:8px 20px 16px}
-      .searchbar form{position:relative;display:block}
-      .searchbar input[type="search"]{
-        width:100%;font:inherit;font-size:1.02rem;padding:15px 58px 15px 24px;border-radius:999px;border:0;
-        background:#FFFFFF;color:var(--ink);min-height:56px;min-width:0;
-        box-shadow:0 3px 12px rgba(20,35,27,.22);
-      }
-      .searchbar input[type="search"]::placeholder{color:#6E5B47}
-      .searchbar input[type="search"]:focus{outline:3px solid rgba(201,162,39,.65);outline-offset:1px}
-      .searchbar button{
-        position:absolute;top:50%;right:8px;transform:translateY(-50%);
-        background:transparent;color:#5C4A38;border:0;border-radius:50%;width:44px;height:44px;min-height:44px;
-        display:inline-flex;align-items:center;justify-content:center;padding:0;
-        transition:color .2s ease;
-      }
-      .searchbar button:hover{color:var(--gold-2)}
-      .searchbar button svg{width:24px;height:24px}
-      @media (max-width:720px){
-        .bar{grid-template-columns:46px 1fr 46px;gap:6px;padding:8px 14px 0}
-        .burger{width:44px;height:44px}
-        .bagbtn{width:44px;height:44px}
-        .brand-circle{width:54px;height:54px}
-        .brand-name{font-size:1.5rem}
-        .brandmark{gap:9px}
-        .searchbar{padding:6px 14px 14px}
-      }
-
-      /* ---------- menu hambúrguer (painel preto) ---------- */
-      .menu-panel{
-        position:fixed;inset:0;z-index:65;background:#FFFFFF;color:var(--ink);
-        display:none;flex-direction:column;overflow-y:auto;
-        padding:20px 24px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-      }
-      .menu-panel.open{display:flex;animation:fade-in .2s ease}
-      .menu-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}
-      .menu-title{font-family:"Lora",serif;font-weight:700;font-size:1.35rem;letter-spacing:.04em}
-      .menu-close{
-        background:none;border:0;color:var(--ink-soft);font:inherit;font-size:1rem;font-weight:600;
-        display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 4px;
-      }
-      .menu-close .x{font-size:1.55rem;line-height:1;color:var(--ink);font-weight:400}
-      .menu-close:hover{color:var(--gold-2)}
-      .menu-links{display:flex;flex-direction:column}
-      .menu-links a{
-        font-size:1.55rem;font-weight:600;color:var(--ink);text-decoration:none;
-        padding:10px 0;min-height:48px;display:flex;align-items:baseline;gap:14px;
-      }
-      .menu-links a:hover{color:var(--gold-2)}
-      .menu-links .arr{color:var(--gold);font-size:1.15rem;font-weight:400}
-      .menu-foot{margin-top:auto;padding-top:28px}
-      @media (min-width:721px){
-        .menu-panel{padding-left:44px;padding-right:44px}
-        .menu-links a{font-size:1.8rem}
-      }
-
-      /* ---------- telas (SPA) ---------- */
-      .screen{padding:30px 0 10px;scroll-margin-top:150px}
-      .crumbs{font-size:.88rem;color:var(--ink-soft);margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-      .crumbs a{color:var(--ink-soft);text-decoration:none;font-weight:600}
-      .crumbs a:hover{color:var(--gold-2)}
-      .crumbs .sep{color:var(--gold-deep)}
-      .crumbs .here{color:var(--gold-2);font-weight:700}
-      .backbtn{
-        display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);
-        color:var(--ink);font:inherit;font-weight:700;font-size:.92rem;border-radius:999px;
-        padding:9px 18px;min-height:48px;margin-bottom:18px;transition:border-color .2s ease,color .2s ease;
-      }
-      .backbtn:hover{border-color:var(--gold);color:var(--gold-2)}
-      .page-head h1{font-size:clamp(1.9rem,4.5vw,2.7rem);margin:0 0 6px;font-weight:700;line-height:1.15}
-      .page-head .sub{color:var(--ink-soft);font-size:1rem;margin:0}
-      .count-line{color:var(--ink-soft);font-size:.92rem;margin:14px 0 16px}
-
-      /* lista de subcategorias */
-      .sublist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
-      .sublist a{
-        display:flex;align-items:center;gap:12px;padding:16px 20px;min-height:56px;
-        color:var(--ink);text-decoration:none;font-weight:600;font-size:1.02rem;
-        border-bottom:1px solid var(--line);transition:background .2s ease,color .2s ease;
-      }
-      .sublist a:last-child{border-bottom:0}
-      .sublist a:hover{background:var(--surface-2);color:var(--gold-2)}
-      .sublist .n{margin-left:auto;font-size:.85rem;color:var(--ink-soft);font-weight:600;white-space:nowrap}
-      .sublist .arr{color:var(--gold);font-weight:400}
-
-      /* ---------- hero ---------- */
-      .hero{padding:30px 0 6px}
-      .hero-card{
-        border-radius:26px;overflow:hidden;position:relative;background:#2E4B3A;
-        border:1px solid var(--line);box-shadow:var(--shadow);
-      }
-      .hero-card img.bg{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:.55}
-      .hero-inner{
-        position:relative;padding:52px 44px;max-width:680px;
-        background:linear-gradient(100deg, rgba(46,75,58,.97) 0%, rgba(46,75,58,.88) 55%, rgba(46,75,58,.30) 82%, rgba(46,75,58,0) 100%);
-        color:var(--ink);
-      }
-      .hero-inner .verse-ref{
-        display:inline-block;font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
-        color:var(--gold-2);border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:6px 14px;margin-bottom:18px;
-      }
-      .hero-inner h1{font-size:clamp(2.6rem,7vw,4.2rem);line-height:1.05;margin:0 0 8px;font-weight:700}
-      .hero-inner .slogan{font-family:"Lora",serif;font-style:italic;font-size:clamp(1.35rem,3.4vw,1.9rem);color:var(--gold-2);margin:0 0 18px;line-height:1.25}
-      .hero-inner blockquote{margin:0 0 8px;font-family:"Lora",serif;font-style:italic;font-size:1.08rem;line-height:1.5;color:#F1E3C8}
-      .hero-inner .who{font-size:.95rem;color:var(--ink-soft);margin:0 0 26px;max-width:52ch}
-      .cta-row{display:flex;gap:12px;flex-wrap:wrap}
-      .btn{
-        display:inline-flex;align-items:center;justify-content:center;gap:8px;
-        font:inherit;font-weight:700;font-size:.98rem;text-decoration:none;
-        border-radius:999px;padding:12px 24px;min-height:48px;border:2px solid transparent;
-        transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
-      }
-      .btn-gold{background:var(--gold);color:#171106;border-color:var(--gold)}
-      .btn-gold:hover{background:var(--gold-2);border-color:var(--gold-2)}
-      .btn-light{background:rgba(247,239,226,.08);color:var(--ink);border-color:rgba(247,239,226,.4)}
-      .btn-light:hover{background:rgba(247,239,226,.18)}
-      .btn-outline{background:transparent;color:var(--gold-2);border-color:var(--gold-deep)}
-      .btn-outline:hover{background:var(--gold-soft);border-color:var(--gold)}
-      .btn-sm{padding:9px 18px;min-height:48px;font-size:.9rem}
-      @media (max-width:640px){ .hero-inner{padding:36px 24px} }
-
-      /* ---------- sections ---------- */
-      section.blk{padding:40px 0 6px}
-      .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
-      .sec-head h2{font-size:clamp(1.6rem,3.4vw,2.15rem);margin:0;font-weight:700}
-      .sec-head .sub{color:var(--ink-soft);font-size:.98rem}
-      .sec-head .more{margin-left:auto;font-weight:700;font-size:.95rem;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:2px 6px}
-      .sec-head .more:hover{text-decoration:underline}
-      .rule{height:3px;width:64px;background:var(--gold);border-radius:3px;margin:10px 0 22px}
-
-      /* cards por tema (Encontre sua próxima leitura) — UMA fileira horizontal com rolagem lateral, igual à referência: capa em cima, nome do tema embaixo e seta */
-      .theme-rail{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;max-width:100%;scroll-snap-type:x mandatory;padding:4px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold-deep) transparent}
-      .theme-rail::-webkit-scrollbar{height:6px}
-      .theme-rail::-webkit-scrollbar-thumb{background:var(--gold-deep);border-radius:3px}
-      .theme-rail::-webkit-scrollbar-track{background:transparent}
-      .theme-card{
-        flex:0 0 218px;width:218px;scroll-snap-align:start;
-        background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;
-        text-decoration:none;color:var(--ink);display:flex;flex-direction:column;
-        box-shadow:var(--shadow);transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
-      }
-      @media (max-width:640px){ .theme-card{flex-basis:172px;width:172px} .theme-rail{gap:12px} }
-      @media (min-width:641px){ .theme-rail{overflow-x:visible;scroll-snap-type:none} .theme-card{flex:1 1 0;width:auto;min-width:0} }
-      .theme-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:var(--shadow-lg)}
-      .theme-cover{display:block;position:relative;aspect-ratio:1/1;background:var(--surface-2);overflow:hidden;flex:none}
-      .theme-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#F7EFE2}
-      .theme-cover .fallback{
-        position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-        background:radial-gradient(circle at 50% 30%, rgba(201,162,39,.18), transparent 60%),linear-gradient(160deg,#FAF6EF 0%,#F1E7D0 100%);
-        padding:18px;text-align:center;
-      }
-      .theme-cover .fallback .cross{font-size:1.5rem;color:var(--gold);line-height:1}
-      .theme-cover .fallback .mono{font-family:"Lora",serif;font-weight:700;font-size:3.6rem;line-height:1;color:var(--gold)}
-      .theme-cover .fallback .ftipo{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
-      .theme-body{display:flex;align-items:center;gap:10px;padding:14px 16px;border-top:3px solid var(--gold);flex:1}
-      .theme-body b{font-family:"Lora",serif;font-size:1.02rem;line-height:1.3;font-weight:700;flex:1}
-      .theme-body .tc-arrow{color:var(--gold-2);font-weight:700;font-size:1.15rem;line-height:1;flex:none}
-
-      /* prévia do devocional na home */
-      .prev-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;box-shadow:var(--shadow)}
-      .prev-card h3{font-size:1.45rem;line-height:1.3;margin:10px 0 12px}
-      .prev-card p{color:var(--ink-soft);margin:0 0 18px;max-width:68ch}
-      .prev-meta{color:var(--ink-soft);font-size:.92rem;margin-bottom:4px}
-
-      /* ---------- devocional completo (Palavra do Dia) ---------- */
-      .dev-full{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px 32px;box-shadow:var(--shadow);max-width:820px}
-      @media (max-width:640px){ .dev-full{padding:24px 20px} }
-      .dev-full h2{font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.3;margin:12px 0 10px}
-      .dev-full .dev-verso{font-family:"Lora",serif;font-style:italic;font-size:1.12rem;line-height:1.55;color:var(--gold-2);margin:0 0 20px}
-      .dev-full .dev-texto p{color:var(--ink-soft);line-height:1.75;margin:0 0 16px;font-size:1.03rem}
-      .dev-full .dev-citados{margin:22px 0 4px;padding-top:18px;border-top:1px solid var(--line)}
-      .dev-full .dev-citados b{display:block;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);margin-bottom:10px}
-      .dev-full .dev-citados .refs{display:flex;gap:8px;flex-wrap:wrap}
-      .dev-full .dev-rec{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-      .dev-full .dev-rec p{margin:0;color:var(--ink-soft);font-size:.95rem;flex:1;min-width:200px}
-
-      /* ---------- selo (usado na prévia da home) ---------- */
-      .pill{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 12px;background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--line)}
-      .pill.gold{background:var(--gold-soft);color:var(--gold-2);border-color:var(--gold-deep)}
-
-      /* ---------- Blog: comentários e mensagens ---------- */
-      .blog-intro{max-width:68ch;color:var(--ink-soft);font-size:1.02rem;line-height:1.65;margin:0 0 26px}
-      .blog-intro b{color:var(--ink)}
-      .blog-soon{
-        background:var(--surface);border:2px solid var(--gold-deep);border-radius:var(--radius);
-        padding:38px 30px;text-align:center;box-shadow:var(--shadow);
-      }
-      .blog-soon .simbolo{width:92px;height:92px;object-fit:contain;margin:0 auto 16px;display:block}
-      .blog-soon h2{font-family:"Lora",serif;font-size:clamp(1.7rem,4.5vw,2.3rem);line-height:1.2;margin:0 0 12px;color:var(--gold-2)}
-      .blog-soon p{color:var(--ink-soft);max-width:56ch;margin:0 auto 10px;line-height:1.65}
-      .blog-soon p:last-child{margin-bottom:0}
-      .blog-soon a{color:var(--gold-2);font-weight:700}
-
-      /* ---------- Blog: cartão do post na lista e texto completo ---------- */
-      .post-card{
-        display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-        padding:26px 28px;box-shadow:var(--shadow);margin:0 0 26px;text-decoration:none;color:inherit;
-        transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
-      }
-      .post-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--gold-deep)}
-      .post-card .post-date{display:block;font-size:.82rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-2);margin-bottom:8px}
-      .post-card h2{font-size:clamp(1.45rem,3.6vw,1.9rem);line-height:1.25;margin:0 0 10px}
-      .post-card p{color:var(--ink-soft);line-height:1.65;margin:0 0 14px;max-width:68ch}
-      .post-card .post-more{color:var(--gold-2);font-weight:700}
-      .post-article{max-width:68ch}
-      .post-article p{color:var(--ink-soft);font-size:1.05rem;line-height:1.8;margin:0 0 20px}
-      .post-article p strong{color:var(--ink)}
-      .post-article h2{font-size:clamp(1.4rem,3.4vw,1.8rem);line-height:1.3;color:var(--gold-2);margin:36px 0 14px}
-      .post-article .post-credit{font-style:italic;border-top:1px solid var(--line);padding-top:18px;margin-top:30px}
-
-      /* ---------- produtos ---------- */
-      .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px}
-      .card{
-        background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-        overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);
-        transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
-      }
-      .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--gold-deep)}
-      .pimg{
-        position:relative;aspect-ratio:1/1;background:var(--surface-2);overflow:hidden;flex:none;
-      }
-      .pimg img{
-        position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#F7EFE2;
-      }
-      .pimg .fallback{
-        position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-        background:
-          radial-gradient(circle at 50% 30%, rgba(212,175,55,.16), transparent 60%),
-          linear-gradient(160deg,#241F1A 0%,#1B1713 100%);
-        padding:18px;text-align:center;
-      }
-      .pimg .fallback .cross{font-size:1.5rem;color:var(--gold);line-height:1}
-      .pimg .fallback .mono{font-family:"Lora",serif;font-weight:700;font-size:3.6rem;line-height:1;color:var(--gold-2)}
-      .pimg .fallback .ftipo{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
-      .pimg .selo{
-        position:absolute;top:8px;left:8px;z-index:3;background:var(--gold);color:#171106;
-        font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
-        border-radius:6px;padding:4px 7px;box-shadow:0 2px 8px rgba(0,0,0,.4);max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-      }
-      .card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-      .card h3{font-size:1.08rem;line-height:1.3;margin:0;flex:1}
-      .card .actions{display:flex;gap:8px;margin-top:6px}
-      .buy{
-        flex:1;white-space:nowrap;background:var(--gold);color:#171106;border:1px solid var(--gold);
-        font:inherit;font-weight:800;font-size:.92rem;border-radius:10px;padding:10px 8px;min-height:48px;
-        display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;
-        transition:background .2s ease,border-color .2s ease,transform .2s ease;
-      }
-      .buy:hover:not([disabled]){background:var(--gold-2);border-color:var(--gold-2);transform:translateY(-1px)}
-      .buy[disabled]{
-        background:var(--surface-2);border-color:var(--line);color:var(--ink-soft);
-        cursor:not-allowed;font-weight:700;
-      }
-      .fav{
-        width:48px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);
-        font-size:1.15rem;color:var(--ink-soft);min-height:48px;
-        transition:background .2s ease,border-color .2s ease,color .2s ease;
-      }
-      .fav:hover{border-color:var(--gold);color:var(--gold-2)}
-      .fav[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#171106}
-      .fav.bump{animation:heart-pop .38s ease}
-      @keyframes heart-pop{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
-      .empty{
-        border:1px dashed var(--gold-deep);border-radius:var(--radius);
-        padding:28px;text-align:center;color:var(--ink-soft);background:var(--surface);
-      }
-      .empty b{color:var(--ink)}
-
-      /* fileira horizontal (prévia na home) */
-      .shelf{margin-bottom:8px}
-      .rail{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;max-width:100%;scroll-snap-type:x mandatory;padding:4px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold-deep) transparent}
-      .rail::-webkit-scrollbar{height:6px}
-      .rail::-webkit-scrollbar-thumb{background:var(--gold-deep);border-radius:3px}
-      .rail::-webkit-scrollbar-track{background:transparent}
-      .rail .card{flex:0 0 218px;width:218px;scroll-snap-align:start}
-      @media (max-width:640px){ .rail .card{flex-basis:186px;width:186px} .rail{gap:12px} .rail .card .buy{padding:10px 4px} .pimg .fotos-badge{font-size:.7rem;padding:4px 9px;right:8px;bottom:8px} .pimg .selo{font-size:.62rem;padding:3px 6px} }
-      @media (max-width:640px){ .sec-head{flex-direction:column;align-items:flex-start;gap:2px} .sec-head .more{margin-left:0} }
-
-      /* ranking (Mais vendidos) */
-      .rank-list{display:flex;flex-direction:column;gap:12px;margin-bottom:30px}
-      .rank-row{
-        display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line);
-        border-radius:14px;padding:16px 20px;box-shadow:var(--shadow);text-align:left;font:inherit;color:var(--ink);width:100%;
-        transition:border-color .2s ease,transform .2s ease;
-      }
-      .rank-row:hover{border-color:var(--gold);transform:translateY(-2px)}
-      .rank-row .pos{font-family:"Lora",serif;font-weight:700;font-size:1.7rem;color:var(--gold);min-width:52px}
-      .rank-row .rt{flex:1}
-      .rank-row .rt b{font-family:"Lora",serif;font-size:1.08rem;display:block;line-height:1.3}
-      .rank-row .rt span{font-size:.86rem;color:var(--ink-soft)}
-      .rank-row .arr{color:var(--gold);font-size:1.2rem}
-
-      /* aviso de afiliados */
-      .affiliate-note{
-        margin-top:22px;background:var(--surface);border:1px solid var(--gold-deep);border-radius:var(--radius);
-        padding:20px 22px;color:var(--ink-soft);font-size:.93rem;line-height:1.6;
-      }
-      .affiliate-note b{color:var(--gold-2);display:block;margin-bottom:6px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
-      .affiliate-note p{margin:0}
-
-      /* ---------- lojas / sobre / autores ---------- */
-      .stores{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-      .store-card{
-        background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;
-        text-decoration:none;color:var(--ink);box-shadow:var(--shadow);display:block;
-        transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
-      }
-      .store-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:var(--shadow-lg)}
-      .store-card b{font-family:"Lora",serif;font-size:1.08rem;display:block;margin-bottom:4px}
-      .store-card span{font-size:.88rem;color:var(--ink-soft)}
-      .store-card .go{color:var(--gold-2);font-weight:700;font-size:.88rem;display:block;margin-top:10px}
-      .about{
-        background:linear-gradient(120deg, #1B1713 0%, #2E2513 100%);
-        border:1px solid var(--gold-deep);
-        border-radius:26px;color:var(--ink);padding:38px;display:grid;grid-template-columns:170px 1fr;gap:30px;align-items:center;
-      }
-      @media (max-width:640px){ .about{grid-template-columns:1fr;text-align:center;padding:30px 22px} .about img{margin:0 auto} }
-      .about img{width:170px;height:170px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
-      .about img.simbolo{object-fit:contain;background:#F7EEDD;padding:18px}
-      .about h1{margin:0 0 10px;font-size:1.8rem}
-      .about p{margin:0 0 10px;color:var(--ink-soft);max-width:56ch}
-      .about .bio{font-family:"Lora",serif;font-style:italic;font-size:1.08rem;color:var(--ink)}
-      .authors{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-      .author-card{
-        background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;
-        text-align:left;font:inherit;color:var(--ink);box-shadow:var(--shadow);display:block;width:100%;
-        transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
-      }
-      .author-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:var(--shadow-lg)}
-      .author-card b{font-family:"Lora",serif;font-size:1.15rem;display:block;margin-bottom:4px}
-      .author-card span{font-size:.9rem;color:var(--ink-soft);display:block}
-      .author-card .go{color:var(--gold-2);font-weight:700;font-size:.88rem;display:block;margin-top:10px}
-      .soon-box{
-        background:var(--surface);border:1px dashed var(--gold-deep);border-radius:var(--radius);
-        padding:26px;text-align:center;color:var(--ink-soft);box-shadow:var(--shadow);
-      }
-      .soon-box p{margin:0 0 10px}
-      .soon-box p:last-child{margin-bottom:0}
-      .mini-btn{
-        font:inherit;font-weight:700;font-size:.85rem;border-radius:999px;padding:8px 15px;min-height:48px;
-        border:1px solid var(--line);background:var(--surface-2);color:var(--ink);
-        transition:border-color .2s ease,color .2s ease;
-      }
-      .mini-btn:hover{border-color:var(--gold);color:var(--gold-2)}
-
-      /* ---------- tela Contatos ---------- */
-      .contact-mail{
-        background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-        padding:24px 26px;box-shadow:var(--shadow);margin-bottom:26px;
-      }
-      .contact-mail b{display:block;font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
-      .contact-mail a{font-family:"Lora",serif;font-size:clamp(1.2rem,4.5vw,1.4rem);font-weight:700;color:var(--gold-2);text-decoration:none;word-break:break-all}
-      .contact-mail a:hover{text-decoration:underline}
-      .contact-mail p{margin:8px 0 0;color:var(--ink-soft);font-size:.95rem}
-      .social-big{display:flex;gap:14px;flex-wrap:wrap}
-      .social-big a{
-        width:64px;height:64px;border-radius:50%;background:var(--surface);border:1px solid var(--line);
-        display:inline-flex;align-items:center;justify-content:center;color:var(--gold);
-        box-shadow:var(--shadow);transition:color .2s ease,border-color .2s ease,transform .2s ease;
-      }
-      .social-big a:hover{color:var(--gold-2);border-color:var(--gold);transform:translateY(-2px)}
-      .social-big svg{width:30px;height:30px;fill:currentColor}
-
-      /* ---------- rodapé ---------- */
-      .social-mini{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-      .social-mini a{
-        color:var(--gold);display:inline-flex;align-items:center;justify-content:center;
-        width:40px;height:40px;border-radius:8px;text-decoration:none;
-        transition:color .2s ease,transform .2s ease;
-      }
-      .social-mini a:hover{color:var(--gold-2);transform:translateY(-2px)}
-      .social-mini svg{width:22px;height:22px;fill:currentColor}
-      .social-mini .handle{color:var(--ink-soft);font-weight:700;font-size:.95rem;margin-left:8px}
-      /* rodapé verde-escuro, modelo Enxertados: marca + texto, LINKS ÚTEIS,
-         INFORMAÇÕES, Apoie essa página, divisória e direitos */
-      footer.site{margin-top:56px;background:#2E4B3A;color:#F7EEDD;border-top:3px solid var(--gold-accent)}
-      footer .inner{padding:46px 0 0}
-      .foot-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:28px 40px;padding-bottom:34px}
-      @media (max-width:720px){ .foot-grid{grid-template-columns:1fr;gap:30px} }
-      .foot-brand-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
-      .foot-circle{width:58px;height:58px}
-      .foot-brand-name{font-family:"Lora",Georgia,serif;font-weight:700;font-size:1.65rem;line-height:1.1;color:#F7EEDD}
-      .foot-about{color:#EFE5CF;font-size:.99rem;line-height:1.65;margin:0 0 12px;max-width:54ch}
-      .foot-verse{font-family:"Lora",serif;font-style:italic;font-size:1rem;line-height:1.55;color:#D9C9A8;margin:0}
-      .foot-col h3{
-        font-family:"Public Sans",sans-serif;font-size:.86rem;font-weight:800;letter-spacing:.14em;
-        text-transform:uppercase;color:#C9B99A;margin:6px 0 12px;
-      }
-      .foot-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-      .foot-col a{
-        color:#F7EEDD;text-decoration:none;font-size:1.02rem;line-height:1.4;
-        padding:9px 0;min-height:44px;display:flex;align-items:center;
-        transition:color .2s ease;
-      }
-      .foot-col a:hover{color:#FFE9A8;text-decoration:underline}
-      .foot-col button.foot-link{background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:9px 0;min-height:44px;display:flex;align-items:center;width:100%}
-      .foot-col button.foot-link:hover{color:#FFE9A8;text-decoration:underline}
-      .foot-apoie{
-        border:1px solid rgba(247,238,221,.35);border-radius:14px;background:rgba(247,238,221,.06);
-        padding:20px 22px;margin-bottom:32px;
-      }
-      .foot-apoie b{display:block;font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#D9C9A8;margin-bottom:7px}
-      .foot-apoie p{margin:0;color:#EFE5CF;font-size:.97rem;line-height:1.6}
-      .foot-apoie strong{color:#FFFFFF;font-size:1.05rem}
-      .foot-bottom{border-top:1px solid rgba(247,238,221,.28);padding:20px 0 calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
-      .foot-bottom p{margin:0;font-size:.92rem;color:#D9C9A8}
-
-      /* ---------- páginas de texto (Termos de Uso / Privacidade) ---------- */
-      .legal{max-width:74ch}
-      .legal h2{font-size:1.28rem;margin:28px 0 8px}
-      .legal h2:first-child{margin-top:4px}
-      .legal p{color:var(--ink-soft);margin:0 0 12px;line-height:1.68}
-      .legal a{font-weight:700}
-
-      /* ---------- página direta do produto (link compartilhável) ---------- */
-      .prod-detail{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-      @media (max-width:860px){ .prod-detail{grid-template-columns:1fr} }
-      .prod-media{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
-      .prod-media .gal{border-radius:0}
-      .prod-media .pimg{border-radius:0}
-      .prod-info h1{font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.2;margin:0 0 8px;font-weight:700}
-      .prod-info .prod-selo{font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);margin:0 0 14px}
-      .prod-info .why{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 16px}
-      .prod-info .why b{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);margin-bottom:5px}
-      .prod-info .why p{margin:0;font-size:.96rem}
-      .prod-info dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0 0 18px;font-size:.94rem}
-      .prod-info dt{font-weight:700;color:var(--ink-soft)}
-      .prod-info dd{margin:0}
-      .prod-actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
-      .prod-linkbox{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 16px}
-      .prod-linkbox b{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);margin-bottom:6px}
-      .prod-linkbox a{font-weight:700;word-break:break-all}
-      .prod-linkbox p{margin:6px 0 0;font-size:.88rem;color:var(--ink-soft)}
-
-      /* ---------- lista drawer ---------- */
-      .scrim{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;z-index:50}
-      .scrim.open{display:block;animation:fade-in .2s ease}
-      @keyframes fade-in{from{opacity:0}to{opacity:1}}
-      @keyframes drawer-in{from{transform:translateX(48px);opacity:.3}to{transform:none;opacity:1}}
-      @keyframes rise-in{from{transform:translateY(14px);opacity:.4}to{transform:none;opacity:1}}
-      aside.drawer{
-        position:fixed;top:0;right:0;height:100dvh;width:min(400px,92vw);background:var(--surface);z-index:60;
-        display:none;border-left:1px solid var(--line);
-        flex-direction:column;
-        box-shadow:-12px 0 40px rgba(0,0,0,.5);padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
-      }
-      aside.drawer.open{display:flex;animation:drawer-in .25s ease}
-      .drawer header{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-      .drawer header b{font-family:"Lora",serif;font-size:1.2rem}
-      .drawer .items{flex:1;overflow:auto;padding:14px 20px;display:flex;flex-direction:column;gap:10px}
-      .drawer .li{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.92rem;background:var(--surface-2)}
-      .drawer .li .lt{font-weight:600}
-      .drawer .li .soon{font-size:.8rem;color:var(--ink-soft);font-weight:600}
-      .drawer .li a{font-weight:700}
-      .drawer .li button{background:none;border:0;color:var(--gold-2);font:inherit;font-weight:700;min-height:44px;padding:0 6px}
-      .drawer .foot{padding:16px 20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
-      .x-btn{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;width:44px;height:44px;font-size:1.1rem;color:var(--ink)}
-
-      /* ---------- modal quick view ---------- */
-      .modal-scrim{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;z-index:80;align-items:center;justify-content:center;padding:16px}
-      .modal-scrim.open{display:flex;animation:fade-in .2s ease}
-      .modal{
-        background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;width:min(560px,100%);
-        max-height:calc(100dvh - 40px);overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.6);position:relative;
-      }
-      .modal-scrim.open .modal{animation:rise-in .25s ease}
-      .modal .pimg{border-radius:20px 20px 0 0;aspect-ratio:4/3}
-      .modal .x-btn{position:absolute;top:10px;right:10px;z-index:4}
-      .modal .mbody{padding:22px 24px 26px}
-      .modal h3{font-size:1.45rem;line-height:1.25;margin:0 0 6px}
-      .modal .why{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0}
-      .modal .why b{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);margin-bottom:5px}
-      .modal .why p{margin:0;font-size:.96rem}
-      .modal dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0 0 18px;font-size:.94rem}
-      .modal dt{font-weight:700;color:var(--ink-soft)}
-      .modal dd{margin:0}
-      .modal .mactions{display:flex;gap:10px;flex-wrap:wrap}
-      .modal .mactions .buy{flex:1 1 200px}
-      /* blocos do detalhe dentro do modal: ficha, dúvidas e relacionados
-         (mesmos blocos da página #/produto/<id>, adaptados à largura) */
-      .modal .related{margin-top:28px}
-      .modal .related h4{font-size:1.25rem;margin:0 0 6px}
-      .modal .grid{grid-template-columns:repeat(2,1fr);gap:12px}
-      .modal .card .body{padding:12px 14px 14px}
-      .modal .card h3{font-size:.98rem}
-      @media (max-width:420px){.modal .grid{grid-template-columns:1fr 1fr;gap:10px}}
-      /* oferta no detalhe: loja e preço aparecem SÓ aqui, nunca nos cards/listagens */
-      .modal .oferta{background:var(--gold-soft);border:1px solid var(--gold-deep);border-radius:12px;padding:14px 16px;margin:0 0 16px}
-      .modal .oferta:empty{display:none;margin:0}
-      .modal .oferta .of-loja{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);display:block;margin-bottom:4px}
-      .modal .oferta .of-preco{font-family:"Lora",serif;font-size:1.5rem;font-weight:700;line-height:1.2;color:var(--ink)}
-      .modal .oferta .of-antigo{font-size:1rem;font-weight:500;color:var(--ink-soft);text-decoration:line-through;margin-right:8px}
-      .modal .oferta .of-pix{font-size:.92rem;font-weight:700;color:var(--gold-2);margin-left:8px}
-      .modal .oferta .of-nota{font-size:.84rem;color:var(--ink-soft);margin:6px 0 0}
-      /* galeria do detalhe: foto grande + miniaturas clicáveis (só no modal;
-         cards, home e listagens continuam só com a capa) */
-      .modal .gal{border-radius:20px 20px 0 0;overflow:hidden;background:var(--surface)}
-      .gal-main{position:relative;background:#F7EFE2}
-      .gal-main img{width:100%;height:min(52dvh,440px);object-fit:contain;background:#F7EFE2}
-      .gal-count{
-        position:absolute;right:12px;bottom:12px;background:rgba(43,33,24,.8);color:#fff;
-        font-size:.8rem;font-weight:700;border-radius:999px;padding:4px 11px;line-height:1.4;
-      }
-      .gal-nav{
-        position:absolute;top:50%;transform:translateY(-50%);z-index:2;
-        width:46px;height:46px;min-height:46px;border-radius:50%;border:0;
-        background:rgba(43,33,24,.72);color:#fff;font-size:1.5rem;line-height:1;
-        display:flex;align-items:center;justify-content:center;padding:0 0 3px;
-        transition:background .2s ease;
-      }
-      .gal-nav:hover{background:var(--gold-2)}
-      .gal-nav.prev{left:10px}
-      .gal-nav.next{right:10px}
-      .gal-label{
-        display:block;padding:12px 16px 0;background:var(--surface);
-        font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);
-      }
-      /* selo de fotos no card: avisa que o produto tem galeria ANTES de abrir */
-      .pimg .fotos-badge{
-        position:absolute;right:10px;bottom:10px;z-index:3;background:rgba(43,33,24,.82);color:#fff;
-        font-size:.76rem;font-weight:700;border-radius:999px;padding:5px 11px;line-height:1.35;
-        display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.35);
-        max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-      }
-      .pimg .fotos-badge svg{width:14px;height:14px;fill:currentColor;flex:none}
-      .gal-thumbs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px 4px;background:var(--surface)}
-      .gal-thumb{
-        width:58px;height:58px;min-height:58px;flex:none;padding:0;border:2px solid var(--line);
-        border-radius:10px;overflow:hidden;background:#F7EFE2;
-      }
-      .gal-thumb img{width:100%;height:100%;object-fit:cover}
-      .gal-thumb:hover{border-color:var(--gold)}
-      .gal-thumb[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
-      /* vídeo do produto (só no modal, abaixo da oferta) */
-      .qv-video{margin:2px 0 18px}
-      .qv-video:empty{display:none;margin:0}
-      .qv-video .vlabel{display:block;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);margin-bottom:8px}
-      .qv-video video{width:100%;max-height:440px;border-radius:12px;background:#000}
-      .qv-video .vyt{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
-      .qv-video .vyt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-      .qv-video .vfallback{position:relative;display:block;border-radius:12px;overflow:hidden;text-decoration:none}
-      .qv-video .vfallback[hidden]{display:none}
-      .qv-video .vfallback img{width:100%;max-height:440px;object-fit:cover}
-      .qv-video .vplay{
-        position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;
-        background:rgba(20,14,6,.42);color:#fff;font-weight:800;font-size:1rem;text-align:center;padding:16px;
-      }
-      .qv-video .vplay .vicon{
-        width:62px;height:62px;flex:none;border-radius:50%;background:var(--gold);color:#fff;
-        display:flex;align-items:center;justify-content:center;font-size:1.4rem;padding-left:4px;
-        box-shadow:0 6px 18px rgba(0,0,0,.35);
-      }
-      /* "Onde comprar": um botão por loja, SÓ no detalhe — cards, home e
-         listagens nunca mostram loja nem preço */
-      .comprar{margin:0 0 16px}
-      .comprar:empty{display:none;margin:0}
-      .comprar .c-title{display:block;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);margin-bottom:10px}
-      .comprar .c-btn{
-        display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
-        background:var(--gold);color:#fff;border:1px solid var(--gold);border-radius:12px;
-        font:inherit;font-weight:800;font-size:1rem;text-decoration:none;text-align:left;
-        padding:13px 18px;min-height:52px;margin-bottom:10px;
-        transition:background .2s ease,border-color .2s ease,transform .2s ease;
-      }
-      .comprar .c-btn:hover{background:var(--gold-2);border-color:var(--gold-2);transform:translateY(-1px)}
-      .comprar .c-btn .c-loja{display:flex;flex-direction:column;line-height:1.25}
-      .comprar .c-btn .c-nota{font-size:.8rem;font-weight:600;opacity:.88}
-      .comprar .c-btn .c-preco{font-family:"Lora",serif;font-size:1.2rem;font-weight:700;white-space:nowrap}
-      .comprar .c-nota-geral{font-size:.84rem;color:var(--ink-soft);margin:2px 0 0}
-      /* item de vídeo dentro da galeria (miniatura que abre o anúncio) */
-      .gal-main .vthumb-link{display:block;position:relative;text-decoration:none}
-      .gal-main .vthumb-link img{width:100%;height:min(52dvh,440px);object-fit:contain;background:#F7EFE2}
-      .gal-main .vthumb-link .vplay{
-        position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;
-        background:rgba(20,14,6,.42);color:#fff;font-weight:800;font-size:1rem;text-align:center;padding:16px;
-      }
-      .gal-main .vthumb-link .vicon{
-        width:62px;height:62px;flex:none;border-radius:50%;background:var(--gold);color:#fff;
-        display:flex;align-items:center;justify-content:center;font-size:1.4rem;padding-left:4px;
-        box-shadow:0 6px 18px rgba(0,0,0,.35);
-      }
-      .gal-thumb{position:relative}
-      .gal-thumb .tplay{
-        position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-        background:rgba(20,14,6,.38);color:#fff;font-size:1rem;pointer-events:none;
-      }
-
-      .toast{
-        position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-        transform:translate(-50%,20px);background:var(--gold);color:#171106;padding:12px 20px;border-radius:999px;
-        font-weight:700;font-size:.92rem;opacity:0;pointer-events:none;transition:all .25s;z-index:90;max-width:88vw;text-align:center;
-      }
-      .toast.show{opacity:1;transform:translate(-50%,0)}
-
-      /* ---------- tema claro: cabeçalho/rodapé verdes, detalhes ---------- */
-      /* cabeçalho fixo NUNCA muda de altura ao rolar (só ganha sombra):
-         encolher o header mudava o tamanho da página e fazia a tela tremer */
-      header.site{border-bottom:1px solid rgba(201,162,39,.55)}
-      header.site.shrunk{box-shadow:0 8px 24px rgba(20,35,27,.28)}
-      .burger{color:#FFFFFF}
-      .burger:hover{color:#FFE9A8}
-      .btn-gold{color:#FFFFFF}
-      .buy{color:#FFFFFF}
-      .pimg .selo{color:#FFFFFF}
-      .fav[aria-pressed="true"]{color:#FFFFFF}
-      .toast{background:var(--gold);color:#FFFFFF}
-      .hero-card{background:linear-gradient(120deg,#FAF6EF 0%,#F3E9CF 60%,#EBDCB2 100%)}
-      .hero-card img.bg{opacity:1}
-      .hero-inner{background:linear-gradient(100deg, rgba(250,246,239,.97) 0%, rgba(250,246,239,.90) 55%, rgba(250,246,239,.30) 82%, rgba(250,246,239,0) 100%);color:var(--ink)}
-      .hero-inner .verse-ref{color:var(--gold-2);border-color:rgba(139,90,43,.55)}
-      .hero-inner .slogan{color:var(--gold-2)}
-      .hero-inner blockquote{color:var(--ink)}
-      .hero-inner .who{color:var(--ink-soft)}
-      .hero-inner .btn-light{background:rgba(255,255,255,.55);color:var(--gold-2);border-color:rgba(139,90,43,.5)}
-      .hero-inner .btn-light:hover{background:#FFFFFF}
-      @media (max-width:640px){
-        .hero-inner{background:linear-gradient(180deg, rgba(250,246,239,.97) 0%, rgba(250,246,239,.93) 72%, rgba(250,246,239,.78) 100%)}
-      }
-      .menu-title{color:var(--ink)}
-      .menu-links a{color:var(--ink)}
-      .menu-close .x{color:var(--ink)}
-      main section.blk:nth-of-type(even){background:#FAF6EF;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-      .pimg .fallback{background:radial-gradient(circle at 50% 30%, rgba(201,162,39,.18), transparent 60%),linear-gradient(160deg,#FAF6EF 0%,#F1E7D0 100%)}
-      .pimg .fallback .mono{color:var(--gold)}
-      .about{background:linear-gradient(120deg,#FAF6EF 0%,#F1E7D0 100%);border-color:var(--line);color:var(--ink)}
-      .about img{border-color:var(--gold-accent)}
-      /* rodapé: verde-escuro com texto creme (CSS na seção do rodapé, acima) */
-      /* hover sutil: cards sobem só 2px */
-      .card:hover{transform:translateY(-2px)}
-      .theme-card:hover{transform:translateY(-2px)}
-      .store-card:hover{transform:translateY(-2px)}
-      .author-card:hover{transform:translateY(-2px)}
-
-      /* ---------- scroll reveal (fade + subida de 24px, uma vez) ---------- */
-      .reveal{opacity:0}
-      .reveal.visible{opacity:1;animation:reveal-in .6s ease}
-      @keyframes reveal-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-
-      /* ---------- voltar ao topo ---------- */
-      #backTop{
-        position:fixed;right:18px;bottom:calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-        width:52px;height:52px;border-radius:50%;background:var(--gold);color:#FFFFFF;border:0;
-        font-size:1.3rem;line-height:1;display:flex;align-items:center;justify-content:center;
-        box-shadow:0 8px 22px rgba(43,33,24,.28);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);
-        transition:opacity .3s ease,transform .3s ease,background .2s ease,visibility 0s linear .3s;z-index:70;
-      }
-      #backTop.show{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .3s ease,transform .3s ease,background .2s ease,visibility 0s}
-      #backTop:not(.show){display:none}
-      #backTop:hover{background:var(--gold-2)}
-      body.overlay-open #backTop{display:none !important}
-      #backTop.hide-near-footer{display:none !important}
-      @media (prefers-reduced-motion: reduce){
-        html{scroll-behavior:auto}
-        .scrim, aside.drawer, .toast, .modal, .modal-scrim, .card, .store-card, .author-card, .social-mini a, .social-big a, .theme-card, .rank-row, body{transition:none}
-        .scrim.open, aside.drawer.open, .modal-scrim.open, .modal-scrim.open .modal, .menu-panel.open, .screen{animation:none}
-        .fav.bump{animation:none}
-        .reveal{opacity:1}
-        .reveal.visible{animation:none}
-        #backTop{transition:none}
-        header.site, .bar, .brandmark{transition:none}
-        .card:hover, .store-card:hover, .author-card:hover, .social-mini a:hover, .social-big a:hover, .theme-card:hover, .rank-row:hover{transform:none}
-      }
-
-      /* ---------- melhorias 11/12: confiança, newsletter, FAQ, filtros, materiais ---------- */
-      .trust-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 4px}
-      @media (max-width:860px){ .trust-bar{grid-template-columns:repeat(2,1fr)} }
-      .trust-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
-      .trust-item b{display:block;font-family:"Lora",serif;font-size:1.02rem;line-height:1.3;margin-bottom:4px;color:var(--green)}
-      .trust-item span{font-size:.9rem;color:var(--ink-soft);line-height:1.5}
-      .trust-mini{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
-      .trust-mini span{font-size:.82rem;font-weight:700;background:var(--gold-soft);border:1px solid var(--gold-deep);color:var(--gold-2);border-radius:999px;padding:6px 12px}
-      .news-box{background:#2E4B3A;color:#F7EEDD;border-radius:var(--radius);padding:30px 32px;box-shadow:var(--shadow)}
-      @media (max-width:640px){ .news-box{padding:24px 20px} }
-      .news-box h2{margin:0 0 8px;font-size:clamp(1.45rem,3.6vw,2rem);line-height:1.25}
-      .news-box p{color:#EFE5CF;margin:0 0 18px;max-width:62ch;line-height:1.65}
-      .news-form{display:flex;gap:10px;flex-wrap:wrap;position:relative}
-      /* anti-spam: campo-armadilha (honeypot) fora da tela — humano nao ve nem preenche */
-      .news-hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
-      .news-form input[type="email"]{flex:1 1 260px;min-height:52px;border-radius:999px;border:2px solid rgba(247,238,221,.5);background:#FFFFFF;color:var(--ink);font:inherit;padding:12px 20px;min-width:0}
-      .news-form input[type="email"]:focus{outline:3px solid rgba(201,162,39,.7);outline-offset:1px}
-      .news-note{font-size:.85rem;color:#D9C9A8;margin:12px 0 0}
-      .news-msg{font-weight:700;margin:14px 0 0;color:#FFE9A8}
-      .foot-news{border:1px solid rgba(247,238,221,.35);border-radius:14px;background:rgba(247,238,221,.06);padding:20px 22px;margin-bottom:18px}
-      .foot-news[hidden]{display:none}
-      .foot-news b{display:block;font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#D9C9A8;margin-bottom:7px}
-      .foot-news p{margin:0 0 14px;color:#EFE5CF;font-size:.97rem;line-height:1.6}
-      .faq-list{display:flex;flex-direction:column;gap:12px;max-width:820px}
-      .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
-      .faq-item summary{cursor:pointer;font-family:"Lora",serif;font-weight:700;font-size:1.05rem;line-height:1.4;padding:18px 22px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:56px}
-      .faq-item summary::-webkit-details-marker{display:none}
-      .faq-item summary::after{content:"+";color:var(--gold-2);font-size:1.4rem;font-weight:700;flex:none}
-      .faq-item[open] summary::after{content:"–"}
-      .faq-item .faq-body{padding:0 22px 20px;color:var(--ink-soft);line-height:1.7}
-      .faq-item .faq-body p{margin:0 0 10px}
-      .faq-item .faq-body p:last-child{margin-bottom:0}
-      .filter-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);margin:0 0 22px}
-      .filter-field{display:flex;flex-direction:column;gap:6px;flex:1 1 180px;min-width:0}
-      .filter-field label{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2)}
-      .filter-field select{font:inherit;font-weight:600;min-height:50px;border-radius:999px;border:2px solid var(--line);background:var(--surface-2);color:var(--ink);padding:10px 16px;width:100%}
-      .filter-field select:focus{outline:3px solid rgba(201,162,39,.55);outline-offset:1px;border-color:var(--gold)}
-      .filter-count{font-size:.92rem;color:var(--ink-soft);font-weight:600;padding-bottom:12px}
-      .mat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin:0 0 26px}
-      .mat-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column}
-      .mat-card .mat-tag{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-2);margin-bottom:10px}
-      .mat-card h2{font-size:1.4rem;line-height:1.3;margin:0 0 10px}
-      .mat-card p{color:var(--ink-soft);line-height:1.65;margin:0 0 18px;flex:1}
-      .related{margin-top:38px}
-      .ficha{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 16px}
-      .ficha b{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);margin-bottom:10px}
-      .ficha dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:.95rem}
-      .ficha dt{font-weight:700;color:var(--ink-soft)}
-      .ficha dd{margin:0}
-      .rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px;margin:18px 0 8px}
-      .about-sections{max-width:74ch;margin-top:34px}
-      .about-sections h2{font-size:1.35rem;color:var(--gold-2);margin:30px 0 10px}
-      .about-sections p{color:var(--ink-soft);line-height:1.75;margin:0 0 14px}
-    </style>
+    <link rel="stylesheet" href="assets/estilo.css" />
   </head>
   <body>
     <a class="skip-link" href="#app" id="skipLink">Pular para o conteúdo</a>
@@ -979,15 +119,15 @@
     <nav class="menu-panel" id="menuPanel" aria-label="Menu do site">
       <div class="menu-top">
         <span class="menu-title">RAIZ EM FÉ</span>
-        <button class="menu-close" id="menuClose" type="button" aria-label="Fechar menu">Fechar <span class="x" aria-hidden="true">✕</span></button>
+        <button class="menu-close" id="menuClose" type="button" aria-label="Fechar menu">Fechar <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="menu-links">
-        <a href="#/livros">Livro <span class="arr" aria-hidden="true">→</span></a>
-        <a href="#/biblia">Bíblia <span class="arr" aria-hidden="true">→</span></a>
-        <a href="#/ebooks">E-books <span class="arr" aria-hidden="true">→</span></a>
+        <a href="#/livros">Livro</a>
+        <a href="#/biblia">Bíblia</a>
+        <a href="#/ebooks">E-books</a>
         <a href="#/mais-vendidos">Mais vendidos</a>
         <a href="#/lancamentos">Lançamentos</a>
-        <a href="#/blog">Blog <span class="arr" aria-hidden="true">→</span></a>
+        <a href="#/blog">Blog</a>
         <a href="#/materiais-gratuitos">Materiais Gratuitos</a>
         <a href="#/duvidas-frequentes">Dúvidas frequentes</a>
         <a href="#/contatos">Contatos</a>
@@ -1024,7 +164,7 @@
       <noscript>
         <div class="wrap screen">
           <h1>Raiz em Fé — raízes fortes, fé viva</h1>
-          <p>Devocional completo todos os dias e uma vitrine de Bíblias de estudo, devocionais, livros cristãos e presentes escolhidos a dedo. “Arraigados e sobre-edificados nEle, e confirmados na fé.” (Colossenses 2:7)</p>
+          <p>Devocional completo todos os dias e uma vitrine de Bíblias de estudo, devocionais, livros cristãos e presentes selecionados pela Raiz em Fé. “Arraigados e sobre-edificados nEle, e confirmados na fé.” (Colossenses 2:7)</p>
           <p>Explore: <a href="#/biblia">Bíblias</a> · <a href="#/livros">Livros</a> · <a href="#/mais-vendidos">Mais vendidos</a> · <a href="#/lancamentos">Lançamentos</a> · <a href="#/blog">Blog</a> · <a href="#/ebooks">E-books</a> · <a href="#/contatos">Contatos</a></p>
           <p>Para ver a vitrine completa, com fotos, preços e onde comprar, ative o JavaScript do navegador.</p>
         </div>
@@ -1039,7 +179,7 @@
               <span class="brand-circle foot-circle"><img src="assets/img-5dfeeeed5c4c.webp" alt="" /></span>
               <span class="foot-brand-name">Raiz em Fé</span>
             </div>
-            <p class="foot-about">Raiz em Fé é um projeto dedicado a espalhar o Evangelho e levar a Palavra de Deus a mais pessoas. Cada Bíblia, livro e devocional aqui foi escolhido com carinho para fortalecer a sua fé e ajudar você a crescer enraizado nEle.</p>
+            <p class="foot-about">A Raiz em Fé é um projeto para levar o Evangelho e a Palavra de Deus a mais pessoas. Cada Bíblia, livro e devocional indicado aqui foi escolhido para fortalecer a sua fé.</p>
             <p class="foot-verse">“Arraigados e sobre-edificados nEle, e confirmados na fé.” (Colossenses 2:7)</p>
           </div>
           <nav class="foot-col" aria-label="Links úteis">
@@ -1065,11 +205,11 @@
         </div>
         <div class="foot-news">
           <b>Devocional e novidades no seu e-mail</b>
-          <p>Receba a Palavra do Dia, os materiais gratuitos e os lançamentos da vitrine. Sem spam — só conteúdo para fortalecer a sua fé.</p>
+          <p>Receba a Palavra do Dia, os materiais gratuitos e os lançamentos da vitrine. Sem spam.</p>
           <form class="news-form" data-newsletter>
             <input type="email" name="email" placeholder="Seu melhor e-mail" aria-label="Seu e-mail para receber o devocional e as novidades" required autocomplete="email" />
             <div class="news-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" /></div>
-            <button class="btn btn-gold" type="submit">Quero receber</button>
+            <button class="btn btn-primary" type="submit">Receber por e-mail</button>
             <label class="news-consent"><input type="checkbox" name="consent" required /> <span>Concordo em receber o devocional e as novidades e aceito a <a href="#/privacidade">Política de Privacidade</a>. Posso sair quando quiser.</span></label>
           </form>
           <p class="news-msg" data-news-msg hidden></p>
@@ -1080,8 +220,8 @@
           <button class="pix-btn" id="copyPix" type="button">Copiar chave Pix</button>
         </div>
         <div class="foot-bottom">
-          <p>© Raiz em Fé 2026 · Todos os direitos reservados · Contato: <a href="mailto:raizemfe@gmail.com" style="color:#D9C9A8">raizemfe@gmail.com</a></p>
-          <p style="margin-top:8px"><a href="/loja/" style="color:#D9C9A8">Loja</a> · <a href="/biblias/" style="color:#D9C9A8">Bíblias</a> · <a href="/livros/" style="color:#D9C9A8">Livros</a> · <a href="/devocionais/" style="color:#D9C9A8">Devocionais</a> · <a href="/presentes/" style="color:#D9C9A8">Presentes</a> · <a href="/lancamentos/" style="color:#D9C9A8">Lançamentos</a> · <a href="/e-books/" style="color:#D9C9A8">E-books</a> · <a href="/blog/" style="color:#D9C9A8">Blog</a> · <a href="/mais-vendidos/" style="color:#D9C9A8">Mais vendidos</a></p>
+          <p>© Raiz em Fé 2026 · Todos os direitos reservados · Contato: <a href="mailto:raizemfe@gmail.com">raizemfe@gmail.com</a></p>
+          <p class="foot-nav"><a href="/loja/">Loja</a> · <a href="/biblias/">Bíblias</a> · <a href="/livros/">Livros</a> · <a href="/devocionais/">Devocionais</a> · <a href="/presentes/">Presentes</a> · <a href="/lancamentos/">Lançamentos</a> · <a href="/e-books/">E-books</a> · <a href="/blog/">Blog</a> · <a href="/mais-vendidos/">Mais vendidos</a></p>
         </div>
       </div>
     </footer>
@@ -1091,7 +231,7 @@
     <aside class="drawer" id="drawer" aria-label="Minha lista de produtos">
       <header>
         <b>Minha lista</b>
-        <button class="x-btn" id="closeList" type="button" aria-label="Fechar lista">✕</button>
+        <button class="x-btn" id="closeList" type="button" aria-label="Fechar lista"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </header>
       <div class="items" id="listItems">
         <p style="color:var(--ink-soft)">Sua lista está vazia. Toque no coração de um produto para guardar aqui.</p>
@@ -1123,11 +263,26 @@
       </div>
     </div>
     <div class="toast" id="toast" role="status"></div>
-    <button id="backTop" type="button" aria-label="Voltar ao topo">↑</button>
+    <button id="backTop" type="button" aria-label="Voltar ao topo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>
 
     <script>
     'use strict';
     var SITE_URL = 'https://www.raizemfe.com.br';
+
+    /* Ícones de traço (SVG em linha). Uso: icon('arrow'). Cor e tamanho vêm do CSS (.ico). */
+    var ICON_PATHS = {
+      arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+      back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+      x:'<path d="M6 6l12 12M18 6L6 18"/>',
+      heart:'<path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/>',
+      prev:'<path d="M15 5l-7 7 7 7"/>',
+      next:'<path d="M9 5l7 7-7 7"/>',
+      play:'<path d="M8 5.5v13l11-6.5z"/>',
+      cross:'<path d="M12 3v18M6.5 9h11"/>'
+    };
+    function icon(name){
+      return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + ICON_PATHS[name] + '</svg>';
+    }
 
     /* =====================================================================
        VITRINE — COMO EDITAR OS PRODUTOS
@@ -1453,7 +608,7 @@
     function imgHtml(p, eager, high){
       var h = '<div class="pimg">' +
         '<div class="fallback" aria-hidden="true">' +
-          '<span class="cross">✝</span>' +
+          '<span class="cross">' + icon('cross') + '</span>' +
           '<span class="mono">' + esc(p.titulo.charAt(0)) + '</span>' +
           '<span class="ftipo">' + esc(CATTIPO[p.categoria]) + '</span>' +
         '</div>';
@@ -1517,7 +672,7 @@
         toast('Removido da sua lista.');
       } else {
         wishlist[id] = true;
-        toast('Guardado na sua lista ♥');
+        toast('Guardado na sua lista.');
         if(btn){ btn.classList.remove('bump'); void btn.offsetWidth; btn.classList.add('bump'); }
       }
       saveList(); renderList(); syncFavButtons(id);
@@ -1533,13 +688,13 @@
           '<h3>' + esc(p.titulo) + '</h3>' +
           '<div class="actions">' +
             buyHtml(p) +
-            '<button class="fav" type="button" data-fav="' + p.id + '" aria-pressed="' + fav + '" aria-label="Guardar ' + esc(p.titulo) + ' na minha lista">♥</button>' +
+            '<button class="fav" type="button" data-fav="' + p.id + '" aria-pressed="' + fav + '" aria-label="Guardar ' + esc(p.titulo) + ' na minha lista">' + icon('heart') + '</button>' +
           '</div>' +
         '</div></article>';
     }
     function gridHtml(list){
       if(!list.length){
-        return '<div class="empty"><p><b>Em breve por aqui.</b><br />Estamos escolhendo os títulos desta parte da vitrine a dedo. Volte logo — ou explore as outras seções enquanto isso.</p></div>';
+        return '<div class="empty"><p><b>Ainda não há títulos aqui.</b><br />Estamos selecionando os itens desta parte da vitrine. Volte em breve ou veja as outras seções.</p></div>';
       }
       return '<div class="grid">' + list.map(function(p, i){ return cardHtml(p, i < 4, i === 0); }).join('') + '</div>';
     }
@@ -1564,23 +719,23 @@
     }
     function selosHtml(){
       return '<div class="trust-bar" aria-label="Por que confiar na vitrine">' +
-        '<div class="trust-item"><b>Curadoria a dedo</b><span>Cada título é escolhido um a um, pensando em quem vai ler.</span></div>' +
-        '<div class="trust-item"><b>Compra protegida</b><span>Pagamento, entrega e garantia acontecem na loja que você escolher.</span></div>' +
-        '<div class="trust-item"><b>Preços conferidos</b><span>As opções de compra mostram o preço de cada loja, lado a lado.</span></div>' +
-        '<div class="trust-item"><b>Conteúdo todos os dias</b><span>Devocional completo e vídeos de fé diariamente nas nossas redes.</span></div>' +
+        '<div class="trust-item"><b>Seleção própria</b><span>Cada título é escolhido por nós, um a um, pensando em quem vai ler.</span></div>' +
+        '<div class="trust-item"><b>Compra direto na loja</b><span>Pagamento, entrega e garantia ficam com a loja que você escolher.</span></div>' +
+        '<div class="trust-item"><b>Preço de cada loja</b><span>Na página do produto, você compara o preço das lojas lado a lado.</span></div>' +
+        '<div class="trust-item"><b>Devocional diário</b><span>Um devocional novo por dia, e vídeos curtos nas nossas redes.</span></div>' +
       '</div>';
     }
     function selosMiniHtml(){
-      return '<div class="trust-mini" aria-label="Confiança"><span>Curadoria a dedo</span><span>Compra protegida na loja escolhida</span><span>Preços conferidos</span></div>';
+      return '<div class="trust-mini" aria-label="Confiança"><span>Seleção própria</span><span>Compra direto na loja</span><span>Preço de cada loja</span></div>';
     }
     function newsletterHtml(){
       return '<section class="blk"><div class="wrap"><div class="news-box">' +
         '<h2>Receba o devocional e as novidades</h2>' +
-        '<p>Deixe seu e-mail e receba a Palavra do Dia, os materiais gratuitos e os lançamentos da vitrine. Sem spam — só conteúdo para fortalecer a sua fé, e você pode sair quando quiser.</p>' +
+        '<p>Deixe seu e-mail para receber a Palavra do Dia, os materiais gratuitos e os lançamentos da vitrine. Sem spam, e você sai da lista quando quiser.</p>' +
         '<form class="news-form" data-newsletter>' +
           '<input type="email" name="email" placeholder="Seu melhor e-mail" aria-label="Seu e-mail para receber o devocional e as novidades" required autocomplete="email" />' +
           '<div class="news-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" /></div>' +
-          '<button class="btn btn-gold" type="submit">Quero receber</button>' +
+          '<button class="btn btn-primary" type="submit">Receber por e-mail</button>' +
           '<label class="news-consent"><input type="checkbox" name="consent" required /> <span>Concordo em receber o devocional e as novidades e aceito a <a href="#/privacidade">Política de Privacidade</a>. Posso sair quando quiser.</span></label>' +
         '</form>' +
         '<p class="news-msg" data-news-msg hidden></p>' +
@@ -1588,7 +743,7 @@
       '</div></div></section>';
     }
     var FAQ_ITENS = [
-      {q:'Como funciona a vitrine da Raiz em Fé?', a:'<p>A Raiz em Fé é uma vitrine de indicações: reunimos Bíblias, devocionais, livros e presentes cristãos escolhidos a dedo, com fotos, vídeo e descrição de cada título. Ao tocar em “Ver oferta”, você abre os detalhes do produto aqui no site e vê as opções de compra com o preço de cada loja.</p>'},
+      {q:'Como funciona a vitrine da Raiz em Fé?', a:'<p>A Raiz em Fé é uma vitrine de indicações: reunimos Bíblias, devocionais, livros e presentes cristãos que recomendamos, com fotos, vídeo e descrição de cada título. Ao tocar em “Ver oferta”, você abre os detalhes do produto aqui no site e vê as opções de compra com o preço de cada loja.</p>'},
       {q:'Onde eu pago? A compra é feita neste site?', a:'<p>A compra não é feita aqui: ao escolher uma das opções em “Onde comprar”, você é levado para a loja escolhida e finaliza tudo por lá, com as formas de pagamento dela (Pix, cartão, boleto, conforme a loja).</p>'},
       {q:'Quem entrega o produto? E se eu precisar trocar?', a:'<p>A entrega, o prazo, a troca, a devolução e a garantia são de responsabilidade da loja onde a compra foi feita, seguindo as regras dela. Guarde o comprovante e o número do pedido da loja para qualquer necessidade.</p>'},
       {q:'Os preços do site são os preços finais?', a:'<p>Os preços exibidos refletem os anúncios no momento da consulta e podem variar — frete, cupons e promoções aparecem na loja. O valor que vale é sempre o mostrado na loja no momento em que você fecha a compra.</p>'},
@@ -1608,7 +763,7 @@
         crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Dúvidas frequentes'}]) +
         pageHead('Dúvidas frequentes', 'Como funciona a vitrine, onde você compra e como falar com a gente.') +
         faqHtml(FAQ_ITENS) +
-        '<p style="margin-top:26px;color:var(--ink-soft)">Não achou a sua dúvida? Escreva para <a href="mailto:raizemfe@gmail.com" style="font-weight:700">raizemfe@gmail.com</a> — respondemos com carinho.</p>' +
+        '<p class="nota-rodape">Não achou a sua dúvida? Escreva para <a href="mailto:raizemfe@gmail.com" style="font-weight:700">raizemfe@gmail.com</a>.</p>' +
         '</div>';
     }
     var MATERIAIS = [
@@ -1620,7 +775,7 @@
       return '<div class="mat-grid">' + MATERIAIS.map(function(m){
         return '<article class="mat-card"><span class="mat-tag">' + esc(m.tag) + '</span>' +
           '<h2>' + esc(m.titulo) + '</h2><p>' + esc(m.desc) + '</p>' +
-          '<a class="btn btn-gold" href="' + esc(m.arquivo) + '" download>Baixar grátis (PDF)</a></article>';
+          '<a class="btn btn-primary" href="' + esc(m.arquivo) + '" download>Baixar grátis (PDF)</a></article>';
       }).join('') + '</div>';
     }
     function relacionados(p, n){
@@ -1721,10 +876,10 @@
       return h + '</nav>';
     }
     function backHtml(fallback){
-      return '<button class="backbtn" type="button" data-back="' + fallback + '">← Voltar</button>';
+      return '<button class="backbtn" type="button" data-back="' + fallback + '">' + icon('back') + 'Voltar</button>';
     }
     function pageHead(titulo, sub){
-      return '<div class="page-head"><h1>' + esc(titulo) + '</h1>' + (sub ? '<p class="sub">' + esc(sub) + '</p>' : '') + '</div><div class="rule"></div>';
+      return '<div class="page-head"><h1>' + esc(titulo) + '</h1>' + (sub ? '<p class="sub">' + esc(sub) + '</p>' : '') + '</div>';
     }
     function countText(n, sing, plur){
       return n + ' ' + (n === 1 ? sing : plur);
@@ -1750,7 +905,7 @@
       if(!p) return '<span class="theme-cover"></span>';
       var h = '<span class="theme-cover">' +
         '<span class="fallback" aria-hidden="true">' +
-          '<span class="cross">✝</span>' +
+          '<span class="cross">' + icon('cross') + '</span>' +
           '<span class="mono">' + esc(p.titulo.charAt(0)) + '</span>' +
           '<span class="ftipo">' + esc(CATTIPO[p.categoria]) + '</span>' +
         '</span>';
@@ -1772,51 +927,46 @@
           '<h1>Raiz em Fé</h1>' +
           '<p class="slogan">raízes fortes, fé viva</p>' +
           '<blockquote>“Arraigados e sobre-edificados nele, e confirmados na fé, assim como fostes ensinados, crescendo em ação de graças.”</blockquote>' +
-          '<p class="who">Devocional completo todos os dias e uma vitrine de Bíblias, devocionais e livros cristãos escolhidos a dedo — o ponto de encontro de quem segue o @raizemfe.</p>' +
+          '<p class="who">Um devocional completo por dia e uma seleção de Bíblias, devocionais e livros cristãos. O ponto de encontro de quem acompanha o @raizemfe.</p>' +
           '<div class="cta-row">' +
-            '<a class="btn btn-gold" href="#/mais-vendidos">Ver mais vendidos</a>' +
-            '<a class="btn btn-light" href="#/biblia">Ver Bíblias</a>' +
+            '<a class="btn btn-primary" href="#/mais-vendidos">Ver mais vendidos</a>' +
+            '<a class="btn btn-secondary" href="#/biblia">Ver Bíblias</a>' +
           '</div>' +
         '</div></div></div>';
 
       h += '<div class="wrap">' + selosHtml() + '</div>';
 
       h += '<section class="blk"><div class="wrap">' +
-        '<div class="sec-head"><h2>Encontre sua próxima leitura</h2><span class="sub">Escolha pelo momento, pela pessoa ou pelo tipo de leitura.</span></div>' +
-        '<div class="rule"></div>' +
+        '<div class="sec-head"><h2>Explore por tema</h2><span class="sub">Escolha por assunto, por pessoa ou por tipo de leitura.</span></div>' +
         '<div class="theme-rail" aria-label="Temas em fileira — role para o lado para ver todos">' +
           TEMAS.map(function(t){
-            return '<a class="theme-card" href="' + t.rota + '">' + themeCoverHtml(t) + '<span class="theme-body"><b>' + esc(t.nome) + '</b><span class="tc-arrow" aria-hidden="true">→</span></span></a>';
+            return '<a class="theme-card" href="' + t.rota + '">' + themeCoverHtml(t) + '<span class="theme-body"><b>' + esc(t.nome) + '</b><span class="tc-arrow" aria-hidden="true">' + icon('arrow') + '</span></span></a>';
           }).join('') +
         '</div></div></section>';
 
       h += '<section class="blk"><div class="wrap">' +
-        '<div class="sec-head"><h2>Mais vendidos agora</h2><a class="more" href="#/mais-vendidos">Ver ranking →</a></div>' +
-        '<div class="rule"></div>' +
+        '<div class="sec-head"><h2>Mais vendidos</h2><a class="more" href="#/mais-vendidos">Ver ranking' + icon('arrow') + '</a></div>' +
         '<div class="shelf"><div class="rail" aria-label="Prévia dos mais vendidos">' + mv.map(cardHtml).join('') + '</div></div>' +
         '</div></section>';
 
       h += '<section class="blk"><div class="wrap">' +
-        '<div class="sec-head"><h2>Os lançamentos</h2><a class="more" href="#/lancamentos">Ver todos →</a></div>' +
-        '<div class="rule"></div>' +
+        '<div class="sec-head"><h2>Lançamentos</h2><a class="more" href="#/lancamentos">Ver todos' + icon('arrow') + '</a></div>' +
         '<div class="shelf"><div class="rail" aria-label="Prévia dos lançamentos">' + l.map(cardHtml).join('') + '</div></div>' +
         '</div></section>';
 
       h += '<section class="blk"><div class="wrap">' +
-        '<div class="sec-head"><h2>Palavra do Dia</h2><a class="more" href="#/blog">Ir para o Blog →</a></div>' +
-        '<div class="rule"></div>' +
+        '<div class="sec-head"><h2>Palavra do Dia</h2><a class="more" href="#/blog">Ir para o Blog' + icon('arrow') + '</a></div>' +
         '<div class="prev-card">' +
-          '<p class="prev-meta">' + esc(dataDeHoje()) + ' · tema: <b>' + esc(d.tema) + '</b> · devocional de hoje: <b>' + esc(d.base) + '</b></p>' +
-          '<span class="pill gold">' + esc(d.base) + '</span>' +
+          '<p class="prev-meta">' + esc(dataDeHoje()) + ' · Tema: <b>' + esc(d.tema) + '</b></p>' +
+          '<span class="pill">' + esc(d.base) + '</span>' +
           '<h3>“' + esc(d.gancho) + '”</h3>' +
           '<p>' + esc(d.texto[0]) + '</p>' +
-          '<a class="btn btn-gold" href="#/devocional">Ler o devocional completo</a>' +
+          '<a class="btn btn-primary" href="#/devocional">Ler o devocional completo</a>' +
         '</div></div></section>';
 
       h += '<section class="blk"><div class="wrap">' +
-        '<div class="sec-head"><h2>Materiais gratuitos</h2><a class="more" href="#/materiais-gratuitos">Ver todos →</a></div>' +
-        '<div class="rule"></div>' +
-        '<p class="blog-intro">Devocional de 7 dias, plano de leitura em 30 dias e versículos para meditar — criados pela Raiz em Fé para você baixar, guardar e compartilhar, sem custo nenhum.</p>' +
+        '<div class="sec-head"><h2>Materiais gratuitos</h2><a class="more" href="#/materiais-gratuitos">Ver todos' + icon('arrow') + '</a></div>' +
+        '<p class="blog-intro">Devocional de 7 dias, plano de leitura de 30 dias e versículos para meditar. Material nosso, em PDF, para baixar e compartilhar de graça.</p>' +
         materiaisHtml() +
         '</div></section>';
 
@@ -1832,7 +982,7 @@
         '<div class="sublist">' +
           LIVRO_SUBS.map(function(s){
             var n = livrosDaSub(s.slug).length;
-            return '<a href="#/livros/' + s.slug + '">' + esc(s.nome) + '<span class="n">' + (n ? countText(n,'título','títulos') : 'em breve') + '</span><span class="arr" aria-hidden="true">→</span></a>';
+            return '<a href="#/livros/' + s.slug + '">' + esc(s.nome) + '<span class="n">' + (n ? countText(n,'título','títulos') : 'em breve') + '</span><span class="arr" aria-hidden="true">' + icon('arrow') + '</span></a>';
           }).join('') +
         '</div></div>';
       return h;
@@ -1859,7 +1009,7 @@
         '<div class="sublist">' +
           BIBLIA_SUBS.map(function(s){
             var n = bibliasDaSub(s.slug).length;
-            return '<a href="#/biblia/' + s.slug + '">' + esc(s.nome) + '<span class="n">' + (n ? countText(n,'título','títulos') : 'em breve') + '</span><span class="arr" aria-hidden="true">→</span></a>';
+            return '<a href="#/biblia/' + s.slug + '">' + esc(s.nome) + '<span class="n">' + (n ? countText(n,'título','títulos') : 'em breve') + '</span><span class="arr" aria-hidden="true">' + icon('arrow') + '</span></a>';
           }).join('') +
         '</div></div>';
       return h;
@@ -1882,17 +1032,17 @@
       var h = '<div class="wrap screen">' +
         backHtml('#/') +
         crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Mais vendidos'}]) +
-        pageHead('Mais vendidos', 'Os campeões de venda da vitrine — os títulos que mais saem por aqui.') +
-        '<h2 class="serif" style="font-size:1.4rem;margin:0 0 14px">Ranking</h2>' +
+        pageHead('Mais vendidos', 'Os títulos que mais saem por aqui.') +
+        '<h2 class="sec-title">Ranking</h2>' +
         '<div class="rank-list">' +
           mv.map(function(p, i){
             return '<button class="rank-row" type="button" data-card="' + p.id + '" aria-label="Ver detalhes de ' + esc(p.titulo) + '">' +
               '<span class="pos">' + (i+1) + 'º</span>' +
               '<span class="rt"><b>' + esc(p.titulo) + '</b><span>' + esc(prodLabel(p)) + '</span></span>' +
-              '<span class="arr" aria-hidden="true">→</span></button>';
+              '<span class="arr" aria-hidden="true">' + icon('arrow') + '</span></button>';
           }).join('') +
         '</div>' +
-        '<h2 class="serif" style="font-size:1.4rem;margin:0 0 14px">Campeões de venda</h2>' +
+        '<h2 class="sec-title">Todos os títulos</h2>' +
         gridFiltradoHtml(mv) +
         '</div>';
       return h;
@@ -1902,7 +1052,7 @@
       return '<div class="wrap screen">' +
         backHtml('#/') +
         crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Lançamentos'}]) +
-        pageHead('Lançamentos', 'As novidades que acabaram de chegar à vitrine.') +
+        pageHead('Lançamentos', 'Títulos que entraram há pouco na vitrine.') +
         '<p class="count-line">' + countText(l.length,'lançamento','lançamentos') + '</p>' +
         gridFiltradoHtml(l) +
         '</div>';
@@ -1912,13 +1062,13 @@
         backHtml('#/') +
         crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Blog'}]) +
         pageHead('Blog', 'Comentários bíblicos e mensagens pessoais, organizados por temas.') +
-        '<p class="blog-intro">Este é o espaço dos <b>comentários bíblicos do Raiz em Fé</b>: mensagens longas com interpretação da Palavra, reflexões sobre as Escrituras e textos mais pessoais — daqueles que a gente lê e pensa “isso fala comigo”. Cada publicação vai entrar aqui <b>organizada por tema</b>, para você encontrar com calma o texto que precisa ler.</p>' +
+        '<p class="blog-intro">Aqui ficam os <b>comentários bíblicos do Raiz em Fé</b>: textos longos com interpretação da Palavra, reflexões sobre as Escrituras e escritos mais pessoais. Cada publicação entra <b>organizada por tema</b>, para você achar com calma o que precisa ler.</p>' +
         BLOG_POSTS.map(blogCardHtml).join('') +
         '<a class="post-card" href="#/blog/cheios-de-tudo-menos-de-deus">' +
           '<span class="post-date">10 de dezembro de 2026</span>' +
           '<h2>Cheios de tudo, menos de Deus</h2>' +
           '<p>A Igreja Evangélica Brasileira cresce como nunca cresceu antes. Somos gratos a Deus por esses números. Mas uma observação de um pregador me chamou a atenção anos atrás: nós nunca tivemos nossas igrejas tão cheias de tanta gente vazia.</p>' +
-          '<span class="post-more">Ler o texto completo →</span>' +
+          '<span class="post-more">Ler o texto completo' + icon('arrow') + '</span>' +
         '</a>' +
         '<div class="blog-soon" role="status">' +
           '<img class="simbolo" src="assets/img-5dfeeeed5c4c.webp" alt="Símbolo do Raiz em Fé: muda de três folhas com raízes no torrão de terra, em verde-escuro sobre creme" loading="lazy" />' +
@@ -1937,7 +1087,7 @@
         '<span class="post-date">' + esc(post.data) + '</span>' +
         '<h2>' + esc(post.titulo) + '</h2>' +
         '<p>' + esc(post.resumo) + '</p>' +
-        '<span class="post-more">Ler o texto completo →</span></a>';
+        '<span class="post-more">Ler o texto completo' + icon('arrow') + '</span></a>';
     }
     function screenBlogPostNovo(slug){
       var post = null;
@@ -1945,12 +1095,12 @@
       if(!post) return screenNaoEncontrada();
       var recs = post.recs.map(function(r){ return {p: byId(r.id), frase: r.frase}; }).filter(function(r){ return r.p; });
       var h = '<div class="wrap screen">' +
-        '<button class="backbtn" type="button" data-back="#/blog">← Voltar para o Blog</button>' +
+        '<button class="backbtn" type="button" data-back="#/blog">' + icon('back') + 'Voltar para o Blog</button>' +
         crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Blog', href:'#/blog'}, {nome:post.titulo}]) +
         pageHead(post.titulo, post.data) +
         post.corpo;
       if(recs.length){
-        h += '<section class="related"><h2 class="serif" style="font-size:1.5rem;margin:0 0 6px">Leitura recomendada</h2><div class="rule"></div>' +
+        h += '<section class="related"><h2>Leitura recomendada</h2>' +
           recs.map(function(r){ return '<p style="color:var(--ink-soft);max-width:68ch;margin:0 0 6px"><b style="color:var(--ink)">' + esc(r.p.titulo) + '</b> — ' + esc(r.frase) + '</p>'; }).join('') +
           '<div class="rec-grid">' + recs.map(function(r){ return cardHtml(r.p); }).join('') + '</div></section>';
       }
@@ -1961,7 +1111,7 @@
        direto; slug desconhecido cai na "Página não encontrada". */
     function screenBlogPost(){
       return '<div class="wrap screen">' +
-        '<button class="backbtn" type="button" data-back="#/blog">← Voltar para o Blog</button>' +
+        '<button class="backbtn" type="button" data-back="#/blog">' + icon('back') + 'Voltar para o Blog</button>' +
         crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Blog', href:'#/blog'}, {nome:'Cheios de tudo, menos de Deus'}]) +
         pageHead('Cheios de tudo, menos de Deus', '10 de dezembro de 2026') +
         '<article class="post-article">' +
@@ -2009,7 +1159,7 @@
         crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Palavra do Dia'}]) +
         pageHead('Palavra do Dia', dataDeHoje() + ' · tema: ' + d.tema) +
         '<div class="dev-full">' +
-          '<span class="pill gold">' + esc(d.base) + '</span>' +
+          '<span class="pill">' + esc(d.base) + '</span>' +
           '<h2>“' + esc(d.gancho) + '”</h2>' +
           '<p class="dev-verso">“' + esc(d.verso) + '” — ' + esc(d.base) + '</p>' +
           '<div class="dev-texto">' +
@@ -2020,7 +1170,7 @@
           '</div></div>';
       if(rec){
         h += '<div class="dev-rec"><p><b>Leitura recomendada de hoje:</b> ' + esc(rec.titulo) + '</p>' +
-          '<a class="btn btn-gold btn-sm" href="#/produto/' + rec.id + '">Ver o livro</a></div>';
+          '<a class="btn btn-primary btn-sm" href="#/produto/' + rec.id + '">Ver o livro</a></div>';
       }
       return h + '</div></div>';
     }
@@ -2073,14 +1223,14 @@
           '<img class="simbolo" src="assets/img-5dfeeeed5c4c.webp" alt="Símbolo do Raiz em Fé: muda de três folhas com raízes no torrão de terra, em verde-escuro sobre creme" loading="lazy" />' +
           '<div>' +
             '<h1>O que é o Raiz em Fé</h1>' +
-            '<p class="bio">“Arraigados nEle. Cl 2:7 ✝️ Segue e compartilha o Evangelho.”</p>' +
+            '<p class="bio">“Arraigados nEle. Cl 2:7. Segue e compartilha o Evangelho.”</p>' +
             '<p>Um projeto cristão que nasceu nas redes sociais para ajudar você a criar raiz: devocional completo todos os dias, vídeos de fé sem rodeio e mensagens curtas para guardar no coração. Esta vitrine é a casa própria do projeto — o lugar para onde a audiência vem quando quer ir além do vídeo: ler o devocional inteiro e encontrar a Bíblia, o livro ou o presente certo.</p>' +
             '<p>Ninguém vê a raiz. Todo mundo vê a árvore em pé.</p>' +
           '</div>' +
         '</div>' +
         '<div class="about-sections">' +
           '<h2>Nosso propósito</h2>' +
-          '<p>A Raiz em Fé existe para ajudar você a criar raiz na Palavra: fé que não depende do vento do dia, porque está firmada em Cristo. Fazemos isso com devocional completo todos os dias, vídeos curtos e diretos, textos no blog, materiais gratuitos e uma vitrine de Bíblias, livros e devocionais escolhidos a dedo.</p>' +
+          '<p>A Raiz em Fé existe para ajudar você a criar raiz na Palavra: fé que não depende do vento do dia, porque está firmada em Cristo. Fazemos isso com devocional completo todos os dias, vídeos curtos e diretos, textos no blog, materiais gratuitos e uma vitrine de Bíblias, livros e devocionais que recomendamos.</p>' +
           '<h2>Para quem é</h2>' +
           '<p>Para quem está começando na fé e não sabe por onde ler; para quem já caminha há anos e quer profundidade; para quem enfrenta ansiedade, luto ou dias difíceis e precisa de uma palavra firme; e para quem quer presentear alguém com algo que fortaleça a fé de verdade.</p>' +
           '<h2>O que cremos</h2>' +
@@ -2096,9 +1246,9 @@
         crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Autores'}]) +
         pageHead('Autores', 'Os autores dos livros que você encontra na vitrine.') +
         '<div class="authors">' +
-          '<button class="author-card" type="button" data-autor="C. S. Lewis"><b>C. S. Lewis</b><span>Cristianismo Puro e Simples · Combo C. S. Lewis</span><span class="go">Ver os livros do autor →</span></button>' +
-          '<button class="author-card" type="button" data-autor="Hernandes Dias Lopes"><b>Hernandes Dias Lopes</b><span>Davi — O Homem Segundo o Coração de Deus</span><span class="go">Ver o livro do autor →</span></button>' +
-          '<button class="author-card" type="button" data-autor="Gary Chapman"><b>Gary Chapman</b><span>As 5 Linguagens do Amor</span><span class="go">Ver o livro do autor →</span></button>' +
+          '<button class="author-card" type="button" data-autor="C. S. Lewis"><b>C. S. Lewis</b><span>Cristianismo Puro e Simples · Combo C. S. Lewis</span><span class="go">Ver os livros do autor' + icon('arrow') + '</span></button>' +
+          '<button class="author-card" type="button" data-autor="Hernandes Dias Lopes"><b>Hernandes Dias Lopes</b><span>Davi — O Homem Segundo o Coração de Deus</span><span class="go">Ver o livro do autor' + icon('arrow') + '</span></button>' +
+          '<button class="author-card" type="button" data-autor="Gary Chapman"><b>Gary Chapman</b><span>As 5 Linguagens do Amor</span><span class="go">Ver o livro do autor' + icon('arrow') + '</span></button>' +
         '</div></div>';
     }
     function screenVemAi(){
@@ -2107,7 +1257,7 @@
         crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Vem aí!'}]) +
         pageHead('Vem aí!', null) +
         '<div class="soon-box">' +
-          '<p><b>Novidades estão a caminho.</b> Novos livros, devocionais e presentes estão sendo escolhidos a dedo para entrar na vitrine do Raiz em Fé.</p>' +
+          '<p><b>Novidades estão a caminho.</b> Novos livros, devocionais e presentes estão sendo selecionados para entrar na vitrine do Raiz em Fé.</p>' +
           '<p>Para não perder nenhum lançamento, siga o <a href="https://www.instagram.com/raizemfe" target="_blank" rel="noopener">@raizemfe</a> no Instagram, no TikTok e no X.</p>' +
         '</div></div>';
     }
@@ -2117,8 +1267,8 @@
         crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Lojas'}]) +
         pageHead('Lojas parceiras', 'Quando as ofertas forem ativadas, as compras serão concluídas nas lojas oficiais abaixo — é lá que ficam o pagamento, a entrega e a garantia.') +
         '<div class="stores">' +
-          '<a class="store-card" href="https://shopee.com.br" target="_blank" rel="noopener"><b>Shopee</b><span>Marketplace onde parte dos títulos da vitrine será vendida, com cupons e frete promocional frequentes.</span><span class="go">Visitar a loja →</span></a>' +
-          '<a class="store-card" href="https://www.mercadolivre.com.br" target="_blank" rel="noopener"><b>Mercado Livre</b><span>Marketplace onde parte dos títulos da vitrine será vendida, com entrega rápida e compra protegida.</span><span class="go">Visitar a loja →</span></a>' +
+          '<a class="store-card" href="https://shopee.com.br" target="_blank" rel="noopener"><b>Shopee</b><span>Marketplace onde parte dos títulos da vitrine será vendida, com cupons e frete promocional frequentes.</span><span class="go">Visitar a loja' + icon('arrow') + '</span></a>' +
+          '<a class="store-card" href="https://www.mercadolivre.com.br" target="_blank" rel="noopener"><b>Mercado Livre</b><span>Marketplace onde parte dos títulos da vitrine será vendida, com entrega rápida e compra protegida.</span><span class="go">Visitar a loja' + icon('arrow') + '</span></a>' +
         '</div>' +
         '</div>';
     }
@@ -2131,7 +1281,7 @@
         '<div class="contact-mail">' +
           '<b>E-mail</b>' +
           '<a href="mailto:raizemfe@gmail.com">raizemfe@gmail.com</a>' +
-          '<p>Toque no e-mail para enviar uma mensagem — responderemos com carinho assim que possível.</p>' +
+          '<p>Toque no e-mail para enviar uma mensagem. Respondemos assim que possível.</p>' +
         '</div>' +
         '<div class="social-big">' +
           '<a href="https://www.instagram.com/raizemfe" target="_blank" rel="noopener" aria-label="Instagram do Raiz em Fé"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>' +
@@ -2147,7 +1297,7 @@
         backHtml('#/') +
         crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Materiais Gratuitos'}]) +
         pageHead('Materiais Gratuitos', 'Conteúdos gratuitos da Raiz em Fé para baixar, guardar e compartilhar.') +
-        '<p class="blog-intro">Devocional, plano de leitura e versículos para meditar — criados pela Raiz em Fé com carinho, para você baixar em PDF e compartilhar com quem você ama. <b>Sem custo nenhum.</b></p>' +
+        '<p class="blog-intro">Devocional, plano de leitura e versículos para meditar, feitos pela Raiz em Fé. Baixe em PDF e compartilhe com quem quiser. <b>Tudo gratuito.</b></p>' +
         materiaisHtml() +
         selosHtml() +
         '</div>' + newsletterHtml();
@@ -2159,7 +1309,7 @@
         pageHead('Termos de Uso', 'As regras simples para usar o site da Raiz em Fé.') +
         '<div class="legal">' +
           '<h2>1. Sobre este site</h2>' +
-          '<p>A Raiz em Fé é uma vitrine de indicações: aqui você encontra Bíblias, livros, devocionais e presentes cristãos escolhidos com carinho, com fotos, descrições e os links para onde cada produto é vendido.</p>' +
+          '<p>A Raiz em Fé é uma vitrine de indicações: aqui você encontra Bíblias, livros, devocionais e presentes cristãos que indicamos, com fotos, descrições e os links para onde cada produto é vendido.</p>' +
           '<h2>2. O site não vende diretamente</h2>' +
           '<p>A Raiz em Fé não vende produtos, não processa pagamentos e não faz entregas. As compras acontecem nas lojas parceiras — Shopee e Mercado Livre — por meio dos links indicados na página de cada produto, na seção “Onde comprar”. Pagamento, entrega, troca, devolução e garantia são de responsabilidade da loja onde a compra foi feita, conforme as regras dela.</p>' +
           '<h2>3. Preços e disponibilidade</h2>' +
@@ -2229,20 +1379,20 @@
       if(itens.length < 2) return imgHtml(p);
       var first = itens[0];
       var mainInner = first.tipo === 'video'
-        ? '<a class="vthumb-link" href="' + esc(first.link) + '" target="_blank" rel="nofollow sponsored noopener" aria-label="Assistir ao vídeo de ' + esc(p.titulo) + ' no anúncio"><img src="' + esc(first.src) + '" alt="Vídeo de ' + esc(p.titulo) + '" /><span class="vplay"><span class="vicon" aria-hidden="true">▶</span>Assistir ao vídeo no anúncio</span></a>'
+        ? '<a class="vthumb-link" href="' + esc(first.link) + '" target="_blank" rel="nofollow sponsored noopener" aria-label="Assistir ao vídeo de ' + esc(p.titulo) + ' no anúncio"><img src="' + esc(first.src) + '" alt="Vídeo de ' + esc(p.titulo) + '" /><span class="vplay"><span class="vicon" aria-hidden="true">' + icon('play') + '</span>Assistir ao vídeo no anúncio</span></a>'
         : '<img src="' + esc(first.src) + '" alt="Foto 1 de ' + itens.length + ' — ' + esc(p.titulo) + '" />';
       var h = '<div class="gal">' +
         '<div class="gal-main">' +
           '<div id="prodGalMain">' + mainInner + '</div>' +
-          '<button class="gal-nav prev" type="button" data-prod-galnav="-1" aria-label="Foto anterior">‹</button>' +
-          '<button class="gal-nav next" type="button" data-prod-galnav="1" aria-label="Próxima foto">›</button>' +
+          '<button class="gal-nav prev" type="button" data-prod-galnav="-1" aria-label="Foto anterior">' + icon('prev') + '</button>' +
+          '<button class="gal-nav next" type="button" data-prod-galnav="1" aria-label="Próxima foto">' + icon('next') + '</button>' +
           '<span class="gal-count" id="prodGalCount">1 / ' + itens.length + '</span>' +
         '</div>' +
         '<span class="gal-label">Fotos do produto — ' + fotos.length + ' fotos' + (p.videoThumb ? ' · vídeo' : '') + '</span>' +
         '<div class="gal-thumbs" role="group" aria-label="Fotos do produto">';
       itens.forEach(function(it, i){
         var isVideo = it.tipo === 'video';
-        h += '<button class="gal-thumb" type="button" data-prod-gal="' + i + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '" aria-label="' + (isVideo ? 'Ver o vídeo do produto' : 'Ver foto ' + (i + 1) + ' de ' + itens.length) + '"><img src="' + esc(it.src) + '" alt="" loading="lazy" />' + (isVideo ? '<span class="tplay" aria-hidden="true">▶</span>' : '') + '</button>';
+        h += '<button class="gal-thumb" type="button" data-prod-gal="' + i + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '" aria-label="' + (isVideo ? 'Ver o vídeo do produto' : 'Ver foto ' + (i + 1) + ' de ' + itens.length) + '"><img src="' + esc(it.src) + '" alt="" loading="lazy" />' + (isVideo ? '<span class="tplay" aria-hidden="true">' + icon('play') + '</span>' : '') + '</button>';
       });
       return h + '</div></div>';
     }
@@ -2260,7 +1410,7 @@
             '</video>' +
             '<a class="vfallback" href="' + esc(p.linkAfiliado || '#') + '" target="_blank" rel="nofollow sponsored noopener" hidden>' +
               (v.capa ? '<img src="' + esc(v.capa) + '" alt="Capa do vídeo de ' + esc(p.titulo) + '" loading="lazy" />' : '') +
-              '<span class="vplay"><span class="vicon" aria-hidden="true">▶</span>Assistir ao vídeo no anúncio</span>' +
+              '<span class="vplay"><span class="vicon" aria-hidden="true">' + icon('play') + '</span>Assistir ao vídeo no anúncio</span>' +
             '</a>';
         }
       });
@@ -2294,16 +1444,16 @@
               '<b>Link direto deste produto</b>' +
               '<a href="#/produto/' + p.id + '">' + esc(produtoUrl(p.id)) + '</a>' +
               '<p>Quem abrir este link cai direto nesta página e escolhe onde comprar.</p>' +
-              '<div class="prod-actions" style="margin:12px 0 0"><button class="btn btn-gold btn-sm" id="prodCopyLink" type="button">Copiar link deste produto</button></div>' +
+              '<div class="prod-actions" style="margin:12px 0 0"><button class="btn btn-primary btn-sm" id="prodCopyLink" type="button">Copiar link deste produto</button></div>' +
             '</div>' +
             '<div class="qv-video" id="prodVideo">' + prodVideoHtml(p) + '</div>' +
           '</div>' +
         '</div>' +
-        '<section class="related"><h2 class="serif" style="font-size:1.5rem;margin:0 0 6px">Dúvidas sobre a compra</h2><div class="rule"></div>' +
+        '<section class="related"><h2>Dúvidas sobre a compra</h2>' +
           faqHtml(FAQ_ITENS.slice(0, 4)) +
-          '<p style="margin-top:16px"><a href="#/duvidas-frequentes" style="font-weight:700">Ver todas as dúvidas frequentes →</a></p>' +
+          '<p style="margin-top:16px"><a href="#/duvidas-frequentes" style="font-weight:700">Ver todas as dúvidas frequentes' + icon('arrow') + '</a></p>' +
         '</section>' +
-        (rel.length ? '<section class="related"><h2 class="serif" style="font-size:1.5rem;margin:0 0 6px">Continue explorando</h2><div class="rule"></div>' + gridHtml(rel) + '</section>' : '') +
+        (rel.length ? '<section class="related"><h2>Continue explorando</h2>' + gridHtml(rel) + '</section>' : '') +
         '</div>';
     }
     function screenProdutoNaoEncontrado(){
@@ -2311,7 +1461,7 @@
         backHtml('#/') +
         pageHead('Produto não encontrado', null) +
         '<div class="empty"><p><b>Este link não leva a um produto da vitrine.</b><br />Confira o endereço ou explore as Bíblias e os livros do Raiz em Fé.</p></div>' +
-        '<div class="prod-actions" style="margin-top:16px"><a class="btn btn-gold" href="#/biblia">Ver Bíblias</a><a class="btn btn-outline" href="#/">Voltar ao início</a></div>' +
+        '<div class="prod-actions" style="margin-top:16px"><a class="btn btn-primary" href="#/biblia">Ver Bíblias</a><a class="btn btn-outline" href="#/">Voltar ao início</a></div>' +
         '</div>';
     }
     function initProdutoPage(p){
@@ -2325,7 +1475,7 @@
           var it = itens[galIdx];
           if(wrap){
             wrap.innerHTML = it.tipo === 'video'
-              ? '<a class="vthumb-link" href="' + esc(it.link) + '" target="_blank" rel="nofollow sponsored noopener" aria-label="Assistir ao vídeo de ' + esc(p.titulo) + ' no anúncio"><img src="' + esc(it.src) + '" alt="Vídeo de ' + esc(p.titulo) + '" /><span class="vplay"><span class="vicon" aria-hidden="true">▶</span>Assistir ao vídeo no anúncio</span></a>'
+              ? '<a class="vthumb-link" href="' + esc(it.link) + '" target="_blank" rel="nofollow sponsored noopener" aria-label="Assistir ao vídeo de ' + esc(p.titulo) + ' no anúncio"><img src="' + esc(it.src) + '" alt="Vídeo de ' + esc(p.titulo) + '" /><span class="vplay"><span class="vicon" aria-hidden="true">' + icon('play') + '</span>Assistir ao vídeo no anúncio</span></a>'
               : '<img src="' + esc(it.src) + '" alt="Foto ' + (galIdx + 1) + ' de ' + itens.length + ' — ' + esc(p.titulo) + '" />';
             markExternalLinks(wrap);
           }
@@ -2386,7 +1536,7 @@
         crumbsHtml([{nome:'Início', href:'#/'}, {nome:'Página não encontrada'}]) +
         pageHead('Página não encontrada', 'O endereço que você procurou não existe aqui.') +
         '<div class="empty"><p><b>Esta página não existe.</b><br />O endereço pode ter mudado ou ter sido digitado com algum erro. Volte para a loja e continue explorando a vitrine.</p></div>' +
-        '<div class="prod-actions" style="margin-top:16px"><a class="btn btn-gold" href="#/">Voltar para a loja</a></div>' +
+        '<div class="prod-actions" style="margin-top:16px"><a class="btn btn-primary" href="#/">Voltar para a loja</a></div>' +
         '</div>';
     }
 
@@ -2598,7 +1748,7 @@
         /* robo: descarta sem chamar o endpoint, com sucesso aparente */
         if(btn){ btn.disabled = true; btn.textContent = 'Enviando…'; }
         setTimeout(function(){
-          mostra('Inscrição recebida! Que Deus abençoe a sua leitura. 🌱');
+          mostra('Inscrição recebida! Que Deus abençoe a sua leitura.');
           form.reset();
           form.removeAttribute('data-news-desde');
           carimbarNewsForms();
@@ -2619,7 +1769,7 @@
         return r.json();
       }).then(function(dados){
         if(!dados || (dados.success !== true && dados.success !== 'true')) throw new Error('sem confirmação');
-        mostra('Inscrição recebida! Que Deus abençoe a sua leitura. 🌱');
+        mostra('Inscrição recebida! Que Deus abençoe a sua leitura.');
         form.reset();
         form.removeAttribute('data-news-desde');
         carimbarNewsForms();
@@ -2696,7 +1846,7 @@
 
     function listText(){
       var ids = Object.keys(wishlist);
-      var lines = ['Minha lista — Raiz em Fé ✝️', ''];
+      var lines = ['Minha lista — Raiz em Fé', ''];
       ids.forEach(function(id){
         var p = byId(parseInt(id,10));
         if(!p) return;
@@ -2718,7 +1868,7 @@
           var p = byId(parseInt(id,10));
           if(!p) return '';
           var linkLine = ofertasDe(p).length
-            ? '<br /><button type="button" data-open-detail="' + p.id + '">Ver oferta →</button>'
+            ? '<br /><button type="button" data-open-detail="' + p.id + '">Ver oferta' + icon('arrow') + '</button>'
             : '<br /><span class="soon">Oferta em breve</span>';
           return '<div class="li"><span><span class="lt">' + esc(p.titulo) + '</span>' + linkLine +
             '</span><button type="button" data-rm="' + p.id + '">tirar</button></div>';
@@ -2778,20 +1928,20 @@
       if(itens.length < 2) return imgHtml(p);
       var first = itens[0];
       var mainInner = first.tipo === 'video'
-        ? '<a class="vthumb-link" href="' + esc(first.link) + '" target="_blank" rel="nofollow sponsored noopener" aria-label="Assistir ao vídeo de ' + esc(p.titulo) + ' no anúncio"><img src="' + esc(first.src) + '" alt="Vídeo de ' + esc(p.titulo) + '" /><span class="vplay"><span class="vicon" aria-hidden="true">▶</span>Assistir ao vídeo no anúncio</span></a>'
+        ? '<a class="vthumb-link" href="' + esc(first.link) + '" target="_blank" rel="nofollow sponsored noopener" aria-label="Assistir ao vídeo de ' + esc(p.titulo) + ' no anúncio"><img src="' + esc(first.src) + '" alt="Vídeo de ' + esc(p.titulo) + '" /><span class="vplay"><span class="vicon" aria-hidden="true">' + icon('play') + '</span>Assistir ao vídeo no anúncio</span></a>'
         : '<img src="' + esc(first.src) + '" alt="Foto 1 de ' + itens.length + ' — ' + esc(p.titulo) + '" />';
       var h = '<div class="gal">' +
         '<div class="gal-main">' +
           '<div id="qvGalMain">' + mainInner + '</div>' +
-          '<button class="gal-nav prev" type="button" data-galnav="-1" aria-label="Foto anterior">‹</button>' +
-          '<button class="gal-nav next" type="button" data-galnav="1" aria-label="Próxima foto">›</button>' +
+          '<button class="gal-nav prev" type="button" data-galnav="-1" aria-label="Foto anterior">' + icon('prev') + '</button>' +
+          '<button class="gal-nav next" type="button" data-galnav="1" aria-label="Próxima foto">' + icon('next') + '</button>' +
           '<span class="gal-count" id="qvGalCount">1 / ' + itens.length + '</span>' +
         '</div>' +
         '<span class="gal-label">Fotos do produto — ' + fotos.length + ' fotos' + (p.videoThumb ? ' · vídeo' : '') + '</span>' +
         '<div class="gal-thumbs" role="group" aria-label="Fotos do produto">';
       itens.forEach(function(it, i){
         var isVideo = it.tipo === 'video';
-        h += '<button class="gal-thumb" type="button" data-gal="' + i + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '" aria-label="' + (isVideo ? 'Ver o vídeo do produto' : 'Ver foto ' + (i + 1) + ' de ' + itens.length) + '"><img src="' + esc(it.src) + '" alt="" loading="lazy" />' + (isVideo ? '<span class="tplay" aria-hidden="true">▶</span>' : '') + '</button>';
+        h += '<button class="gal-thumb" type="button" data-gal="' + i + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '" aria-label="' + (isVideo ? 'Ver o vídeo do produto' : 'Ver foto ' + (i + 1) + ' de ' + itens.length) + '"><img src="' + esc(it.src) + '" alt="" loading="lazy" />' + (isVideo ? '<span class="tplay" aria-hidden="true">' + icon('play') + '</span>' : '') + '</button>';
       });
       return h + '</div></div>';
     }
@@ -2834,7 +1984,7 @@
           var it = itens[galIdx];
           if(wrap){
             wrap.innerHTML = it.tipo === 'video'
-              ? '<a class="vthumb-link" href="' + esc(it.link) + '" target="_blank" rel="nofollow sponsored noopener" aria-label="Assistir ao vídeo de ' + esc(p.titulo) + ' no anúncio"><img src="' + esc(it.src) + '" alt="Vídeo de ' + esc(p.titulo) + '" /><span class="vplay"><span class="vicon" aria-hidden="true">▶</span>Assistir ao vídeo no anúncio</span></a>'
+              ? '<a class="vthumb-link" href="' + esc(it.link) + '" target="_blank" rel="nofollow sponsored noopener" aria-label="Assistir ao vídeo de ' + esc(p.titulo) + ' no anúncio"><img src="' + esc(it.src) + '" alt="Vídeo de ' + esc(p.titulo) + '" /><span class="vplay"><span class="vicon" aria-hidden="true">' + icon('play') + '</span>Assistir ao vídeo no anúncio</span></a>'
               : '<img src="' + esc(it.src) + '" alt="Foto ' + (galIdx + 1) + ' de ' + itens.length + ' — ' + esc(p.titulo) + '" />';
             markExternalLinks(wrap);
           }
@@ -2881,7 +2031,7 @@
               '</video>' +
               '<a class="vfallback" href="' + esc(p.linkAfiliado || '#') + '" target="_blank" rel="nofollow sponsored noopener" hidden>' +
                 (v.capa ? '<img src="' + esc(v.capa) + '" alt="Capa do vídeo de ' + esc(p.titulo) + '" loading="lazy" />' : '') +
-                '<span class="vplay"><span class="vicon" aria-hidden="true">▶</span>Assistir ao vídeo no anúncio</span>' +
+                '<span class="vplay"><span class="vicon" aria-hidden="true">' + icon('play') + '</span>Assistir ao vídeo no anúncio</span>' +
               '</a>';
           }
         });
@@ -2911,18 +2061,18 @@
       $('qvSelos').innerHTML = selosMiniHtml();
       var relQv = relacionados(p, 4);
       $('qvExtras').innerHTML =
-        '<section class="related"><h4 class="serif">Dúvidas sobre a compra</h4><div class="rule"></div>' +
+        '<section class="related"><h4 class="serif">Dúvidas sobre a compra</h4>' +
           faqHtml(FAQ_ITENS.slice(0, 4)) +
-          '<p style="margin-top:16px"><a href="#/duvidas-frequentes" style="font-weight:700">Ver todas as dúvidas frequentes →</a></p>' +
+          '<p style="margin-top:16px"><a href="#/duvidas-frequentes" style="font-weight:700">Ver todas as dúvidas frequentes' + icon('arrow') + '</a></p>' +
         '</section>' +
-        (relQv.length ? '<section class="related"><h4 class="serif">Continue explorando</h4><div class="rule"></div>' + gridHtml(relQv) + '</section>' : '');
+        (relQv.length ? '<section class="related"><h4 class="serif">Continue explorando</h4>' + gridHtml(relQv) + '</section>' : '');
       $('qvOferta').innerHTML = ofertaHtml(p);
       /* Sem botão de compra aqui: dentro do detalhe, os links de afiliado
          existem SÓ na seção "Onde comprar" (ofertaHtml, acima). */
       $('qvActions').innerHTML =
         '<button class="btn btn-outline" id="qvFav" type="button">Guardar na minha lista</button>' +
         '<button class="btn btn-outline" id="qvCopyLink" type="button">Copiar link deste produto</button>' +
-        '<button class="x-btn" id="qvClose" type="button" aria-label="Fechar detalhes" style="margin-left:auto">✕</button>';
+        '<button class="x-btn" id="qvClose" type="button" aria-label="Fechar detalhes" style="margin-left:auto">' + icon('x') + '</button>';
       $('qvFav').addEventListener('click', function(){ if(qvId != null) toggleFav(qvId, null); });
       $('qvCopyLink').addEventListener('click', function(){ if(qvId != null) copyText(produtoUrl(qvId), 'Link do produto copiado!'); });
       $('qvClose').addEventListener('click', closeQuick);
