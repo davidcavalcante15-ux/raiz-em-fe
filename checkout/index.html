@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#FFFFFF" />
+<title>Finalizar compra — Raiz em Fé</title>
+<meta name="description" content="Conclua a compra dos itens escolhidos na vitrine da Raiz em Fé nas lojas parceiras." />
+<link rel="canonical" href="https://www.raizemfe.com.br/checkout/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Raiz em Fé" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:title" content="Finalizar compra — Raiz em Fé" />
+<meta property="og:description" content="Conclua a compra dos itens escolhidos na vitrine da Raiz em Fé nas lojas parceiras." />
+<meta property="og:url" content="https://www.raizemfe.com.br/checkout/" />
+<meta property="og:image" content="https://www.raizemfe.com.br/assets/og-image.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/paginas.css" />
+<style>
+.item{display:flex;gap:16px;align-items:flex-start;border:1px solid #e7ddc9;border-radius:14px;padding:16px;margin:14px 0;background:#fff}
+.item img{width:84px;height:112px;object-fit:cover;border-radius:8px;flex:none}
+.item h3{margin:0 0 4px}
+.qtd{color:#6b6252;font-size:.92rem}
+.ofertas{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.oferta{display:inline-flex;flex-direction:column;gap:2px;border:1.5px solid #2E4B3A;border-radius:12px;padding:10px 16px;text-decoration:none;color:#2E4B3A;font-weight:700}
+.oferta small{font-weight:500;color:#6b6252}
+.oferta:hover{background:#2E4B3A;color:#F7EEDD}
+.oferta:hover small{color:#F7EEDD}
+.aviso{background:#f7eedd;border-radius:12px;padding:14px 16px;margin:14px 0}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="https://www.raizemfe.com.br/"><img src="/assets/img-5dfeeeed5c4c.webp" alt="Símbolo da Raiz em Fé: muda de três folhas com raízes" /><b>Raiz em Fé</b></a>
+<nav class="topo" aria-label="Navegação principal">
+<a href="/loja/">Loja</a><a href="/mais-vendidos/">Mais vendidos</a><a href="/blog/">Blog</a><a href="https://www.raizemfe.com.br/">Início</a>
+</nav></div></header>
+
+<main><div class="wrap">
+<h1>Finalizar compra</h1>
+<p class="intro">Você escolheu estes itens na vitrine da Raiz em Fé. A compra é concluída na loja parceira que você escolher abaixo — é ela quem recebe o pagamento, separa e envia o seu pedido.</p>
+<div id="itens"><p class="intro">Carregando os itens escolhidos…</p></div>
+<div class="aviso">
+<p><b>Como funciona:</b> toque na opção de compra de cada item para concluir na loja parceira. Preço final, frete e prazo de entrega são os exibidos por ela no ato da compra. Veja também <a href="/envio/">Envio e prazos</a> e <a href="/trocas-e-devolucoes/">Trocas e devoluções</a>.</p>
+<p>Dúvida sobre a vitrine? Escreva para <a href="mailto:raizemfe@gmail.com">raizemfe@gmail.com</a>.</p>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('itens');
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+  function vazio(msg){
+    box.innerHTML='<div class="aviso"><p>'+msg+'</p><p><a class="btn" href="/loja/">Ver a vitrine completa</a></p></div>';
+  }
+  var raw=new URLSearchParams(location.search).get('products');
+  if(!raw){ vazio('Nenhum item foi selecionado ainda. Escolha um livro ou Bíblia na nossa vitrine e volte aqui para concluir.'); return; }
+  var pedidos=raw.split(',').map(function(parte){
+    var i=parte.lastIndexOf(':');
+    var slug=(i>0?parte.slice(0,i):parte).trim();
+    var qtd=i>0?parseInt(parte.slice(i+1),10):1;
+    if(!qtd||qtd<1)qtd=1; if(qtd>99)qtd=99;
+    return {slug:slug,qtd:qtd};
+  }).filter(function(p){return p.slug;});
+  if(!pedidos.length){ vazio('Nenhum item foi selecionado ainda. Escolha um livro ou Bíblia na nossa vitrine e volte aqui para concluir.'); return; }
+  fetch('/assets/catalogo-checkout.json').then(function(r){
+    if(!r.ok)throw new Error('catalogo');
+    return r.json();
+  }).then(function(cat){
+    var html='', achou=0;
+    pedidos.forEach(function(p){
+      var prod=cat[p.slug];
+      if(!prod){
+        html+='<div class="aviso"><p>Não encontramos o item <b>'+esc(p.slug)+'</b> na vitrine — ele pode ter saído de catálogo. Veja as opções atuais em <a href="/loja/">/loja/</a>.</p></div>';
+        return;
+      }
+      achou++;
+      var ofertas=(prod.ofertas||[]).map(function(o){
+        return '<a class="oferta" href="'+esc(o.link)+'" target="_blank" rel="noopener"><small>Comprar na '+esc(o.loja)+'</small>'+brl(o.preco)+'</a>';
+      }).join('');
+      html+='<article class="item"><img src="'+esc(prod.imagem)+'" alt="Capa de '+esc(prod.titulo)+'" />'
+        +'<div><h3>'+esc(prod.titulo)+'</h3>'
+        +'<p class="qtd">Quantidade escolhida: '+p.qtd+' · <a href="/produto/'+esc(p.slug)+'/">ver detalhes</a></p>'
+        +'<div class="ofertas">'+ofertas+'</div></div></article>';
+    });
+    box.innerHTML=html||'';
+    if(!achou){ /* só itens inválidos: mantém os avisos acima */ }
+  }).catch(function(){
+    vazio('Não foi possível carregar os itens agora. Tente novamente em instantes ou escolha direto na vitrine.');
+  });
+})();
+</script>
+</div></main>
+<footer class="site"><div class="wrap">
+<p><b>Raiz em Fé</b> — raízes fortes, fé viva. <span class="verso">“Arraigados e sobre-edificados nEle, e confirmados na fé.” (Colossenses 2:7)</span></p>
+<div class="links">
+<a href="https://www.raizemfe.com.br/">www.raizemfe.com.br</a>
+<a href="/loja/">Loja</a><a href="/mais-vendidos/">Mais vendidos</a><a href="/blog/">Blog</a>
+</div>
+<div class="links">
+<a href="https://www.instagram.com/raizemfe" target="_blank" rel="noopener">Instagram @raizemfe</a>
+<a href="https://www.tiktok.com/@raizemfe" target="_blank" rel="noopener">TikTok @raizemfe</a>
+<a href="https://www.youtube.com/@RaizEmfe" target="_blank" rel="noopener">YouTube @RaizEmfe</a>
+<a href="https://x.com/raizemfe" target="_blank" rel="noopener">X @raizemfe</a>
+</div>
+<p>© Raiz em Fé 2026 · Todos os direitos reservados</p>
+</div></footer>
+</body>
+</html>
